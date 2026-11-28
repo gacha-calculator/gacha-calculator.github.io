@@ -598,7 +598,7 @@ table td:first-child {
 }
 
 .btn--calculate {
-    background: #2b4fc7;
+    background: #263bd5;
     scroll-margin: 20px;
     padding: 10px 24px;
     transition: transform 0.2s;
@@ -888,8 +888,7 @@ table td:first-child {
     display: block;
     overflow-x: auto;
     white-space: nowrap;
-    width: 100%;
-    min-width: 600px;
+    width: 640px;
     border-collapse: collapse;
     background: rgba(0, 0, 0, 0.2);
 }
@@ -906,7 +905,7 @@ table td:first-child {
 }
 
 .prob-col {
-    width: 340px;
+    width: 440px;
 }
 
 /* Full-width progress bars */
@@ -968,16 +967,6 @@ table td:first-child {
     color: white;
     text-shadow: 0 1px 1px rgba(0, 0, 0, 0.3);
     white-space: nowrap;
-}
-
-
-/* Table Header Line */
-.table-header-line {
-    position: relative;
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    margin-bottom: 12px;
 }
 
 .header-controls {
@@ -1625,4 +1614,43 @@ table td:first-child {
     .operator {
         display: none;
     }
+}
+.cashback-mode {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    gap: 7px;
+    width: fit-content;
+    max-width: 100%;
+}
+
+.cashback-mode [hidden] {
+    display: none;
+}
+
+.cashback-mode .mode-toggle {
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.cashback-mode .mode-tab {
+    text-align: left;
+    white-space: nowrap;
+}
+
+.cashback-descriptions {
+    display: flex;
+    margin-left: 45px;
+    align-items: center;
+    width: 250px;
+    min-width: 0;
+    padding: 8px 12px;
+    border-radius: 8px;
+}
+
+.cashback-desc {
+    margin: 0;
+    font-size: 0.85rem;
+    line-height: 1.35;
+    opacity: 0.85;
 }
