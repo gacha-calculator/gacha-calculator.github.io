@@ -96,7 +96,7 @@ export const helpContentMap = {
         text: '<p>You can input your current pity and guarantees here. You can import data from zzz.rng.moe directly.</p>',
         position: 'right'
     },
-    'constelation-help': {
+    'constellation-help': {
         element: '.tab-panel-card',
         clickTab: '.tab-link[data-tab-target="#constellation-panel"]',
         text: '<p>Input how many Standard 5* and non-standard 4* characters you have at each constellation level. This information is necessary for accurate cashback predictions.</p>',

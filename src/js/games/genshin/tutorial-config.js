@@ -99,7 +99,7 @@ export const helpContentMap = {
         position: 'right',
         size: 'big'
     },
-    'constelation-help': {
+    'constellation-help': {
         element: '.tab-panel-card',
         clickTab: '.tab-link[data-tab-target="#constellation-panel"]',
         text: '<p>Input how many Standard 5* and non-standard 4* characters you have at each constellation level. This information is necessary for accurate cashback predictions.</p>',
@@ -115,7 +115,7 @@ export const helpContentMap = {
     },
     'caprad-help': {
         element: '.tab-panel-card',
-        text: '<p>Capturing Radiance starts at 1 on your account. 50/50 losses adds 1, wins reduce it by 1 till 0, except at 3, it resets to 1. At 2 rate up character odds are increased, at 3 it\'s guaranteed. To count it pull history since 5.0 is required.</p>',
+        text: '<p>Capturing Radiance starts at 1 on your account. 50/50 losses add 1, wins reduce it by 1 till 0, except at 3, it resets to 1. At 2 rate up character odds are increased, at 3 it\'s guaranteed. To count it pull history since 5.0 is required.</p>',
         position: 'right',
         size: 'big'
     },

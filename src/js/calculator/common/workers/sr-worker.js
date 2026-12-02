@@ -23,7 +23,7 @@ self.onmessage = function (e) {
                 helpersModule.pruneAndNormalize(distributionChar);
             }
             if (wepRankUps.pullsSum > 0) {
-                pullLogicModule.rankUpSR(distributionWep, wepRankUps, context.ODDS_SR, context.SR_PITY);
+                pullLogicModule.rankUpSR(distributionWep, wepRankUps, context.ODDS_WEAPON_SR, context.SR_PITY);
                 helpersModule.pruneAndNormalize(distributionWep);
             }
             self.postMessage({ type: 'IterationComplete' });

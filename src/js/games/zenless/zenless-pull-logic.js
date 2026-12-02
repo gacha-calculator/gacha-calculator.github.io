@@ -180,7 +180,7 @@ function handleSR(odds, inputIndex, array, pity, pullsCoef) {
         const currentState = currentStates[i];
         const isGuaranteed = i >= pity;
         const currentOdds = odds[i - pity * isGuaranteed];
-        const rateUpOdds = 0.5;
+        const rateUpOdds = 0.75;
         for (const [currentKey, currentMap] of currentState) {
             const totalProb = currentMap.prob;
             const activeProb = totalProb * pullsCoef.pullsSum;

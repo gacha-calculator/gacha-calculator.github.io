@@ -3,7 +3,7 @@ export const ODDS_WEAPON_SSR = [0.04];
 export const ODDS_SR = [0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 1];
 
 export const gachaConfig = {
-    maxCharacterConstelation: 1,
+    maxCharacterConstellation: 1,
     poolStandardCharSSR: 5,         // Standard 5* character pool size
     poolStandardLimitedCharSSR: 2,
     poolCharSR: 9,                 // Limited 4* character pool size

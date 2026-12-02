@@ -1,6 +1,6 @@
 import { consolidateDistributionForCashback, consolidateProbabilitiesCheap, consolidateProbabilities, simplifyDistribution, normalizeCheap, checkIsEmpty, checkIsTarget } from './genshin-helpers.js';
 import { makeDistributionArraysSSR, makeDistributionArraysSR, sortPitySSR } from './genshin-distribution-arrays.js';
-import { ODDS_CHARACTER_SSR, ODDS_WEAPON_SSR, ODDS_SR, gachaConfig } from './config.js';
+import { ODDS_CHARACTER_SSR, ODDS_WEAPON_SSR, ODDS_SR, ODDS_WEAPON_SR, gachaConfig } from './config.js';
 import { WorkerManager } from '../../calculator/common/workers/worker-manager.js';
 import { rankUpSSRCheap } from './genshin-pull-logic.js';
 
@@ -44,7 +44,7 @@ export const GENSHIN_ADAPTERS = {
     workerManager: new WorkerManager(),
     contexts: {
         contextSSR: { ODDS_CHARACTER_SSR, ODDS_WEAPON_SSR, SSR_CHAR_PITY, SSR_WEP_PITY },
-        contextSR: { ODDS_SR, SR_PITY },
+        contextSR: { ODDS_SR, SR_PITY, ODDS_WEAPON_SR },
         moduleType: moduleType
     },
     helpers: {

@@ -1,7 +1,7 @@
 export const ODDS_SSR = [0.0303, 0.0303, 0.0303, 0.0303, 0.0303, 0.0303, 0.0303, 0.0303, 0.0303, 0.0303, 0.0303, 0.0303, 0.0303, 0.0303, 0.0303, 0.0303, 0.0303, 0.0303, 0.0303, 0.0303, 0.0303, 0.0303, 0.0303, 0.0303, 0.0303, 0.0303, 0.0303, 0.0303, 0.0303, 1];
 
 export const gachaConfig = {
-    maxCharacterConstelation: 15,
+    maxCharacterConstellation: 15,
     configSSR: {
         maxType: 16
     },

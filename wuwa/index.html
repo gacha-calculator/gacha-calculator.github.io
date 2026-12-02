@@ -4,9 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Wuthering Waves Pull Calculator with Pity and Cashback (wuwa)</title>
+    <title>Wuwa Pull Calculator with Pity and Cashback (Wuthering Waves)</title>
     <meta name="description"
-        content="Calculate your wuwa 5-star pull rates with your pity taken into account and cashback estimated with Gacha Calculator to better plan your tide pulls.">
+        content="Calculate your Wuwa 5-star pull rates with pity, 50/50 guarantees, and Corals cashback taken into account! Converts your Astrites & Corals directly.">
     <link rel="canonical" href="https://gacha-calculator.github.io/wuwa/">
     <!-- Favicon Links -->
     <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
@@ -16,13 +16,44 @@
     <link rel="shortcut icon" href="/favicon.ico">
     <meta name="msapplication-TileColor" content="#2b5797">
 
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css">
-    <link href="/src/css/styles.css" rel="stylesheet" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
-        rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="/src/css/styles.css" rel="stylesheet" />
 
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://gacha-calculator.github.io/wuwa/">
+    <meta property="og:title" content="Wuwa Pull Calculator with Pity and Cashback (Wuthering Waves)">
+    <meta property="og:description"
+        content="Calculate your Wuwa 5-star pull rates with pity, 50/50 guarantees, and Afterglow Corals cashback taken into account.">
+    <meta property="og:image" content="https://gacha-calculator.github.io/images/wuwa_bg.webp">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Wuwa Pull Calculator with Pity and Cashback (Wuthering Waves)">
+    <meta name="twitter:description"
+        content="Calculate your Wuwa 5-star pull rates with pity, 50/50 guarantees, and Afterglow Corals cashback taken into account.">
+    <meta name="twitter:image" content="https://gacha-calculator.github.io/images/wuwa_bg.webp">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Wuwa Pull Calculator",
+      "alternateName": "Wuthering Waves Gacha Calculator",
+      "url": "https://gacha-calculator.github.io/wuwa/",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "Free Wuthering Waves (Wuwa) pull probability calculator factoring in soft/hard pity, 50/50 guarantees and Afterglow Coral cashback."
+    }
+    </script>
 
     <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
     <script data-goatcounter="https://bubartem.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -131,27 +162,39 @@
         <section class="content-box" aria-label="Calculator interface">
             <div class="header-row">
                 <h1 class="main-title">Wuthering Waves Gacha Calculator</h1>
+                <a href="https://forms.gle/WWf6rESYDqNEDmjU8" class="btn btn--feedback" target="_blank"
+                    rel="noopener noreferrer">Feedback</a>
+                <a href="https://discord.gg/gK9ahpJWCN" class="btn btn--discord" target="_blank"
+                    rel="noopener noreferrer">Discord</a>
                 <button id="start-tour-btn" class="btn btn--tour" type="button">Quick Tutorial</button>
             </div>
+            <div class="intro-subtext">
+                <p>Input your 5-star pity/guarantee and pull plan to calculate your odds or required pulls.</p>
+                <p>Add 4-star pity, owned Sequences, and rate-up A-ranks for accurate Coral cashback.</p>
+            </div>
+
             <div class="calculator-container">
                 <div class="tab-panel-card">
                     <div class="tab-nav">
                         <div class="button-container">
-                            <button class="tab-link active" data-tab-target="#pity-panel" role="tab" aria-controls="pity-panel" aria-selected="true">Pity</button>
+                            <button class="tab-link active" data-tab-target="#pity-panel" role="tab"
+                                aria-controls="pity-panel" aria-selected="true">Pity</button>
                             <button class="help-btn" data-help-key="pity-help" aria-label="Help for Entering Pity Data">
                                 ?
                             </button>
                         </div>
                         <div class="button-container">
-                            <button class="tab-link" data-tab-target="#constellation-panel" role="tab" aria-controls="constellation-panel">Owned
+                            <button class="tab-link" data-tab-target="#constellation-panel" role="tab"
+                                aria-controls="constellation-panel">Owned
                                 Characters</button>
-                            <button class="help-btn" data-help-key="constelation-help"
-                                aria-label="Help for Entering Constellation Data">
+                            <button class="help-btn" data-help-key="constellation-help"
+                                aria-label="Help for Entering Sequence Nodes Data">
                                 ?
                             </button>
                         </div>
                         <div class="button-container">
-                            <button class="tab-link" data-tab-target="#rateup-panel" role="tab" aria-controls="rateup-panel">Rate-Ups</button>
+                            <button class="tab-link" data-tab-target="#rateup-panel" role="tab"
+                                aria-controls="rateup-panel">Rate-Ups</button>
                             <button class="help-btn" data-help-key="rate-up-help"
                                 aria-label="Help for Entering Rate Up Data">
                                 ?
@@ -166,8 +209,12 @@
                                     <thead>
                                         <tr>
                                             <th></th>
-                                            <th colspan="2">⭐⭐⭐⭐</th>
-                                            <th colspan="2">⭐⭐⭐⭐⭐</th>
+                                            <th colspan="2">
+                                                <img src="/images/Icon_4_Stars.webp" width="115" height="25">
+                                            </th>
+                                            <th colspan="2">
+                                                <img src="/images/Icon_5_Stars.webp" width="115" height="25">
+                                            </th>
                                         </tr>
                                         <tr>
                                             <th></th>
@@ -190,13 +237,13 @@
                                         <tr>
                                             <th>Rarity</th>
                                             <th>None</th>
-                                            <th>m0</th>
-                                            <th>m1</th>
-                                            <th>m2</th>
-                                            <th>m3</th>
-                                            <th>m4</th>
-                                            <th>m5</th>
-                                            <th>m6</th>
+                                            <th>s0</th>
+                                            <th>s1</th>
+                                            <th>s2</th>
+                                            <th>s3</th>
+                                            <th>s4</th>
+                                            <th>s5</th>
+                                            <th>s6</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -217,7 +264,7 @@
                                 <thead>
                                     <tr>
                                         <th>Rate-Up Slot</th>
-                                        <th>Current Constellation</th>
+                                        <th>Current Sequence</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -268,15 +315,12 @@
                 <div class="pull-plan-section">
                     <div id="pull-plan">
                         <div class="button-container">
-                            <h2>Pull Plan</h2>
+                            <h2>Convene Pull Plan</h2>
                             <button class="help-btn" data-help-key="pull-plan-help" aria-label="Help for pull plan">
                                 ?
                             </button>
                         </div>
-                        <div class="row">
-                            <select class="rarity" onchange="updatePitySettings(this.value)">
-                                <option value="⭐⭐⭐⭐⭐">⭐⭐⭐⭐⭐</option>
-                            </select>
+                        <div class="row"> <!-- remove later -->
                         </div>
                     </div>
                     <div class="rows-container"></div>
@@ -301,7 +345,7 @@
                     </div>
                 </div>
             </div>
-            <section class="target-section" aria-labelledby="target-heading">
+            <section class="target-section">
                 <div class="target-header">
                     <div class="mode-toggle" role="tablist" aria-label="Calculator Mode">
                         <button type="button" role="tab" aria-selected="true" class="mode-tab is-active"
@@ -314,10 +358,6 @@
                         </button>
                     </div>
 
-                    <button type="button" class="help-btn" data-help-key="target-help"
-                        aria-label="Help for Target Probability and Pulls">
-                        ?
-                    </button>
                 </div>
 
                 <div class="mode-panel" data-panel="pulls">
@@ -367,7 +407,7 @@
                                         <img src="/images/Item_Radiant_Tide.webp" alt="" class="currency-icon"
                                             width="24" height="24">
                                     </span>
-                                    <output class="total-output" data-control="pulls">0</oustput>
+                                    <output class="total-output" data-control="pulls">0</output>
                                 </div>
                             </div>
                         </div>
@@ -399,7 +439,7 @@
                     </div>
                 </div>
             </section>
-            
+
             <div class="table-header-line">
                 <h2>Probability Distribution and Cashback</h2>
             </div>
@@ -429,15 +469,79 @@
                 </div>
             </div>
             <button id="toggle-buttons-btn" class="btn toggle--hide-buttons">Toggle Help Buttons</button>
+            <section class="faq-section" aria-labelledby="faq-heading">
+                <h2 id="faq-heading">Frequently Asked Questions:</h2>
+                <h3>1) What do Cashback, P10, Mean, and P90 mean?</h3>
+                <p>
+                    Cashback estimates how many extra pulls you can buy using the
+                    <strong>Afterglow Corals</strong> earned while pulling.
+                    <strong>Mean</strong> is the average cashback you can expect,
+                    <strong>P10</strong> is a low-luck outcome (10th percentile), and
+                    <strong>P90</strong> is a high-luck outcome (90th percentile).
+                </p>
+
+                <h3>2) How does Afterglow Coral cashback work (and why fill in Owned Characters)?</h3>
+                <p>
+                    Entering your current Characters Sequence Nodes gives more accurate cashback results
+                    because maxed-out (S6) Characters refund significantly more Corals per duplicate:
+                </p>
+                <ul>
+                    <li><strong>3 Afterglow Corals (0.375 pulls):</strong> 4-Star Character (below S6) or any
+                        4-Star Weapon.</li>
+                    <li><strong>8 Afterglow Corals (1 pull):</strong> Duplicate 4-Star Character with maxed Sequence
+                        Nodes
+                        (S6).</li>
+                    <li><strong>15 Afterglow Corals (1.875 pulls):</strong> 5-Star Character (below S6) or any
+                        5-Star Weapon.</li>
+                    <li><strong>40 Afterglow Corals (5 pulls):</strong> Duplicate 5-Star Character with maxed
+                        Sequence Nodes (S6).</li>
+                    <li>Extra <strong>30 Afterglow Corals (3.75 pulls):</strong> If 5-Star Character is non-featured.
+                    </li>
+
+                </ul>
+
+                <h3>3) How accurate is this Wuwa pull calculator?</h3>
+                <p>
+                    Unlike simulation-based tools, this calculator is using direct but fast and precise way to
+                    calculate probabilities and cashback mean. Cashback spread(p10 and p90) is approximate.
+                </p>
+
+                <h3>4) How does Wuthering Waves gacha system(Convene) work?</h3>
+                <ul>
+                    <li>
+                        <strong>Featured Resonator Convene (5-Star Character):</strong> Base rate: 0.8%, Soft pity
+                        starts at 66 by increasing rate 5 times by 4%, then 5 times by 8%, then by 10%, 12%, 14%, until
+                        reaching 100% at 79(hard pity, lower than the promised 80). Upon acquiring 5-Star there is a 50%
+                        chance to get the rate up Character or a standard one, if you got the standard one, next is
+                        guarantee (50/50).
+                    </li>
+                    <li>
+                        <strong>Featured Weapon Convene (5-Star Weapon):</strong> Base rate: 0.8%, Soft pity starts at
+                        66 by increasing rate 5 times by 4%, then 5 times by 8%, then by 10%, 12%, 14%, until reaching
+                        100% at 79(hard pity, lower than the promised 80). Featured weapon is guaranteed.
+                    </li>
+                    <li>
+                        <strong>4-Star Pity Reset:</strong> In Wuwa, pulling a 5-Star also resets your 4-Star pity
+                        counter.
+                    </li>
+                </ul>
+
+                <h3>5) How are Astrites, Lunites, and Corals converted to pulls?</h3>
+                <p>
+                    Pull conversion follows in-game rules, Astrites and Lunites are summed first and divided by
+                    160 to get pulls then summed with Afterglow Corals divided by 8. Leftover Corals
+                    currently do not carry over into cashback calculations.
+                </p>
+            </section>
 
             <h2>Feedback:</h2>
             <p>Leave suggestions(games/features) or report a bug here:
-                <a href="https://forms.gle/WWf6rESYDqNEDmjU8" class="soft-link" target="_blank"
-                    rel="noopener noreferrer">https://forms.gle/WWf6rESYDqNEDmjU8</a>
+                <a href="https://forms.gle/WWf6rESYDqNEDmjU8" class="btn btn--feedback" target="_blank"
+                    rel="noopener noreferrer">Feedback</a>
             </p>
             <p>Or use the discord server:
-                <a href="https://discord.gg/gK9ahpJWCN" class="soft-link" target="_blank"
-                    rel="noopener noreferrer">https://discord.gg/gK9ahpJWCN</a>
+                <a href="https://discord.gg/gK9ahpJWCN" class="btn btn--discord" target="_blank"
+                    rel="noopener noreferrer">Discord</a>
             </p>
         </section>
     </main>
@@ -461,7 +565,7 @@
             <td><input type="number" data-control="pity-4" class="custom-input" min="0" max="9"
                     aria-label="4-star pity count"></td>
             <td><input type="checkbox" class="guarantee-4" aria-label="4-star guarantee checkbox"></td>
-            <td><input type="number" data-control="pity-5" class="custom-input" min="0" max="89"
+            <td><input type="number" data-control="pity-5" class="custom-input" min="0" max="78"
                     aria-label="5-star pity count"></td>
             <td><input type="checkbox" class="guarantee-5" aria-label="5-star guarantee checkbox"></td>
         </tr>
@@ -491,9 +595,9 @@
             </div>
 
             <div class="paths">
-                <select class="first-select" aria-label="Starting constelation/refinement"></select>
+                <select class="first-select" aria-label="Starting sequence/refinement"></select>
                 <span class="arrow">→</span>
-                <select class="second-select" aria-label="Target constelation/refinement"></select>
+                <select class="second-select" aria-label="Target sequence/refinement"></select>
             </div>
 
             <button class="btn btn--chainAdd">⛓</button>
@@ -501,7 +605,7 @@
         </div>
     </template>
     <template id="const-column-template">
-        <td><input type="number" class="custom-input" value="0" aria-label="4-star const level number"></td>
+        <td><input type="number" class="custom-input" value="0" aria-label="Character Sequence Node level number"></td>
     </template>
 </body>
 

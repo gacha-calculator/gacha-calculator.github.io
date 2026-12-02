@@ -2,7 +2,7 @@ export const ODDS_SSR = [0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015,
 export const ODDS_SR = 0.085;
 
 export const gachaConfig = {
-    maxCharacterConstelation: 5,
+    maxCharacterConstellation: 5,
     rateUpCharacterSR: 2,
     poolStandardCharSSR: 49,
     poolCharSR: 25,

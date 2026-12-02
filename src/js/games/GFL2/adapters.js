@@ -1,6 +1,6 @@
 import { consolidateDistributionForCashback, consolidateProbabilitiesCheap, consolidateProbabilities, simplifyDistribution, normalizeCheap, checkIsEmpty, checkIsTarget } from '../common/common-helpers.js';
 import { makeDistributionArraysSSR, makeDistributionArraysSR, sortPitySSR } from '../common/make-distribution-arrays.js';
-import { ODDS_CHARACTER_SSR, ODDS_WEAPON_SSR, ODDS_SR, gachaConfig, RATE_UP_ODDS } from './config.js';
+import { ODDS_CHARACTER_SSR, ODDS_WEAPON_SSR, ODDS_SR, ODDS_WEAPON_SR, gachaConfig, RATE_UP_ODDS } from './config.js';
 import { WorkerManager } from '../../calculator/common/workers/worker-manager.js';
 import { rankUpSSRCheap } from '../common/common-pull-logic.js';
 
@@ -44,7 +44,7 @@ export const GFL2_ADAPTERS = {
     workerManager: new WorkerManager(),
     contexts: {
         contextSSR: { ODDS_CHARACTER_SSR, ODDS_WEAPON_SSR, SSR_CHAR_PITY, SSR_WEP_PITY, RATE_UP_ODDS },
-        contextSR: { ODDS_SR, SR_PITY },
+        contextSR: { ODDS_SR, ODDS_WEAPON_SR, SR_PITY },
         moduleType: moduleType
     },
     helpers: {
