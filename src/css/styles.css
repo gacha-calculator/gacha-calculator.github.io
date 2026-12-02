@@ -16,7 +16,7 @@ input::-webkit-inner-spin-button {
     --color-primary: #3a3a6a;
     --text-primary: #dfe2ec;
     --text-header: #f0f2f8;
-    --text-muted:   #9ca3b8;
+    --text-muted: #9ca3b8;
 }
 
 /* ========================
@@ -894,6 +894,10 @@ table td:first-child {
     background: rgba(0, 0, 0, 0.2);
 }
 
+.probability-table.morimens {
+    width: 530px;
+}
+
 .probability-table-wrapper {
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
@@ -1287,6 +1291,12 @@ table td:first-child {
         overflow-x: auto;
         min-width: 0;
     }
+
+    .probability-table.morimens {
+        width: calc(100vw - 20px);
+        overflow-x: auto;
+        min-width: 0;
+    }
 }
 
 @media (max-width: 530px) {
@@ -1418,6 +1428,7 @@ table td:first-child {
         margin-right: calc(32vw - 121px);
     }
 }
+
 .target-section {
     display: flex;
     flex-direction: column;
@@ -1616,6 +1627,7 @@ table td:first-child {
         display: none;
     }
 }
+
 .cashback-mode {
     display: flex;
     flex-direction: row;
@@ -1685,7 +1697,7 @@ a.btn {
 }
 
 /* Give buttons a bit of breathing room when placed inline inside paragraphs */
-p > a.btn {
+p>a.btn {
     margin-left: 0.35rem;
 }
 
@@ -1707,7 +1719,8 @@ p > a.btn {
 .btn--feedback {
     background-color: #673AB7;
     border: 1px solid #7E57C2;
-    border-radius: 4px; /* Google Material style */
+    border-radius: 4px;
+    /* Google Material style */
     color: #fff;
     font-weight: 500;
     letter-spacing: 0.01em;
@@ -1779,10 +1792,12 @@ p > a.btn {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: flex-start; /* stops space-between from spreading buttons apart */
+    justify-content: flex-start;
+    /* stops space-between from spreading buttons apart */
     gap: 0.5rem;
 }
 
 .header-row .main-title {
-    margin-right: auto; /* pushes the button group to the right; remove this line if you want the buttons right next to the title */
+    margin-right: auto;
+    /* pushes the button group to the right; remove this line if you want the buttons right next to the title */
 }
