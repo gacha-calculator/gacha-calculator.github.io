@@ -25,17 +25,17 @@
 
     <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
     <script data-goatcounter="https://bubartem.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-  <script type="module" crossorigin src="/assets/gfl2-CZw76H-m.js"></script>
-  <link rel="modulepreload" crossorigin href="/assets/recalc-inputs-C-BnpNBF.js">
+  <script type="module" crossorigin src="/assets/gfl2-DoSFbLvU.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/recalc-inputs-BtYTMAzU.js">
   <link rel="modulepreload" crossorigin href="/assets/solvers-QaLijcXn.js">
-  <link rel="modulepreload" crossorigin href="/assets/data-validator-CBI3sCc6.js">
+  <link rel="modulepreload" crossorigin href="/assets/data-validator-Bh1Hxl2o.js">
   <link rel="modulepreload" crossorigin href="/assets/cashback-helpers-DzFOhHrH.js">
-  <link rel="modulepreload" crossorigin href="/assets/worker-manager-C4OSyH1w.js">
+  <link rel="modulepreload" crossorigin href="/assets/worker-manager-Cu6SueV9.js">
   <link rel="modulepreload" crossorigin href="/assets/common-helpers-9TVvGZt4.js">
   <link rel="modulepreload" crossorigin href="/assets/make-distribution-arrays-Cl3ImG5G.js">
   <link rel="modulepreload" crossorigin href="/assets/common-pull-logic-CWsuZInA.js">
   <link rel="modulepreload" crossorigin href="/assets/cashback-Db1y27un.js">
-  <link rel="stylesheet" crossorigin href="/assets/styles-ozX7Ah6l.css">
+  <link rel="stylesheet" crossorigin href="/assets/styles-d3uPZZDj.css">
 </head>
 
 <body>
@@ -141,6 +141,10 @@
         <section class="content-box" aria-label="Calculator interface">
             <div class="header-row">
                 <h1 class="main-title">Girl's Frontline 2: Exilium Gacha Calculator</h1>
+                <a href="https://forms.gle/WWf6rESYDqNEDmjU8" class="btn btn--feedback" target="_blank"
+                    rel="noopener noreferrer">Feedback</a>
+                <a href="https://discord.gg/gK9ahpJWCN" class="btn btn--discord" target="_blank"
+                    rel="noopener noreferrer">Discord</a>
                 <button id="start-tour-btn" class="btn btn--tour" type="button">Quick Tutorial</button>
             </div>
             <div class="calculator-container">
@@ -155,7 +159,7 @@
                         <div class="button-container">
                             <button class="tab-link" data-tab-target="#constellation-panel" role="tab" aria-controls="constellation-panel">Owned
                                 Characters</button>
-                            <button class="help-btn" data-help-key="constelation-help"
+                            <button class="help-btn" data-help-key="constellation-help"
                                 aria-label="Help for Entering Constellation Data">
                                 ?
                             </button>
@@ -276,10 +280,7 @@
                                 ?
                             </button>
                         </div>
-                        <div class="row">
-                            <select class="rarity" onchange="updatePitySettings(this.value)">
-                                <option value="⭐⭐⭐⭐⭐">⭐⭐⭐⭐⭐</option>
-                            </select>
+                        <div class="row"> <!-- remove later -->
                         </div>
                     </div>
                     <div class="rows-container"></div>
@@ -304,7 +305,7 @@
                     </div>
                 </div>
             </div>
-            <section class="target-section" aria-labelledby="target-heading">
+            <section class="target-section" >
                 <div class="target-header">
                     <div class="mode-toggle" role="tablist" aria-label="Calculator Mode">
                         <button type="button" role="tab" aria-selected="true" class="mode-tab is-active"
@@ -317,10 +318,6 @@
                         </button>
                     </div>
 
-                    <button type="button" class="help-btn" data-help-key="target-help"
-                        aria-label="Help for Target Probability and Pulls">
-                        ?
-                    </button>
                 </div>
 
                 <div class="mode-panel" data-panel="pulls">
@@ -370,7 +367,7 @@
                                         <img src="/images/Item_Targeted_Access_Permission.webp" alt="" class="currency-icon"
                                             width="24" height="24">
                                     </span>
-                                    <output class="total-output" data-control="pulls">0</oustput>
+                                    <output class="total-output" data-control="pulls">0</output>
                                 </div>
                             </div>
                         </div>
@@ -493,9 +490,9 @@
             </div>
 
             <div class="paths">
-                <select class="first-select" aria-label="Starting constelation/refinement"></select>
+                <select class="first-select" aria-label="Starting constellation/refinement"></select>
                 <span class="arrow">→</span>
-                <select class="second-select" aria-label="Target constelation/refinement"></select>
+                <select class="second-select" aria-label="Target constellation/refinement"></select>
             </div>
 
             <button class="btn btn--chainAdd">⛓</button>

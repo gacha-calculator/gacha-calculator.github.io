@@ -4,9 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Honkai Star Rail Pull Calculator with Pity and Cashback (HSR)</title>
+    <title>HSR Pull Calculator with Pity and Cashback (Honkai Star Rail)</title>
     <meta name="description"
-        content="Calculate your HSR 5-star pull rates with your pity taken into account and cashback estimated with Gacha Calculator to better plan your warp pulls.">
+        content="Calculate your HSR 5-star pull odds with pity, 50/50 guarantees, and Starlight cashback taken into account! Converts your Jades & Starlights directly.">
     <link rel="canonical" href="https://gacha-calculator.github.io/HSR/">
     <!-- Favicon Links -->
     <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
@@ -16,26 +16,57 @@
     <link rel="shortcut icon" href="/favicon.ico">
     <meta name="msapplication-TileColor" content="#2b5797">
 
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
-        rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://gacha-calculator.github.io/HSR/">
+    <meta property="og:title" content="HSR Pull Calculator with Pity and Cashback (Honkai Star Rail)">
+    <meta property="og:description"
+        content="Calculate your HSR 5-star pull odds with pity, 50/50 guarantees, and Starlight cashback taken into account.">
+    <meta property="og:image" content="https://gacha-calculator.github.io/images/honkai_bg.webp">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="HSR Pull Calculator with Pity and Cashback (Honkai Star Rail)">
+    <meta name="twitter:description"
+        content="Calculate your HSR 5-star pull odds with pity, 50/50 guarantees, and Starlight cashback taken into account.">
+    <meta name="twitter:image" content="https://gacha-calculator.github.io/images/honkai_bg.webp">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "HSR Pull Calculator",
+      "alternateName": "Honkai Star Rail Gacha Calculator",
+      "url": "https://gacha-calculator.github.io/HSR/",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "Free Honkai Star Rail (HSR) pull probability calculator factoring in soft/hard pity, 50/50 guarantees and Starlight cashback."
+    }
+    </script>
 
     <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
     <script data-goatcounter="https://bubartem.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-  <script type="module" crossorigin src="/assets/hsr-BYsp4P3p.js"></script>
-  <link rel="modulepreload" crossorigin href="/assets/recalc-inputs-C-BnpNBF.js">
+  <script type="module" crossorigin src="/assets/hsr-DtEpqyVD.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/recalc-inputs-BtYTMAzU.js">
   <link rel="modulepreload" crossorigin href="/assets/solvers-QaLijcXn.js">
-  <link rel="modulepreload" crossorigin href="/assets/data-validator-CBI3sCc6.js">
+  <link rel="modulepreload" crossorigin href="/assets/data-validator-Bh1Hxl2o.js">
   <link rel="modulepreload" crossorigin href="/assets/cashback-helpers-DzFOhHrH.js">
-  <link rel="modulepreload" crossorigin href="/assets/worker-manager-C4OSyH1w.js">
+  <link rel="modulepreload" crossorigin href="/assets/worker-manager-Cu6SueV9.js">
   <link rel="modulepreload" crossorigin href="/assets/common-helpers-9TVvGZt4.js">
   <link rel="modulepreload" crossorigin href="/assets/make-distribution-arrays-Cl3ImG5G.js">
   <link rel="modulepreload" crossorigin href="/assets/common-pull-logic-CWsuZInA.js">
   <link rel="modulepreload" crossorigin href="/assets/cashback-Db1y27un.js">
-  <link rel="stylesheet" crossorigin href="/assets/styles-ozX7Ah6l.css">
+  <link rel="stylesheet" crossorigin href="/assets/styles-d3uPZZDj.css">
 </head>
 
 <body>
@@ -141,27 +172,40 @@
         <section class="content-box" aria-label="Calculator interface">
             <div class="header-row">
                 <h1 class="main-title">Honkai Star Rail Gacha Calculator</h1>
+                <a href="https://forms.gle/WWf6rESYDqNEDmjU8" class="btn btn--feedback" target="_blank"
+                    rel="noopener noreferrer">Feedback</a>
+                <a href="https://discord.gg/gK9ahpJWCN" class="btn btn--discord" target="_blank"
+                    rel="noopener noreferrer">Discord</a>
                 <button id="start-tour-btn" class="btn btn--tour" type="button">Quick Tutorial</button>
             </div>
+            <div class="intro-subtext">
+                <p>Input your 5-Star pity/guarantee and pull plan to calculate your odds or required pulls.</p>
+                <p>Add 4-Star pity, owned Eidolons, standard characters, and rate-up 4-Stars for accurate Starlight
+                    cashback.</p>
+            </div>
+
             <div class="calculator-container">
                 <div class="tab-panel-card">
                     <div class="tab-nav">
                         <div class="button-container">
-                            <button class="tab-link active" data-tab-target="#pity-panel" role="tab" aria-controls="pity-panel" aria-selected="true">Pity</button>
+                            <button class="tab-link active" data-tab-target="#pity-panel" role="tab"
+                                aria-controls="pity-panel" aria-selected="true">Pity</button>
                             <button class="help-btn" data-help-key="pity-help" aria-label="Help for Entering Pity Data">
                                 ?
                             </button>
                         </div>
                         <div class="button-container">
-                            <button class="tab-link" data-tab-target="#constellation-panel" role="tab" aria-controls="constellation-panel">Owned
+                            <button class="tab-link" data-tab-target="#constellation-panel" role="tab"
+                                aria-controls="constellation-panel">Owned
                                 Characters</button>
-                            <button class="help-btn" data-help-key="constelation-help"
-                                aria-label="Help for Entering Constellation Data">
+                            <button class="help-btn" data-help-key="constellation-help"
+                                aria-label="Help for Entering Eidolon Data">
                                 ?
                             </button>
                         </div>
                         <div class="button-container">
-                            <button class="tab-link" data-tab-target="#custom-standards-panel" role="tab" aria-controls="custom-standards-panel">Standard
+                            <button class="tab-link" data-tab-target="#custom-standards-panel" role="tab"
+                                aria-controls="custom-standards-panel">Standard
                                 Characters</button>
                             <button class="help-btn" data-help-key="standard-help"
                                 aria-label="Help for Entering Custom Standard Characters">
@@ -169,7 +213,8 @@
                             </button>
                         </div>
                         <div class="button-container">
-                            <button class="tab-link" data-tab-target="#rateup-panel" role="tab" aria-controls="rateup-panel">Rate-Ups</button>
+                            <button class="tab-link" data-tab-target="#rateup-panel" role="tab"
+                                aria-controls="rateup-panel">Rate-Ups</button>
                             <button class="help-btn" data-help-key="rate-up-help"
                                 aria-label="Help for Entering Rate Up Data">
                                 ?
@@ -185,7 +230,7 @@
                                         <tr>
                                             <th></th>
                                             <th colspan="2">⭐⭐⭐⭐</th>
-                                            <th colspan="3">⭐⭐⭐⭐⭐</th>
+                                            <th colspan="2">⭐⭐⭐⭐⭐</th>
                                         </tr>
                                         <tr>
                                             <th></th>
@@ -234,7 +279,7 @@
                                 <thead>
                                     <tr>
                                         <th>Rate-Up Slot</th>
-                                        <th>Current Constellation</th>
+                                        <th>Current Eidolon</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -242,49 +287,49 @@
                                         <td><select class="custom-select" data-control="standard-slot-1"
                                                 aria-label="First Rate up 5-star slot"></select></td>
                                         <td><select class="custom-select" data-control="rate-up-slot-1"
-                                                aria-label="First Rate up 5-star slot's constellation level"></select>
+                                                aria-label="First Rate up 5-star slot's eidolon level"></select>
                                         </td>
                                     </tr>
                                     <tr>
                                         <td><select class="custom-select" data-control="standard-slot-2"
                                                 aria-label="Second Rate up 5-star slot"></select></td>
                                         <td><select class="custom-select" data-control="rate-up-slot-2"
-                                                aria-label="Second Rate up 5-star slot's constellation level"></select>
+                                                aria-label="Second Rate up 5-star slot's eidolon level"></select>
                                         </td>
                                     </tr>
                                     <tr>
                                         <td><select class="custom-select" data-control="standard-slot-3"
                                                 aria-label="Third Rate up 5-star slot"></select></td>
                                         <td><select class="custom-select" data-control="rate-up-slot-3"
-                                                aria-label="Third Rate up 5-star slot's constellation level"></select>
+                                                aria-label="Third Rate up 5-star slot's eidolon level"></select>
                                         </td>
                                     </tr>
                                     <tr>
                                         <td><select class="custom-select" data-control="standard-slot-4"
                                                 aria-label="Fourth Rate up 5-star slot"></select></td>
                                         <td><select class="custom-select" data-control="rate-up-slot-4"
-                                                aria-label="Fourth Rate up 5-star slot's constellation level"></select>
+                                                aria-label="Fourth Rate up 5-star slot's eidolon level"></select>
                                         </td>
                                     </tr>
                                     <tr>
                                         <td><select class="custom-select" data-control="standard-slot-5"
                                                 aria-label="Fifth Rate up 5-star slot"></select></td>
                                         <td><select class="custom-select" data-control="rate-up-slot-5"
-                                                aria-label="Fifth Rate up 5-star slot's constellation level"></select>
+                                                aria-label="Fifth Rate up 5-star slot's eidolon level"></select>
                                         </td>
                                     </tr>
                                     <tr>
                                         <td><select class="custom-select" data-control="standard-slot-6"
                                                 aria-label="Sixth Rate up 5-star slot"></select></td>
                                         <td><select class="custom-select" data-control="rate-up-slot-6"
-                                                aria-label="Sixth Rate up 5-star slot's constellation level"></select>
+                                                aria-label="Sixth Rate up 5-star slot's eidolon level"></select>
                                         </td>
                                     </tr>
                                     <tr>
                                         <td><select class="custom-select" data-control="standard-slot-7"
                                                 aria-label="Seventh Rate up 5-star slot"></select></td>
                                         <td><select class="custom-select" data-control="rate-up-slot-7"
-                                                aria-label="Seventh Rate up 5-star slot's constellation level"></select>
+                                                aria-label="Seventh Rate up 5-star slot's eidolon level"></select>
                                         </td>
                                     </tr>
                                 </tbody>
@@ -297,7 +342,7 @@
                                 <thead>
                                     <tr>
                                         <th>Rate-Up Slot</th>
-                                        <th>Current Constellation</th>
+                                        <th>Current Eidolon</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -348,15 +393,12 @@
                 <div class="pull-plan-section">
                     <div id="pull-plan">
                         <div class="button-container">
-                            <h2>Pull Plan</h2>
+                            <h2>Warp Pull Plan</h2>
                             <button class="help-btn" data-help-key="pull-plan-help" aria-label="Help for pull plan">
                                 ?
                             </button>
                         </div>
-                        <div class="row">
-                            <select class="rarity" onchange="updatePitySettings(this.value)">
-                                <option value="⭐⭐⭐⭐⭐">⭐⭐⭐⭐⭐</option>
-                            </select>
+                        <div class="row"> <!-- remove later -->
                         </div>
                     </div>
                     <div class="rows-container"></div>
@@ -381,7 +423,7 @@
                     </div>
                 </div>
             </div>
-            <section class="target-section" aria-labelledby="target-heading">
+            <section class="target-section">
                 <div class="target-header">
                     <div class="mode-toggle" role="tablist" aria-label="Calculator Mode">
                         <button type="button" role="tab" aria-selected="true" class="mode-tab is-active"
@@ -394,10 +436,6 @@
                         </button>
                     </div>
 
-                    <button type="button" class="help-btn" data-help-key="target-help"
-                        aria-label="Help for Target Probability and Pulls">
-                        ?
-                    </button>
                 </div>
 
                 <div class="mode-panel" data-panel="pulls">
@@ -416,8 +454,8 @@
                                 <label class="field">
                                     <span class="field-label">
                                         Jades
-                                        <img src="/images/Item_Stellar_Jade.webp" alt="" class="currency-icon" width="24"
-                                            height="24">
+                                        <img src="/images/Item_Stellar_Jade.webp" alt="" class="currency-icon"
+                                            width="24" height="24">
                                     </span>
                                     <input type="number" data-control="currency" class="custom-input" min="0"
                                         max="999999" placeholder="0">
@@ -426,8 +464,8 @@
                                 <label class="field">
                                     <span class="field-label">
                                         Shards
-                                        <img src="/images/Item_Oneiric_Shard.webp" alt="" class="currency-icon" width="24"
-                                            height="24">
+                                        <img src="/images/Item_Oneiric_Shard.webp" alt="" class="currency-icon"
+                                            width="24" height="24">
                                     </span>
                                     <input type="number" data-control="premium_currency" class="custom-input" min="0"
                                         max="999999" placeholder="0">
@@ -447,7 +485,7 @@
                                         <img src="/images/Item_Star_Rail_Special_Pass.webp" alt="" class="currency-icon"
                                             width="24" height="24">
                                     </span>
-                                    <output class="total-output" data-control="pulls">0</oustput>
+                                    <output class="total-output" data-control="pulls">0</output>
                                 </div>
                             </div>
                         </div>
@@ -479,7 +517,7 @@
                     </div>
                 </div>
             </section>
-            
+
             <div class="table-header-line">
                 <h2>Probability Distribution and Cashback</h2>
             </div>
@@ -509,15 +547,73 @@
                 </div>
             </div>
             <button id="toggle-buttons-btn" class="btn toggle--hide-buttons">Toggle Help Buttons</button>
+            <section class="faq-section" aria-labelledby="faq-heading">
+                <h2 id="faq-heading">Frequently Asked Questions:</h2>
+                <h3>1) What do Cashback, P10, Mean, and P90 mean?</h3>
+                <p>
+                    Cashback estimates how many extra pulls you can buy using the
+                    <strong>Undying Starlight</strong> earned while pulling.
+                    <strong>Mean</strong> is the average cashback you can expect,
+                    <strong>P10</strong> is a low-luck outcome (10th percentile), and
+                    <strong>P90</strong> is a high-luck outcome (90th percentile).
+                </p>
+
+                <h3>2) How does Undying Starlight cashback work (and why fill in Owned Characters)?</h3>
+                <p>
+                    Entering your current Character Eidolons gives more accurate cashback results
+                    because maxed-out (E6) Characters refund significantly more Starlights per duplicate:
+                </p>
+                <ul>
+                    <li><strong>8 Undying Starlights (0.4 pulls):</strong> Duplicate 4-Star Character (below E6) or any
+                        4-Star Light Cone.</li>
+                    <li><strong>20 Undying Starlights (1 pull):</strong> Duplicate 4-Star Character with maxed Eidolons
+                        (E6).</li>
+                    <li><strong>40 Undying Starlights (2 pulls):</strong> Duplicate 5-Star Character (below E6) or any
+                        5-Star Light Cone.</li>
+                    <li><strong>100 Undying Starlights (5 pulls):</strong> Duplicate 5-Star Character with maxed
+                        Eidolons (E6).</li>
+                </ul>
+
+                <h3>3) How accurate is this HSR pull calculator?</h3>
+                <p>
+                    Unlike simulation-based tools, this calculator is using direct but fast and precise way to
+                    calculate probabilities and cashback mean. Cashback spread(p10 and p90) is approximate.
+                </p>
+
+                <h3>4) How does Honkai Star Rail gacha system(Warp) work?</h3>
+                <ul>
+                    <li>
+                        <strong>Character Event (5-Star Character):</strong> Base rate: 0.6%, Soft pity starts at 74 by
+                        increasing rate by 6% each pull, until reaching 100% at 90(hard pity). Upon acquiring 5-Star
+                        there is a 56.25% (it's higher than 50% since in HSR the featured character is also in the loss
+                        pool somehow) chance to get the rate up Character or a standard one, if you got the standard
+                        one, next is guarantee (50/50).
+                    </li>
+                    <li>
+                        <strong>Light Cone Event (5-Star Light Cone):</strong> Base rate: 0.8%, Soft pity starts at 66
+                        by increasing rate by 7% each pull, until reaching 100% at 80(hard pity). Upon acquiring 5-Star
+                        there is a 78.125% (See above) chance to get the rate up Light Cone or a standard one, if you
+                        got the standard one, next is guarantee (75/25).
+                    </li>
+                </ul>
+
+                <h3>5) How are Jades, Shards, and Starlights converted to pulls?</h3>
+                <p>
+                    Pull conversion follows in-game rules, Stellar Jades and Oneiric Shards are summed first and divided
+                    by
+                    160 to get pulls then summed with Undying Starlights divided by 20. Leftover Starlights
+                    currently do not carry over into cashback calculations.
+                </p>
+            </section>
 
             <h2>Feedback:</h2>
             <p>Leave suggestions(games/features) or report a bug here:
-                <a href="https://forms.gle/WWf6rESYDqNEDmjU8" class="soft-link" target="_blank"
-                    rel="noopener noreferrer">https://forms.gle/WWf6rESYDqNEDmjU8</a>
+                <a href="https://forms.gle/WWf6rESYDqNEDmjU8" class="btn btn--feedback" target="_blank"
+                    rel="noopener noreferrer">Feedback</a>
             </p>
             <p>Or use the discord server:
-                <a href="https://discord.gg/gK9ahpJWCN" class="soft-link" target="_blank"
-                    rel="noopener noreferrer">https://discord.gg/gK9ahpJWCN</a>
+                <a href="https://discord.gg/gK9ahpJWCN" class="btn btn--discord" target="_blank"
+                    rel="noopener noreferrer">Discord</a>
             </p>
         </section>
     </main>
@@ -571,9 +667,9 @@
             </div>
 
             <div class="paths">
-                <select class="first-select" aria-label="Starting constelation/refinement"></select>
+                <select class="first-select" aria-label="Starting eidolon/superimposition"></select>
                 <span class="arrow">→</span>
-                <select class="second-select" aria-label="Target constelation/refinement"></select>
+                <select class="second-select" aria-label="Target eidolon/superimposition"></select>
             </div>
 
             <button class="btn btn--chainAdd">⛓</button>
@@ -581,7 +677,7 @@
         </div>
     </template>
     <template id="const-column-template">
-        <td><input type="number" class="custom-input" value="0" aria-label="4-star const level number"></td>
+        <td><input type="number" class="custom-input" value="0" aria-label="Character Eidolon level number"></td>
     </template>
 </body>
 

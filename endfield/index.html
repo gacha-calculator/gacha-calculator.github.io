@@ -25,11 +25,11 @@
 
     <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
     <script data-goatcounter="https://bubartem.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-  <script type="module" crossorigin src="/assets/endfield-DTWOTHVe.js"></script>
-  <link rel="modulepreload" crossorigin href="/assets/recalc-inputs-C-BnpNBF.js">
+  <script type="module" crossorigin src="/assets/endfield-D--OM4uo.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/recalc-inputs-BtYTMAzU.js">
   <link rel="modulepreload" crossorigin href="/assets/solvers-QaLijcXn.js">
   <link rel="modulepreload" crossorigin href="/assets/cashback-helpers-DzFOhHrH.js">
-  <link rel="stylesheet" crossorigin href="/assets/styles-ozX7Ah6l.css">
+  <link rel="stylesheet" crossorigin href="/assets/styles-d3uPZZDj.css">
 </head>
 
 <body>
@@ -135,6 +135,10 @@
         <section class="content-box" aria-label="Calculator interface">
             <div class="header-row">
                 <h1 class="main-title">Arknights: Endfield Gacha Calculator</h1>
+                <a href="https://forms.gle/WWf6rESYDqNEDmjU8" class="btn btn--feedback" target="_blank"
+                    rel="noopener noreferrer">Feedback</a>
+                <a href="https://discord.gg/gK9ahpJWCN" class="btn btn--discord" target="_blank"
+                    rel="noopener noreferrer">Discord</a>
                 <button id="start-tour-btn" class="btn btn--tour" type="button">Quick Tutorial</button>
             </div>
             <div class="calculator-container">
@@ -151,7 +155,7 @@
                             <button class="tab-link" data-tab-target="#constellation-panel" role="tab"
                                 aria-controls="constellation-panel">Owned
                                 Characters</button>
-                            <button class="help-btn" data-help-key="constelation-help"
+                            <button class="help-btn" data-help-key="constellation-help"
                                 aria-label="Help for Entering Constellation Data">
                                 ?
                             </button>
@@ -274,7 +278,7 @@
                     </div>
                 </div>
             </div>
-            <section class="target-section" aria-labelledby="target-heading">
+            <section class="target-section" >
                 <div class="target-header">
                     <div class="mode-toggle" role="tablist" aria-label="Calculator Mode">
                         <button type="button" role="tab" aria-selected="true" class="mode-tab is-active"
@@ -287,10 +291,6 @@
                         </button>
                     </div>
 
-                    <button type="button" class="help-btn" data-help-key="target-help"
-                        aria-label="Help for Target Probability and Pulls">
-                        ?
-                    </button>
                 </div>
 
                 <div class="mode-panel" data-panel="pulls">
@@ -340,7 +340,7 @@
                                         <img src="/images/Item_Permit.webp" alt="" class="currency-icon" width="24"
                                             height="24">
                                     </span>
-                                    <output class="total-output" data-control="pulls">0</oustput>
+                                    <output class="total-output" data-control="pulls">0</output>
                                 </div>
                             </div>
 
@@ -369,7 +369,7 @@
                                         <img src="/images/Item_Arsenal_Ticket.webp" alt="" class="currency-icon"
                                             width="24" height="24">
                                     </span>
-                                    <output class="total-output" data-control="pulls_weapon">0</oustput>
+                                    <output class="total-output" data-control="pulls_weapon">0</output>
                                 </div>
 
                                 (1 issue = 10 pulls)
@@ -483,9 +483,9 @@
             </select>
 
             <div class="paths">
-                <select class="first-select" aria-label="Starting constelation/refinement"></select>
+                <select class="first-select" aria-label="Starting constellation/refinement"></select>
                 <span class="arrow">→</span>
-                <select class="second-select" aria-label="Target constelation/refinement"></select>
+                <select class="second-select" aria-label="Target constellation/refinement"></select>
             </div>
 
             <button class="btn btn--delete">×</button>
