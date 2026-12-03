@@ -4,10 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Reverse: 1999 Gacha Calculator</title>
+    <title>Reverse: 1999 Pull Calculator with Pity and Cashback</title>
     <meta name="description"
-        content="Calculate your Reverse: 1999 6-star pull rates with your pity taken into account and cashback estimated with Gacha Calculator to better plan your unilog pulls.">
-
+        content="Calculate your Reverse 6-Star pull odds with pity, 50/50 guarantees, and Albums cashback taken into account! Converts your Clear Drops & Albums directly.">
     <!-- Favicon Links -->
     <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
@@ -16,19 +15,50 @@
     <link rel="shortcut icon" href="/favicon.ico">
     <meta name="msapplication-TileColor" content="#2b5797">
 
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
-        rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://gacha-calculator.github.io/R1999/">
+    <meta property="og:title" content="Reverse: 1999 Pull Calculator with Pity and Cashback.">
+    <meta property="og:description"
+        content="Calculate your Reverse 6-Star pull odds with pity, 50/50 guarantees, and Albums cashback taken into account.">
+    <meta property="og:image" content="https://gacha-calculator.github.io/images/reverse_bg.webp">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Reverse: 1999 Pull Calculator with Pity and Cashback.">
+    <meta name="twitter:description"
+        content="Calculate your Reverse 6-Star pull odds with pity, 50/50 guarantees, and Albums cashback taken into account.">
+    <meta name="twitter:image" content="https://gacha-calculator.github.io/images/reverse_bg.webp">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Reverse: 1999 Pull Calculator",
+      "alternateName": "Reverse Pull Calculator",
+      "url": "https://gacha-calculator.github.io/R1999/",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "Free Reverse: 1999 pull probability calculator factoring in soft/hard pity, 50/50 guarantees and Lost Albums cashback."
+    }
+    </script>
 
     <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
     <script data-goatcounter="https://bubartem.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-  <script type="module" crossorigin src="/assets/r1999-B2gz8ibk.js"></script>
-  <link rel="modulepreload" crossorigin href="/assets/recalc-inputs-BtYTMAzU.js">
+  <script type="module" crossorigin src="/assets/r1999-DPHCsPcx.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/recalc-inputs-BhNlHlit.js">
   <link rel="modulepreload" crossorigin href="/assets/solvers-QaLijcXn.js">
-  <link rel="modulepreload" crossorigin href="/assets/data-validator-Bh1Hxl2o.js">
+  <link rel="modulepreload" crossorigin href="/assets/data-validator-BPdNeGgc.js">
   <link rel="modulepreload" crossorigin href="/assets/common-helpers-9TVvGZt4.js">
   <link rel="stylesheet" crossorigin href="/assets/styles-bh0otRiP.css">
 </head>
@@ -142,26 +172,34 @@
                     rel="noopener noreferrer">Discord</a>
                 <button id="start-tour-btn" class="btn btn--tour" type="button">Quick Tutorial</button>
             </div>
+            <div class="intro-subtext">
+                <p>Input your 6-Star pity/guarantee and pull plan to calculate your odds or required pulls.</p>
+                <p>Add 5-Star pity(per banner), owned Portraits, and rate-up 5-Stars for accurate Lost Albums
+                    cashback.</p>
+            </div>
 
             <div class="calculator-container">
                 <div class="tab-panel-card">
                     <div class="tab-nav">
                         <div class="button-container">
-                            <button class="tab-link active" data-tab-target="#pity-panel" role="tab" aria-controls="pity-panel" aria-selected="true">Pity</button>
+                            <button class="tab-link active" data-tab-target="#pity-panel" role="tab"
+                                aria-controls="pity-panel" aria-selected="true">Pity</button>
                             <button class="help-btn" data-help-key="pity-help" aria-label="Help for Entering Pity Data">
                                 ?
                             </button>
                         </div>
                         <div class="button-container">
-                            <button class="tab-link" data-tab-target="#constellation-panel" role="tab" aria-controls="constellation-panel">Owned
+                            <button class="tab-link" data-tab-target="#constellation-panel" role="tab"
+                                aria-controls="constellation-panel">Owned
                                 Characters</button>
                             <button class="help-btn" data-help-key="constellation-help"
-                                aria-label="Help for Entering Constellation Data">
+                                aria-label="Help for Entering Portrait Data">
                                 ?
                             </button>
                         </div>
                         <div class="button-container">
-                            <button class="tab-link" data-tab-target="#rateup-panel" role="tab" aria-controls="rateup-panel">Rate-Ups</button>
+                            <button class="tab-link" data-tab-target="#rateup-panel" role="tab"
+                                aria-controls="rateup-panel">Rate-Ups</button>
                             <button class="help-btn" data-help-key="rate-up-help"
                                 aria-label="Help for Entering Rate Up Data">
                                 ?
@@ -207,10 +245,10 @@
                                     </thead>
                                     <tbody>
                                         <tr data-rarity="5">
-                                            <td>5★</td>
+                                            <td>6★</td>
                                         </tr>
                                         <tr data-rarity="4">
-                                            <td>4★</td>
+                                            <td>5★</td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -223,7 +261,7 @@
                                 <thead>
                                     <tr>
                                         <th>Rate-Up Slot</th>
-                                        <th>Current Constellation</th>
+                                        <th>Current Portrait</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -267,23 +305,19 @@
                 <div class="pull-plan-section">
                     <div id="pull-plan">
                         <div class="button-container">
-                            <h2>Pull Plan</h2>
+                            <h2>Summons Pull Plan</h2>
                             <button class="help-btn" data-help-key="pull-plan-help" aria-label="Help for pull plan">
                                 ?
                             </button>
                         </div>
                         <div class="row">
-                            <select class="rarity" onchange="updatePitySettings(this.value)">
-                                <option value="⭐⭐⭐⭐⭐⭐">⭐⭐⭐⭐⭐⭐</option>
-                            </select>
                         </div>
                     </div>
                     <div class="rows-container"></div>
                     <button id="add-btn" class="btn btn--add" type="button">+</button>
                     <div class="calculate-section">
                         <button class="btn btn--calculate_no_cashback" id="calculate-btn_no_cashback"
-                            type="button">Calculate without
-                            cashback</button>
+                            type="button">Calculate without cashback</button>
                         <div class="button-row">
                             <button class="btn btn--calculate" id="calculate-btn" type="button">Calculate</button>
                             <button class="btn btn--calculate_stop" id="calculate-stop-btn" type="button">Stop</button>
@@ -300,7 +334,7 @@
                     </div>
                 </div>
             </div>
-            <section class="target-section" >
+            <section class="target-section">
                 <div class="target-header">
                     <div class="mode-toggle" role="tablist" aria-label="Calculator Mode">
                         <button type="button" role="tab" aria-selected="true" class="mode-tab is-active"
@@ -321,8 +355,8 @@
                             <div class="currency-grid">
                                 <label class="field">
                                     <span class="field-label">Unilogs
-                                        <img src="/images/Item_Unilog.webp" alt="" class="currency-icon"
-                                            width="24" height="24">
+                                        <img src="/images/Item_Unilog.webp" alt="" class="currency-icon" width="24"
+                                            height="24">
                                     </span>
                                     <input type="number" data-control="wishes" class="custom-input" min="0" max="9999"
                                         placeholder="0">
@@ -341,8 +375,8 @@
                                 <label class="field">
                                     <span class="field-label">
                                         Crystal Drops
-                                        <img src="/images/Item_Crystal_Drop.webp" alt="" class="currency-icon" width="24"
-                                            height="24">
+                                        <img src="/images/Item_Crystal_Drop.webp" alt="" class="currency-icon"
+                                            width="24" height="24">
                                     </span>
                                     <input type="number" data-control="premium_currency" class="custom-input" min="0"
                                         max="999999" placeholder="0">
@@ -359,8 +393,8 @@
                                 <span class="operator" aria-hidden="true">=</span>
                                 <div class="field field-total">
                                     <span class="field-label">Total Pulls Budget
-                                        <img src="/images/Item_Unilog.webp" alt="" class="currency-icon"
-                                            width="24" height="24">
+                                        <img src="/images/Item_Unilog.webp" alt="" class="currency-icon" width="24"
+                                            height="24">
                                     </span>
                                     <output class="total-output" data-control="pulls">0</output>
                                 </div>
@@ -394,7 +428,7 @@
                     </div>
                 </div>
             </section>
-            
+
             <div class="table-header-line">
                 <h2>Probability Distribution and Cashback</h2>
             </div>
@@ -424,15 +458,73 @@
                 </div>
             </div>
             <button id="toggle-buttons-btn" class="btn toggle--hide-buttons">Toggle Help Buttons</button>
+            <section class="faq-section" aria-labelledby="faq-heading">
+                <h2 id="faq-heading">Frequently Asked Questions:</h2>
+                <h3>1) What do Cashback, P10, Mean, and P90 mean?</h3>
+                <p>
+                    Cashback estimates how many extra pulls you can buy using the
+                    <strong>Lost Almbums</strong> earned while pulling.
+                    <strong>Mean</strong> is the average cashback you can expect,
+                    <strong>P10</strong> is a low-luck outcome (10th percentile), and
+                    <strong>P90</strong> is a high-luck outcome (90th percentile). Do note however that in Reverse for
+                    f2p/low spender there are typically better ways to spend lost albums so plan accordingly!
+                </p>
+
+                <h3>2) How does Lost Album cashback work (and why fill in Owned Characters)?</h3>
+                <p>
+                    Entering your current Character Portraits gives more accurate cashback results
+                    because maxed-out (P5) Characters refund significantly more Albums per duplicate:
+                </p>
+                <ul>
+                    <li><strong>3 Lost Albums (0.3 pulls):</strong> Duplicate 5-Star Characters (below P5).</li>
+                    <li><strong>7 Lost Albums (0.7 pull):</strong> Duplicate 5-Star Characters with maxed
+                        Portraits (P5).</li>
+                    <li><strong>12 Lost Albums (1.2 pulls):</strong> Duplicate 6-Star Characters (below P5)</li>
+                    <li><strong>28 Lost Albums (2.8 pulls):</strong> Duplicate 6-Star Characters with maxed
+                        Portraits (P5).</li>
+                </ul>
+
+                <h3>3) How accurate is this Reverse pull calculator?</h3>
+                <p>
+                    Unlike simulation-based tools, this calculator is using direct but fast and precise way to
+                    calculate probabilities and cashback mean. Cashback spread(p10 and p90) is approximate.
+                </p>
+
+                <h3>4) How does Reverse gacha system(Summon) work?</h3>
+                <ul>
+                    <li>
+                        <strong>Time-Limited Banner (6-Star Characters):</strong> Base rate: 1.5%, Soft pity starts at
+                        61 by increasing rate by 2.5% each pull, until jumping to 100% at 70(hard pity). Upon
+                        acquiring 6-Star there is a 50% chance to get the rate up character or a standard one, if you
+                        got the standard one, next is guarantee (50/50). Note that unlike other gachas of this type
+                        Reverse has notably higher base rate and fairly weak soft pity, making pulls much more spread
+                        out (Earlies are far more likely, but so is hard pity)
+                    </li>
+                    <li>
+                        <strong>No weapon banner? Huge.</strong>
+                    </li>
+                    <li>
+                        Lots of different banners so for each row of the plan you can input 5-Star pity and guarantee,
+                        if you keep pulling on the same type of banner you can leave it empty for the subsequent ones.
+                    </li>
+                </ul>
+
+                <h3>5) How are Clear drops, Crystal drops, and Lost Albums to pulls?</h3>
+                <p>
+                    Pull conversion follows in-game rules, Clear drops and Crystal drops are summed first and divided by
+                    180 to get pulls then summed with Lost Albums divided by 10. Leftover Lost Albums
+                    currently do not carry over into cashback calculations.
+                </p>
+            </section>
 
             <h2>Feedback:</h2>
-            <p>Leave suggestions(games/features) or report a bug here:
-                <a href="https://forms.gle/WWf6rESYDqNEDmjU8" class="soft-link" target="_blank"
-                    rel="noopener noreferrer">https://forms.gle/WWf6rESYDqNEDmjU8</a>
+            <p>Please leave suggestions(games/features) or report a bug here:
+                <a href="https://forms.gle/WWf6rESYDqNEDmjU8" class="btn btn--feedback" target="_blank"
+                    rel="noopener noreferrer">Feedback</a>
             </p>
-            <p>Or use the discord server:
-                <a href="https://discord.gg/gK9ahpJWCN" class="soft-link" target="_blank"
-                    rel="noopener noreferrer">https://discord.gg/gK9ahpJWCN</a>
+            <p>Or use the discord server for the same, or to ask a question directly:
+                <a href="https://discord.gg/gK9ahpJWCN" class="btn btn--discord" target="_blank"
+                    rel="noopener noreferrer">Discord</a>
             </p>
         </section>
     </main>
@@ -483,9 +575,9 @@
                 <input type="checkbox" class="guarantee-4">
             </div>
             <div class="paths">
-                <select class="first-select" aria-label="Starting constellation/refinement"></select>
+                <select class="first-select" aria-label="Starting Portrait"></select>
                 <span class="arrow">→</span>
-                <select class="second-select" aria-label="Target constellation/refinement"></select>
+                <select class="second-select" aria-label="Target Portrait"></select>
             </div>
 
             <button class="btn btn--chainAdd">⛓</button>
@@ -493,7 +585,7 @@
         </div>
     </template>
     <template id="const-column-template">
-        <td><input type="number" class="custom-input" value="0" aria-label="4-star const level number"></td>
+        <td><input type="number" class="custom-input" value="0" aria-label="Portrait level number"></td>
     </template>
 </body>
 

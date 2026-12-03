@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Arknights: Endfield Pull Calculator with Pity and Cashback (AKE)</title>
     <meta name="description"
-        content="Calculate your Arknights: endfield 6-star pull rates with your pity taken into account and cashback with arsenal tickets estimated with Gacha Calculator to better plan your Headhunt pulls.">
+        content="Calculate your Arknights: Endfield 6-Star pull odds with pity, 120 pull guarantees, tokens and Quotas cashback taken into account and Expected Arsenal Tickets estimated!">
     <link rel="canonical" href="https://gacha-calculator.github.io/endfield/">
     <!-- Favicon Links -->
     <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
@@ -16,17 +16,48 @@
     <link rel="shortcut icon" href="/favicon.ico">
     <meta name="msapplication-TileColor" content="#2b5797">
 
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
-        rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://gacha-calculator.github.io/endfield/">
+    <meta property="og:title" content="Arknights: Endfield Pull Calculator with Pity and Cashback (AKE)">
+    <meta property="og:description"
+        content="Calculate your Arknights: Endfield 6-Star pull odds with pity, 120 pull guarantees, tokens and Quotas cashback taken into account and Expected Arsenal Tickets estimated.">
+    <meta property="og:image" content="https://gacha-calculator.github.io/images/arknights_endfield_bg.webp">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Arknights: Endfield Pull Calculator with Pity and Cashback (AKE)">
+    <meta name="twitter:description"
+        content="Calculate your Arknights: Endfield 6-Star pull odds with pity, 120 pull guarantees, tokens and Quotas cashback taken into account and Expected Arsenal Tickets estimated.">
+    <meta name="twitter:image" content="https://gacha-calculator.github.io/images/arknights_endfield_bg.webp">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Endfield Pull Calculator",
+      "alternateName": "Arknights: Endfield Pull Calculator with Pity and Cashback",
+      "url": "https://gacha-calculator.github.io/endfield/",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "Free Arknights: Endfield Pull probability calculator factoring in soft/hard pity, 120 pull guarantees, tokens and Quotas cashback."
+    }
+    </script>
 
     <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
     <script data-goatcounter="https://bubartem.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-  <script type="module" crossorigin src="/assets/endfield-DBt5---K.js"></script>
-  <link rel="modulepreload" crossorigin href="/assets/recalc-inputs-BtYTMAzU.js">
+  <script type="module" crossorigin src="/assets/endfield-B4jRvqVv.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/recalc-inputs-BhNlHlit.js">
   <link rel="modulepreload" crossorigin href="/assets/solvers-QaLijcXn.js">
   <link rel="modulepreload" crossorigin href="/assets/cashback-helpers-DzFOhHrH.js">
   <link rel="stylesheet" crossorigin href="/assets/styles-bh0otRiP.css">
@@ -141,6 +172,13 @@
                     rel="noopener noreferrer">Discord</a>
                 <button id="start-tour-btn" class="btn btn--tour" type="button">Quick Tutorial</button>
             </div>
+            <div class="intro-subtext">
+                <p>Input your 6-Star pity and pull plan to calculate your odds or required pulls.</p>
+                <p>Add 5-Star pity and how many characters you own for accurate Bond Quotas cashback. Can also input per
+                    banner if you own Operators from previous two Banners</p>
+                <p>Switch to Weapon banner page by using Character/Weapon dropdown menu</p>
+            </div>
+
             <div class="calculator-container">
                 <div class="tab-panel-card">
                     <div class="tab-nav">
@@ -153,12 +191,9 @@
                         </div>
                         <div class="button-container">
                             <button class="tab-link" data-tab-target="#constellation-panel" role="tab"
-                                aria-controls="constellation-panel">Owned
-                                Characters</button>
+                                aria-controls="constellation-panel">Owned Operators</button>
                             <button class="help-btn" data-help-key="constellation-help"
-                                aria-label="Help for Entering Constellation Data">
-                                ?
-                            </button>
+                                aria-label="Help for Entering Potential Data">?</button>
                         </div>
                     </div>
 
@@ -227,7 +262,7 @@
                 <div class="pull-plan-section">
                     <div id="pull-plan">
                         <div class="button-container">
-                            <h2>Pull Plan</h2>
+                            <h2>Headhunting Pull Plan</h2>
                             <button class="help-btn" data-help-key="pull-plan-help" aria-label="Help for pull plan">
                                 ?
                             </button>
@@ -278,7 +313,7 @@
                     </div>
                 </div>
             </div>
-            <section class="target-section" >
+            <section class="target-section">
                 <div class="target-header">
                     <div class="mode-toggle" role="tablist" aria-label="Calculator Mode">
                         <button type="button" role="tab" aria-selected="true" class="mode-tab is-active"
@@ -416,12 +451,13 @@
                                 <tr>
                                     <th class="const-col">Target Item</th>
                                     <th class="prob-col">Probability</th>
-                                    <th class="cashback-col"><span class="cashback-header">P10<br><span
-                                                class="cashback-sub">Cashback (Pulls/Arsenal Issues)</span></span></th>
-                                    <th class="cashback-col highlight"><span class="cashback-header">Mean<br><span
-                                                class="cashback-sub">Cashback (Pulls/Arsenal Issues)</span></span></th>
-                                    <th class="cashback-col"><span class="cashback-header">P90<br><span
-                                                class="cashback-sub">Cashback (Pulls/Arsenal Issues)</span></span></th>
+                                    <th class="cashback-col"><span class="cashback-header">P10 Cashback<br><span
+                                                class="cashback-sub">Pulls/Arsenal Issues</span></span></th>
+                                    <th class="cashback-col highlight"><span class="cashback-header">Mean
+                                            Cashback<br><span class="cashback-sub">Pulls/Arsenal Issues</span></span>
+                                    </th>
+                                    <th class="cashback-col"><span class="cashback-header">P90 Cashback<br><span
+                                                class="cashback-sub">Pulls/Arsenal Issues</span></span></th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -435,15 +471,74 @@
                 </div>
             </div>
             <button id="toggle-buttons-btn" class="btn toggle--hide-buttons">Toggle Help Buttons</button>
+            <section class="faq-section" aria-labelledby="faq-heading">
+                <h2 id="faq-heading">Frequently Asked Questions:</h2>
+                <h3>1) What do Cashback, P10, Mean, and P90 mean?</h3>
+                <p>
+                    Cashback estimates how many extra pulls you can buy using the
+                    <strong>Bond Quotas</strong> earned while pulling.
+                    <strong>Mean</strong> is the average cashback you can expect,
+                    <strong>P10</strong> is a low-luck outcome (10th percentile), and
+                    <strong>P90</strong> is a high-luck outcome (90th percentile).
+                </p>
+                <p>
+                    Additionally for Endfield it calculates how many Arsenal Issues you may expect to buy from the
+                    Arsenal Tickets received (1 issue = 1 10 pull)
+                </p>
+
+                <h3>2) How does Bond Quotas cashback work?</h3>
+                <ul>
+                    <li><strong>10 Bond Quotas (0.4 pulls):</strong> Duplicate 5-Star Operator.</li>
+                    <li><strong>50 Bond Quotas (2 pulls):</strong> Duplicate 6-Star Operator.</li>
+                    <li>Note how it's different from the usual system of giving more Cashback currency from maxed out
+                        characters, although in case of maxed out 6-Star Operators you additionally receive 10 end-point
+                        quotaas, 20 is enough for a standard weapon.</li>
+                </ul>
+
+                <h3>3) How accurate is this Arknigths: Endfield pull calculator?</h3>
+                <p>
+                    Unlike simulation-based tools, this calculator is using direct but fast and precise way to
+                    calculate probabilities and cashback mean. Cashback spread(p10 and p90) is approximate.
+                </p>
+
+                <h3>4) How does Arknigths: Endfield gacha system(Headhunting) work?</h3>
+                <ul>
+                    <li>
+                        <strong>Headhunting (6-Star Operator):</strong> Base rate: 0.8%, Soft pity starts at 66 by
+                        increasing rate by 5% each pull, until jumping to 100% at 80(hard pity). Upon acquiring a 6-Star
+                        Character there is a 50% chance to get the rate up agent or a standard one, there is no
+                        traditional guarantee here, you may lose many times in a row. Instead there is a 120 pull
+                        guarantee, if you still didn't get the character in 120 pulls, you will get it. Additionally
+                        every 240 pulls on the banner you will receive a character token to improve their potential.
+                        Unlike Pity neither guarantee nor token count carries over between banners so plan accordingly!
+                    </li>
+                    <li>
+                        <strong>Armaments (6-Star Weapon):</strong> Base rate: 4%. Upon acquiring a 6-Star there is a
+                        25% chance to get the rate up Weapon and 75% of a standard one. Just like Headhunting, losing
+                        doesn't give a guarantee, instead they are based on spent issues. 4 Issues guarantee any 6-Star,
+                        8 Issues guarantee the rate-up. Then on 10 you get an Arms OC, a banner specific selection of
+                        standard weapons (Pick one out of five). On 18th, you get another guaranteed rate-up. Arms OC
+                        and rate-up will keep alternating every 8 issues. (For example, 18 rate-up, 26 Arms OC, 34
+                        rate-up etc.)
+                    </li>
+                </ul>
+
+                <h3>5) How are Oroberyls, Origeometries(Oranges), and Bond Quotas converted to pulls?</h3>
+                <p>
+                    Pull conversion follows in-game rules, Origeometries are multiplied by 75 and summed with Oroberyls
+                    and divided by 500 to get pulls then summed with Bond Quotas divided by 25. Leftover Bond Quotas
+                    currently do not carry over into cashback calculations.
+                </p>
+            </section>
 
             <h2>Feedback:</h2>
-            <p>Leave suggestions(games/features) or report a bug here:
-                <a href="https://forms.gle/WWf6rESYDqNEDmjU8" class="soft-link" target="_blank"
-                    rel="noopener noreferrer">https://forms.gle/WWf6rESYDqNEDmjU8</a>
+            <p>Please leave suggestions(games/features) or report a bug here:
+                <a href="https://forms.gle/WWf6rESYDqNEDmjU8" class="btn btn--feedback" target="_blank"
+                    rel="noopener noreferrer">Feedback</a>
             </p>
-            <p>Or use the discord server:
-                <a href="https://discord.gg/gK9ahpJWCN" class="soft-link" target="_blank"
-                    rel="noopener noreferrer">https://discord.gg/gK9ahpJWCN</a>
+            <p>Or use the discord server for the same, or to ask a question directly:
+                <a href="https://discord.gg/gK9ahpJWCN" class="btn btn--discord" target="_blank"
+                    rel="noopener noreferrer">Discord</a>
             </p>
         </section>
     </main>
@@ -465,7 +560,7 @@
             <td class="banner-name"></td>
             <td><input type="number" data-control="pity-4" class="custom-input" min="0" max="9"
                     aria-label="4-star pity count"></td>
-            <td><input type="number" data-control="pity-5" class="custom-input" min="0" max="89"
+            <td><input type="number" data-control="pity-5" class="custom-input" min="0" max="79"
                     aria-label="5-star pity count"></td>
         </tr>
     </template>
@@ -483,16 +578,16 @@
             </select>
 
             <div class="paths">
-                <select class="first-select" aria-label="Starting constellation/refinement"></select>
+                <select class="first-select" aria-label="Starting potential"></select>
                 <span class="arrow">→</span>
-                <select class="second-select" aria-label="Target constellation/refinement"></select>
+                <select class="second-select" aria-label="Target potential"></select>
             </div>
 
             <button class="btn btn--delete">×</button>
         </div>
     </template>
     <template id="const-column-template">
-        <td><input type="number" class="custom-input" value="0" aria-label="4-star const level number"></td>
+        <td><input type="number" class="custom-input" value="0" aria-label="Amount of Operators"></td>
     </template>
 </body>
 
