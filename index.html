@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gacha Calculator, Pull Calculator with Pity and Cashback for various Gacha Games</title>
     <meta name="description"
-        content="Pull Calculator to see your gacha wish rates with your pity taken into account and cashback estimated with Gacha Calculator.">
+        content="Calculate your pull odds with pity, 50/50 guarantees, and cashback taken into account! Converts your currencies directly.">
     <link rel="canonical" href="https://gacha-calculator.github.io/">
 
     <!-- Favicon Links -->
@@ -17,12 +17,44 @@
     <link rel="shortcut icon" href="/favicon.ico">
     <meta name="msapplication-TileColor" content="#2b5797">
 
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css">
-    <link href="/src/css/styles.css" rel="stylesheet" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
-        rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="/src/css/styles.css" rel="stylesheet" />
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://gacha-calculator.github.io/">
+    <meta property="og:title" content="Gacha Pull Calculator with Pity & Cashback">
+    <meta property="og:description"
+        content="Calculate your pull odds with pity, 50/50 guarantees, and cashback taken into account! Converts your currencies directly.">
+    <meta property="og:image" content="https://gacha-calculator.github.io/images/home_bg.webp.webp">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Gacha Pull Calculator with Pity & Cashback">
+    <meta name="twitter:description"
+        content="Calculate your pull odds with pity, 50/50 guarantees, and cashback taken into account! Converts your currencies directly.">
+    <meta name="twitter:image" content="https://gacha-calculator.github.io/images/home_bg.webp.webp">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Gacha Calculator",
+      "alternateName": "Pull Calculator with cashback",
+      "url": "https://gacha-calculator.github.io/",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "Free pull probability calculator factoring in soft/hard pity, 50/50 guarantees and cashback if applicable."
+    }
+    </script>
 
     <script data-goatcounter="https://bubartem.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -264,22 +296,77 @@
                     brawlers too ig: <a href="https://forms.gle/WWf6rESYDqNEDmjU8" class="btn btn--feedback"
                         target="_blank" rel="noopener noreferrer">Feedback</a> <a href="https://discord.gg/gK9ahpJWCN"
                         class="btn btn--discord" target="_blank" rel="noopener noreferrer">Discord</a></h2>
-                        
+
                 <h1>What is a Gacha Calculator:</h1>
                 <p>"Can I afford this weapon and still get the char I want?" "How much should I save for 3 char dupes
                     and a weapon?"</p>
-                <p> Stop guessing and approximating, that's what gacha calculator is for.</p>
+                <p> Stop guessing and approximating, that's what gacha calculator is for. Just plug in your currencies, pity, plan and see your odds</p>
 
                 <h2>Available games:</h2>
-                To see all available games press ▼ button at the top near home button:
+                <a href="/genshin/" class="nav-button" aria-label="Go to Genshin Impact Calculator">
+                    <div class="icon-container">
+                        <img src="/images/genshin_icon.jpeg" class="nav-icon" alt="">
+                    </div>
+                    <span>Genshin Impact</span>
+                </a>
+                <a href="/HSR/" class="nav-button" aria-label="Go to Honkai Star Rail Calculator">
+                    <div class="icon-container">
+                        <img src="/images/honkai_icon.webp" class="nav-icon" alt="">
+                    </div>
+                    <span>Honkai Star Rail</span>
+                </a>
+                <a href="/ZZZ/" class="nav-button" aria-label="Go to Zenless Zone Zero Calculator">
+                    <div class="icon-container">
+                        <img src="/images/zenless_icon.jpeg" class="nav-icon" alt="">
+                    </div>
+                    <span>Zenless Zone Zero</span>
+                </a>
+                <a href="/endfield/" class="nav-button" aria-label="Go to Arknights: Endfield" draggable="true">
+                    <div class="icon-container">
+                        <img src="/images/arknights_endfield_icon.webp" class="nav-icon" alt="">
+                    </div>
+                    <span>Arknights: Endfield</span>
+                </a>
+                <a href="/wuwa/" class="nav-button" aria-label="Go to Wuthering Waves Calculator">
+                    <div class="icon-container">
+                        <img src="/images/wuwa_icon.jpg" class="nav-icon" alt="">
+                    </div>
+                    <span>Wuthering Waves</span>
+                </a>
+                <a href="/GFL2/" class="nav-button" aria-label="Go to Girlzu Furontuline Tsu: Exilium Calculator"
+                    draggable="true">
+                    <div class="icon-container">
+                        <img src="/images/gfl2_icon.jpg" class="nav-icon" alt="">
+                    </div>
+                    <span>Girls Frontline 2: Exilium</span>
+                </a>
+                <a href="/R1999/" class="nav-button" aria-label="Go to Reverse 1999 Calculator">
+                    <div class="icon-container">
+                        <img src="/images/reverse_icon.webp" class="nav-icon" alt="">
+                    </div>
+                    <span>Reverse 1999</span>
+                </a>
+                <a href="/morimens/" class="nav-button" aria-label="Go to Morimens Calculator" draggable="true">
+                    <div class="icon-container">
+                        <img src="/images/morimens_icon.jpg" class="nav-icon" alt="">
+                    </div>
+                    <span>Morimens</span>
+                </a>
+                <p>You can also you the dropdown ▼ button at the top near home button:</p>
+
                 <div>
                     <img src="/images/home_button.webp">
                 </div>
+                <p>You can drag and drop game buttons to ensure games you play are at the top row:</p>
 
-                You can drag and drop game buttons to ensure games you play are at the top row:
                 <div>
                     <img src="/images/header.webp">
                 </div>
+
+                <h2>Upcoming updates:</h2>
+                <p>Applying cashback during the calculation</p>
+                <p>Silver Palace soon tm.</p>
+                <p>For genshin an option to plan both weapons on the same banner</p>
 
                 <h2>Upcoming updates(Only if I see enough interest from the people):</h2>
                 <p>4* risk calculator</p>
@@ -288,16 +375,16 @@
                 <p>HSR option to mark that rate up is also standard</p>
 
                 <h2>Feedback:</h2>
-                <p>Leave suggestions(games/features) or report a bug here:
+                <p>Please leave suggestions(games/features) or report a bug here:
                     <a href="https://forms.gle/WWf6rESYDqNEDmjU8" class="btn btn--feedback" target="_blank"
                         rel="noopener noreferrer">Feedback</a>
                 </p>
-                <p>Or use the discord server:
+                <p>Or use the discord server for the same, or to ask a question directly:
                     <a href="https://discord.gg/gK9ahpJWCN" class="btn btn--discord" target="_blank"
                         rel="noopener noreferrer">Discord</a>
                 </p>
             </section>
-            <button class="btn btn--calculate" id="stocked-btn" type="button">Give Stocked Six primos</button>
+            <button class="btn btn--calculate" id="stocked-btn" type="button">Give Stocked Six primos (real)</button>
         </section>
 
     </main>

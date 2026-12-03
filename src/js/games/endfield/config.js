@@ -26,7 +26,7 @@ export const gachaConfig = {
         pitySRChar: ODDS_SR.length
     },
     pullCosts: {
-        pullCostInCashbackCurrency: 5,
+        pullCostInCashbackCurrency: 25,
         premiumCurrencyInRegular: 75,
         pullCostInCurrency: 500,
         weaponPremiumCurrencyInRegular: 25,

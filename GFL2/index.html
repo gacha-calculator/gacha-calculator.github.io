@@ -4,9 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Girls' Frontline 2: Exilium Pull Calculator with Pity and Cashback (GFL2)</title>
+    <title>GFL2 Pull Calculator with Pity and Cashback (Girls' Frontline 2: Exilium)</title>
     <meta name="description"
-        content="Calculate your GFL2 5-star pull rates with your pity taken into account and cashback estimated with Gacha Calculator to better plan your wishes.">
+        content="Calculate your GFL2 5-star pull odds with pity, 50/50 guarantees, and Redundant Pieces taken into account! Converts your Collapse & Redundant Pieces directly.">
     <link rel="canonical" href="https://gacha-calculator.github.io/GFL2/">
     <!-- Favicon Links -->
     <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
@@ -16,13 +16,44 @@
     <link rel="shortcut icon" href="/favicon.ico">
     <meta name="msapplication-TileColor" content="#2b5797">
 
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css">
-    <link href="/src/css/styles.css" rel="stylesheet" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
-        rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="/src/css/styles.css" rel="stylesheet" />
 
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://gacha-calculator.github.io/GFL2/">
+    <meta property="og:title" content="GFL2 Pull Calculator with Pity & Cashback (Girls' Frontline 2: Exilium)">
+    <meta property="og:description"
+        content="Calculate your GFL2 5-star pull rates with your pity taken into account and cashback estimated with Gacha Calculator to better plan your pulls.">
+    <meta property="og:image" content="https://gacha-calculator.github.io/images/GFL2_bg.jpg">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="GFL2 Pull Calculator with Pity & Cashback (Girls' Frontline 2: Exilium)">
+    <meta name="twitter:description"
+        content="Calculate your GFL2 5-star pull rates with your pity taken into account and cashback estimated with Gacha Calculator to better plan your pulls.">
+    <meta name="twitter:image" content="https://gacha-calculator.github.io/images/GFL2_bg.jpg">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "GFL2 Pull Calculator",
+      "alternateName": "Girls' Frontline 2: Exilium Gacha Calculator",
+      "url": "https://gacha-calculator.github.io/GFL2/",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "Free Girls' Frontline 2: Exilium (GFL2) pull probability calculator factoring in soft/hard pity, 50/50 guarantees and Redundant Pieces cashback."
+    }
+    </script>
 
     <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
     <script data-goatcounter="https://bubartem.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -130,32 +161,41 @@
     <main class="main-content">
         <section class="content-box" aria-label="Calculator interface">
             <div class="header-row">
-                <h1 class="main-title">Girl's Frontline 2: Exilium Gacha Calculator</h1>
+                <h1 class="main-title">Girls' Frontline 2: Exilium Gacha Calculator</h1>
                 <a href="https://forms.gle/WWf6rESYDqNEDmjU8" class="btn btn--feedback" target="_blank"
                     rel="noopener noreferrer">Feedback</a>
                 <a href="https://discord.gg/gK9ahpJWCN" class="btn btn--discord" target="_blank"
                     rel="noopener noreferrer">Discord</a>
                 <button id="start-tour-btn" class="btn btn--tour" type="button">Quick Tutorial</button>
             </div>
+            <div class="intro-subtext">
+                <p>Input your Elite Doll pity/guarantee and pull plan to calculate your odds or required pulls.</p>
+                <p>Add Standard(4-star/SR) Doll pity, owned Vertebrae, and rate-up Standard(4-star/SR) Dolls for accurate Redundant Pieces
+                    cashback.</p>
+            </div>
+
             <div class="calculator-container">
                 <div class="tab-panel-card">
                     <div class="tab-nav">
                         <div class="button-container">
-                            <button class="tab-link active" data-tab-target="#pity-panel" role="tab" aria-controls="pity-panel" aria-selected="true">Pity</button>
+                            <button class="tab-link active" data-tab-target="#pity-panel" role="tab"
+                                aria-controls="pity-panel" aria-selected="true">Pity</button>
                             <button class="help-btn" data-help-key="pity-help" aria-label="Help for Entering Pity Data">
                                 ?
                             </button>
                         </div>
                         <div class="button-container">
-                            <button class="tab-link" data-tab-target="#constellation-panel" role="tab" aria-controls="constellation-panel">Owned
+                            <button class="tab-link" data-tab-target="#constellation-panel" role="tab"
+                                aria-controls="constellation-panel">Owned
                                 Characters</button>
                             <button class="help-btn" data-help-key="constellation-help"
-                                aria-label="Help for Entering Constellation Data">
+                                aria-label="Help for Entering Vertebrae Data">
                                 ?
                             </button>
                         </div>
                         <div class="button-container">
-                            <button class="tab-link" data-tab-target="#rateup-panel" role="tab" aria-controls="rateup-panel">Rate-Ups</button>
+                            <button class="tab-link" data-tab-target="#rateup-panel" role="tab"
+                                aria-controls="rateup-panel">Rate-Ups</button>
                             <button class="help-btn" data-help-key="rate-up-help"
                                 aria-label="Help for Entering Rate Up Data">
                                 ?
@@ -221,19 +261,19 @@
                                 <thead>
                                     <tr>
                                         <th>Rate-Up Slot</th>
-                                        <th>Current Constellation</th>
+                                        <th>Current Vertebrae</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     <tr>
-                                        <td>Character Slot 1</td>
+                                        <td>Doll Slot 1</td>
                                         <td>
                                             <select class="custom-select" data-control="rate-up-slot-1"
                                                 aria-label="First Rate up 4-star slot"></select>
                                         </td>
                                     </tr>
                                     <tr>
-                                        <td>Character Slot 2</td>
+                                        <td>Doll Slot 2</td>
                                         <td>
                                             <select class="custom-select" data-control="rate-up-slot-2"
                                                 aria-label="Second Rate up 4-star slot"></select>
@@ -265,7 +305,7 @@
                 <div class="pull-plan-section">
                     <div id="pull-plan">
                         <div class="button-container">
-                            <h2>Pull Plan</h2>
+                            <h2>Recruitment Pull Plan</h2>
                             <button class="help-btn" data-help-key="pull-plan-help" aria-label="Help for pull plan">
                                 ?
                             </button>
@@ -295,7 +335,7 @@
                     </div>
                 </div>
             </div>
-            <section class="target-section" >
+            <section class="target-section">
                 <div class="target-header">
                     <div class="mode-toggle" role="tablist" aria-label="Calculator Mode">
                         <button type="button" role="tab" aria-selected="true" class="mode-tab is-active"
@@ -316,8 +356,8 @@
                             <div class="currency-grid">
                                 <label class="field">
                                     <span class="field-label">Permissions
-                                        <img src="/images/Item_Targeted_Access_Permission.webp" alt="" class="currency-icon"
-                                            width="24" height="24">
+                                        <img src="/images/Item_Targeted_Access_Permission.webp" alt=""
+                                            class="currency-icon" width="24" height="24">
                                     </span>
                                     <input type="number" data-control="wishes" class="custom-input" min="0" max="9999"
                                         placeholder="0">
@@ -326,8 +366,8 @@
                                 <label class="field">
                                     <span class="field-label">
                                         Collapse Pieces
-                                        <img src="/images/Item_Collapse_Piece.webp" alt="" class="currency-icon" width="24"
-                                            height="24">
+                                        <img src="/images/Item_Collapse_Piece.webp" alt="" class="currency-icon"
+                                            width="24" height="24">
                                     </span>
                                     <input type="number" data-control="currency" class="custom-input" min="0"
                                         max="999999" placeholder="0">
@@ -336,8 +376,8 @@
                                 <label class="field">
                                     <span class="field-label">
                                         Credit Tokens
-                                        <img src="/images/Item_Credit_Token.webp" alt="" class="currency-icon" width="24"
-                                            height="24">
+                                        <img src="/images/Item_Credit_Token.webp" alt="" class="currency-icon"
+                                            width="24" height="24">
                                     </span>
                                     <input type="number" data-control="premium_currency" class="custom-input" min="0"
                                         max="999999" placeholder="0">
@@ -354,8 +394,8 @@
                                 <span class="operator" aria-hidden="true">=</span>
                                 <div class="field field-total">
                                     <span class="field-label">Total Pulls Budget
-                                        <img src="/images/Item_Targeted_Access_Permission.webp" alt="" class="currency-icon"
-                                            width="24" height="24">
+                                        <img src="/images/Item_Targeted_Access_Permission.webp" alt=""
+                                            class="currency-icon" width="24" height="24">
                                     </span>
                                     <output class="total-output" data-control="pulls">0</output>
                                 </div>
@@ -419,15 +459,75 @@
                 </div>
             </div>
             <button id="toggle-buttons-btn" class="btn toggle--hide-buttons">Toggle Help Buttons</button>
+            <section class="faq-section" aria-labelledby="faq-heading">
+                <h2 id="faq-heading">Frequently Asked Questions:</h2>
+                <h3>1) What do Cashback, P10, Mean, and P90 mean?</h3>
+                <p>
+                    Cashback estimates how many extra pulls you can buy using the
+                    <strong>Redundant Pieces(Doritos)</strong> earned while pulling.
+                    <strong>Mean</strong> is the average cashback you can expect,
+                    <strong>P10</strong> is a low-luck outcome (10th percentile), and
+                    <strong>P90</strong> is a high-luck outcome (90th percentile).
+                </p>
+
+                <h3>2) How does Redundant Pieces cashback work (and why fill in Owned Characters)?</h3>
+                <p>
+                    Entering your current Doll Vertebrae gives more accurate cashback results
+                    because maxed-out (V6) Dolls refund significantly more Doritos per duplicate:
+                </p>
+                <ul>
+                    <li><strong>12 Redundant Pieces (0.4 pulls):</strong> Standard(4-star/SR) Doll (below V6)
+                        or Standard(4-star/SR) Weapon. Additionally you can dismantle the weapon for additional
+                        (0.6 pulls), making it a whole pull, calculator assumes this action</li>
+                    <li><strong>30 Redundant Pieces (1 pull):</strong> Duplicate Standard Doll with maxed Vertebrae
+                        (V6).</li>
+                    <li><strong>60 Redundant Pieces (2 pulls):</strong> Elite Dolls (below V6) or any
+                        Elite Weapon.</li>
+                    <li><strong>150 Redundant Pieces (5 pulls):</strong> Duplicate Elite Dolls with maxed
+                        Vertebrae (V6).</li>
+                </ul>
+
+                <h3>3) How accurate is this GFL2 pull calculator?</h3>
+                <p>
+                    Unlike simulation-based tools, this calculator is using direct but fast and precise way to
+                    calculate probabilities and cashback mean. Cashback spread(p10 and p90) is approximate.
+                </p>
+
+                <h3>4) How does GFL2 gacha system(Recruitment) work? (Speculative on my part, but matches statistics)
+                </h3>
+                <ul>
+                    <li>
+                        <strong>Targeted Procurement (Elite Doll):</strong> Base rate: 0.6%, Soft pity starts at 59 by
+                        increasing rate by 5% each pull, until reaching 100% at 80(hard pity). Upon
+                        acquiring an Elite Doll there is a 50% chance to get the rate up doll or a standard one, if you
+                        got the standard one, next is guarantee (50/50).
+                    </li>
+                    <li>
+                        <strong>Military Upgrade (Elite Weapon):</strong> Base rate: 0.7%, Soft pity starts at 51 by
+                        increasing rate by 5% each pull, until reaching 100% at 70(hard pity). Upon
+                        acquiring an Elite Weapon there is a 75% chance to get the rate up Weapon or a standard one, if
+                        you
+                        got the standard one, next is guarantee (75/25).
+                    </li>
+                </ul>
+
+                <h3>5) How are Collapse Pieces, Credit Tokens, and Redundant Pieces(Doritos) converted to pulls?</h3>
+                <p>
+                    Pull conversion follows in-game rules, Collapse Pieces and Credit Tokens are summed first and
+                    divided by
+                    150 to get pulls then summed with Redundant Pieces(Doritos) divided by 30. Leftover Doritos
+                    currently do not carry over into cashback calculations.
+                </p>
+            </section>
 
             <h2>Feedback:</h2>
-            <p>Leave suggestions(games/features) or report a bug here:
-                <a href="https://forms.gle/WWf6rESYDqNEDmjU8" class="soft-link" target="_blank"
-                    rel="noopener noreferrer">https://forms.gle/WWf6rESYDqNEDmjU8</a>
+            <p>Please leave suggestions(games/features) or report a bug here:
+                <a href="https://forms.gle/WWf6rESYDqNEDmjU8" class="btn btn--feedback" target="_blank"
+                    rel="noopener noreferrer">Feedback</a>
             </p>
-            <p>Or use the discord server:
-                <a href="https://discord.gg/gK9ahpJWCN" class="soft-link" target="_blank"
-                    rel="noopener noreferrer">https://discord.gg/gK9ahpJWCN</a>
+            <p>Or use the discord server for the same, or to ask a question directly:
+                <a href="https://discord.gg/gK9ahpJWCN" class="btn btn--discord" target="_blank"
+                    rel="noopener noreferrer">Discord</a>
             </p>
         </section>
     </main>
@@ -481,9 +581,9 @@
             </div>
 
             <div class="paths">
-                <select class="first-select" aria-label="Starting constellation/refinement"></select>
+                <select class="first-select" aria-label="Starting Vertebrae/Calibration"></select>
                 <span class="arrow">→</span>
-                <select class="second-select" aria-label="Target constellation/refinement"></select>
+                <select class="second-select" aria-label="Target Vertebrae/Calibration"></select>
             </div>
 
             <button class="btn btn--chainAdd">⛓</button>
@@ -491,7 +591,7 @@
         </div>
     </template>
     <template id="const-column-template">
-        <td><input type="number" class="custom-input" value="0" aria-label="4-star const level number"></td>
+        <td><input type="number" class="custom-input" value="0" aria-label="Vertebrae level number"></td>
     </template>
 </body>
 
