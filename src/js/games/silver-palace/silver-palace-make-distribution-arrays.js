@@ -1,203 +1,78 @@
-export function makeDistributionArraysSSR(inputConfig, STATES_LIMITS) {
+export function makeDistributionArraysSSR(inputConfig, pity, STATES_LIMITS) {
     if (!Array.isArray(inputConfig.SSR.pullPlan)) throw new Error("Invalid pull plan");
+
     const { pullPlan: bannerPlan } = inputConfig.SSR;
-
     const distributionSSR = [];
-    const distributionSSRData = [];
-    let pity = inputConfig.SSR.pity.char;
-    const sumFirst = 120 * STATES_LIMITS.CHARACTER * 45;
-    const sum = 240 * STATES_LIMITS.CHARACTER * 45;
-    let currentBanner = -1;
-    const sparkDistr = [];
 
-    for (let i = 0; i < bannerPlan.length; i++) {
-        if (bannerPlan[i].bannerCount === currentBanner) {
-            distributionSSR.push(new Float64Array(sum));
-            distributionSSRData.push({
-                type: 'Character', bannerCount: bannerPlan[i].bannerCount, minIndex: 0, maxIndex: 0, isFirst: false
-            });
+    for (const [bannerIndex, bannerType] of bannerPlan.entries()) {
+        const isCharacterBanner = bannerType.type === 'char';
+
+        if (isCharacterBanner) {
+            distributionSSR.push(
+                { states: Array.from({ length: STATES_LIMITS.CHARACTER }, () => new Map()), type: 'Character', isEmpty: true }
+            );
         } else {
-            distributionSSR.push(new Float64Array(sumFirst));
-            distributionSSRData.push({
-                type: 'Character', bannerCount: bannerPlan[i].bannerCount, minIndex: 0, maxIndex: 0, isFirst: true
-            });
-            currentBanner = bannerPlan[i].bannerCount;
+            distributionSSR.push(
+                { states: Array.from({ length: STATES_LIMITS.WEAPON_SSR }, () => new Map()), type: 'Weapon', isEmpty: true }
+            );
         }
-        sparkDistr.push({ rUps: 0, sparks: 0 });
     }
-    distributionSSR.push(new Float64Array(sum));
-    distributionSSR.push(new Float64Array(sum));
-    sparkDistr.push({ rUps: 0, sparks: 0 });
-    sparkDistr.push({ rUps: 0, sparks: 0 });
-    distributionSSRData.push({
-        type: 'Target', bannerCount: currentBanner, minIndex: 0, maxIndex: 0 // whichever is faster, same or not, use that
-    });
-    distributionSSRData.push({
-        type: 'Double Target', bannerCount: currentBanner, minIndex: 0, maxIndex: 0
-    });
-
+    distributionSSR.push({ states: Array.from({ length: 1 }, () => new Map()) });
     initializeStartingState(pity);
 
-    return { distributionSSR, distributionSSRData, sparkDistr };
+    return { distributionSSR };
 
-    function initializeStartingState(startingPity) {
-        distributionSSR[0][startingPity * 120] = 1;
-        distributionSSRData[0].minIndex = startingPity * 120;
-        distributionSSRData[0].maxIndex = startingPity * 120;
+    function initializeStartingState(pityData) {
+        distributionSSR[0].states[pityData[0]].set(0, {
+            prob: 1.0
+        });
+        distributionSSR[0].isEmpty = false;
     }
 }
 
-export function makeDistributionArraysSSRPerItem(inputConfig, STATES_LIMITS) {
-    if (!Array.isArray(inputConfig.SSR.pullPlan)) throw new Error("Invalid pull plan");
-    const { pullPlan: bannerPlan } = inputConfig.SSR;
+export function sortPitySSR(inputConfig, gachaPities) {
+    const CHAR_PITY = gachaPities.pitySSRChar;
+    const WEP_PITY = gachaPities.pitySSRWep;
+    let foundFirstChar = false;
+    let foundFirstWep = false;
+    let charPity = 0;
+    let wepPity = 0;
+    const pity = [];
 
-    const distributionSSR = [];
-    const distributionSSRData = [];
-    let pity = inputConfig.SSR.pity.char;
-    const sumFirst = 120 * STATES_LIMITS.CHARACTER * 22;
-    const sum = 240 * STATES_LIMITS.CHARACTER * 22;
-    let currentBanner = -1;
-    const sparkDistr = [];
+    charPity += inputConfig.SSR.pity.char;
+    wepPity += inputConfig.SSR.pity.wep;
 
-    for (let i = 0; i < bannerPlan.length; i++) {
-        if (bannerPlan[i].bannerCount === currentBanner) {
-            distributionSSR.push(new Float64Array(sum));
-            distributionSSRData.push({
-                type: 'Character', bannerCount: bannerPlan[i].bannerCount, minIndex: 0, maxIndex: 0, isFirst: false
-            });
+    // Assign them to their first occurance
+    for (const element of inputConfig.SSR.pullPlan) {
+        if (element.type === 'char' && !foundFirstChar) {
+            foundFirstChar = true;
+            pity.push(charPity);
+        } else if (element.type === 'wep' && !foundFirstWep) {
+            foundFirstWep = true;
+            pity.push(wepPity);
         } else {
-            distributionSSR.push(new Float64Array(sumFirst));
-            distributionSSRData.push({
-                type: 'Character', bannerCount: bannerPlan[i].bannerCount, minIndex: 0, maxIndex: 0, isFirst: true
-            });
-            currentBanner = bannerPlan[i].bannerCount;
+            pity.push(0);
         }
-        sparkDistr.push({ rUps: 0, sparks: 0 });
-    }
-    distributionSSR.push(new Float64Array(sum));
-    distributionSSR.push(new Float64Array(sum));
-    sparkDistr.push({ rUps: 0, sparks: 0 });
-    sparkDistr.push({ rUps: 0, sparks: 0 });
-    distributionSSRData.push({
-        type: 'Target', bannerCount: currentBanner, minIndex: 0, maxIndex: 0 // whichever is faster, same or not, use that
-    });
-    distributionSSRData.push({
-        type: 'Double Target', bannerCount: currentBanner, minIndex: 0, maxIndex: 0
-    });
-
-    initializeStartingState(pity);
-
-    return { distributionSSR, distributionSSRData, sparkDistr };
-
-    function initializeStartingState(startingPity) {
-        distributionSSR[0][startingPity * 120] = 1;
-        distributionSSRData[0].minIndex = startingPity * 120;
-        distributionSSRData[0].maxIndex = startingPity * 120;
-    }
-}
-
-export function makeDistributionArraysSSRCheap(inputConfig, STATES_LIMITS) {
-    if (!Array.isArray(inputConfig.SSR.pullPlan)) throw new Error("Invalid pull plan");
-    const { pullPlan: bannerPlan } = inputConfig.SSR;
-    const type = bannerPlan[0].type;
-
-    const distributionSSR = [];
-    const distributionSSRData = [];
-    const weaponRankUpMap = [];
-    if (type === 'char') {
-        let pity = inputConfig.SSR.pity.char;
-        const sumFirst = 120 * STATES_LIMITS.CHARACTER;
-        const sum = 240 * STATES_LIMITS.CHARACTER;
-        let currentBanner = -1;
-
-        for (let i = 0; i < bannerPlan.length; i++) {
-            if (bannerPlan[i].bannerCount === currentBanner) {
-                distributionSSR.push(new Float64Array(sum));
-                distributionSSRData.push({
-                    type: 'Character', bannerCount: bannerPlan[i].bannerCount, minIndex: 0, maxIndex: 0, isFirst: false
-                });
-            } else {
-                distributionSSR.push(new Float64Array(sumFirst));
-                distributionSSRData.push({
-                    type: 'Character', bannerCount: bannerPlan[i].bannerCount, minIndex: 0, maxIndex: 0, isFirst: true
-                });
-                currentBanner = bannerPlan[i].bannerCount;
-            }
-        }
-        distributionSSR.push(new Float64Array(sum));
-        distributionSSR.push(new Float64Array(sum));
-        distributionSSRData.push({
-            type: 'Target', bannerCount: currentBanner, minIndex: 0, maxIndex: 0 // whichever is faster, same or not, use that
-        });
-        distributionSSRData.push({
-            type: 'Double Target', bannerCount: currentBanner, minIndex: 0, maxIndex: 0
-        });
-
-        initializeStartingState(pity);
-    } else {
-        let pity = inputConfig.SSR.pity.wep * 10;
-        let sums = [160, 180, 340, 500, 660, 820, 980];
-        let breakpoints = [80, 180, 340, 500, 660, 820, 980];
-        let withinBanner = 0;
-        for (let i = 0; i < breakpoints.length; i++) {
-            if (pity > breakpoints[i]) {
-                withinBanner = i + 1;
-            }
-        }
-        let currentBanner = 0;
-        let lastSum;
-
-        for (let i = 0; i < bannerPlan.length; i++) {
-            if (currentBanner !== bannerPlan[i].bannerCount) {
-                withinBanner = 0;
-            }
-            distributionSSR.push(new Float64Array(sums[withinBanner]));
-            weaponRankUpMap.push(Array.from({ length: sums[withinBanner] + 1 }, () => new Map()));
-            lastSum = sums[withinBanner];
-            distributionSSRData.push({
-                type: 'Weapon', bannerCount: bannerPlan[i].bannerCount, minIndex: 0, maxIndex: 0
-            });
-            withinBanner++;
-            currentBanner = bannerPlan[i].bannerCount;
-        }
-        distributionSSR.push(new Float64Array(lastSum));
-        distributionSSRData.push({
-            type: 'Target', bannerCount: currentBanner, minIndex: 0, maxIndex: 0
-        });
-
-        initializeStartingStateWeapon(pity);
     }
 
-    return { distributionSSR, distributionSSRData, weaponRankUpMap };
-
-    function initializeStartingState(startingPity) {
-        distributionSSR[0][startingPity * 120] = 1;
-        distributionSSRData[0].minIndex = startingPity * 120;
-        distributionSSRData[0].maxIndex = startingPity * 120;
-    }
-
-    function initializeStartingStateWeapon(startingPity) {
-        distributionSSR[0][startingPity] = 1;
-        distributionSSRData[0].minIndex = startingPity;
-        distributionSSRData[0].maxIndex = startingPity;
-    }
+    pity.push(0); // For the last win, naturally it can't have pity
+    return pity;
 }
 
 export function makeDistributionArraysSR(inputConfig, STATES_LIMITS) {
+    const STATES = STATES_LIMITS.SR;
+    const PITY = STATES / 2;
     const distributionCharSR = [{ states: Array.from({ length: STATES_LIMITS.SR }, () => new Map()) }];
-
-    const pityCharSR = inputConfig.SR.pity.char;
-    if (Number.isInteger(pityCharSR)) {
-        initializeStartingState(distributionCharSR[0].states[pityCharSR]);
-    } else {
-        initializeStartingState(distributionCharSR[0].states[0]);
-    }
+    const distributionWepSR = [{ states: Array.from({ length: STATES_LIMITS.SR }, () => new Map()) }];
+    const pityCharSR = inputConfig.SR.guarantee.char * PITY + inputConfig.SR.pity.char;
+    const pityWepSR = inputConfig.SR.guarantee.wep * PITY + inputConfig.SR.pity.wep;
+    initializeStartingState(distributionCharSR[0].states[pityCharSR]);
+    initializeStartingState(distributionWepSR[0].states[pityWepSR]);
 
     function initializeStartingState(currentMap) {
         currentMap.set(0, {
             prob: 1.0
         });
     }
-
-    return distributionCharSR;
+    return { distributionCharSR, distributionWepSR };
 }

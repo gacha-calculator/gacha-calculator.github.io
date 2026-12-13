@@ -64,12 +64,12 @@ export function rankUpSSR(distributionSSR, ODDS_CHARACTER_SSR, ODDS_WEAPON_SSR, 
     }
 }
 
-export function rankUpSR(distributionSR, pullsCoef, ODDS_SR, gachaPities) {
+export function rankUpSR(distributionSR, pullsCoef, ODDS_SR, gachaPities, type) {
     const last = distributionSR.length - 1;
     for (let wins = last; wins >= 0; wins--) {
         const currentArray = distributionSR[wins];
         if (!currentArray.isEmpty) {
-            handleSR(ODDS_SR, wins, distributionSR, gachaPities, pullsCoef);
+            handleSR(ODDS_SR, wins, distributionSR, gachaPities, pullsCoef, type);
         }
     }
 }
@@ -171,7 +171,7 @@ function handleSSR(odds, inputIndex, array, pity, rankUps, type, winIndex) {
     }
 }
 
-function handleSR(odds, inputIndex, array, pity, pullsCoef) {
+function handleSR(odds, inputIndex, array, pity, pullsCoef, type) {
     const size = array[inputIndex].states.length;
     const currentStates = array[inputIndex].states;
     pullsCoef.rankUpFail = pullsCoef.pullsSum - pullsCoef.rankUps;
@@ -180,8 +180,8 @@ function handleSR(odds, inputIndex, array, pity, pullsCoef) {
         const currentState = currentStates[i];
         const isGuaranteed = i >= pity;
         const currentOdds = odds[i - pity * isGuaranteed];
-        const rateUpOdds = 0.75;
-        for (const [currentKey, currentMap] of currentState) {
+        const rateUpOdds = type === 'Character' ? 0.5 : 0.75;
+        for (const [currentKey, currentMap] of  currentState) {
             const totalProb = currentMap.prob;
             const activeProb = totalProb * pullsCoef.pullsSum;
 

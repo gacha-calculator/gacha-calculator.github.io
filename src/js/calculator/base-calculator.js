@@ -44,7 +44,6 @@ export class gachaCalculator {
         let { distributionSSR } = this.adapters.distributionArrays.makeSSR(inputConfig, pity);
         let { distributionCharSR, distributionWepSR } = this.adapters.distributionArrays.makeSR(inputConfig);
 
-
         if (isCashback) {
             try {
                 await initializeWorkers(ssrWorker, srWorker, this.adapters.contexts, distributionSSR, { distributionCharSR, distributionWepSR }, pity);
@@ -88,7 +87,6 @@ export class gachaCalculator {
             distributionCharSR = srData.distributionCharSR;
             distributionWepSR = srData.distributionWepSR;
         }
-
         const cashbackData = {
             SSR: this.adapters.helpers.consolidateDistributionForCashback(distributionSSR),
             CharSR: this.adapters.helpers.consolidateDistributionForCashback(distributionCharSR),

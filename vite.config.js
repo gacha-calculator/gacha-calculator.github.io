@@ -6,6 +6,7 @@ export default defineConfig({
             input: {
                 main: resolve(__dirname, 'index.html'),
 
+                silver_palace: resolve(__dirname, 'silver-palace/index.html'),
                 endfield: resolve(__dirname, 'endfield/index.html'),
                 genshin: resolve(__dirname, 'genshin/index.html'),
                 gfl2: resolve(__dirname, 'GFL2/index.html'),

@@ -64,12 +64,12 @@ export function rankUpSSR(distributionSSR, ODDS_CHARACTER_SSR, ODDS_WEAPON_SSR, 
     }
 }
 
-export function rankUpSR(distributionSR, pullsCoef, ODDS_SR, gachaPities) {
+export function rankUpSR(distributionSR, pullsCoef, ODDS_SR, gachaPities, type) {
     const last = distributionSR.length - 1;
     for (let wins = last; wins >= 0; wins--) {
         const currentArray = distributionSR[wins];
         if (!currentArray.isEmpty) {
-            handleSR(ODDS_SR, wins, distributionSR, gachaPities, pullsCoef);
+            handleSR(ODDS_SR, wins, distributionSR, gachaPities, pullsCoef, type);
         }
     }
 }
@@ -113,11 +113,16 @@ function handleSSR(odds, inputIndex, array, pity, rankUps, type, winIndex, RATE_
             const winProb = currentMap.prob * currentOdds;
             const lossProb = currentMap.prob - winProb;
 
-            let probabilityWin = winProb;
+            const probabilityWin = isGuaranteed === true ? winProb : winProb * rateUpOdds;
+            const probabilityLossRateUp = winProb - probabilityWin;
+
+            if (type === 'Character') {
+                rankUps.characters += winProb;
+            } else if (type === 'Weapon') {
+                rankUps.weapons += winProb;
+            }
+
             if (probabilityWin > PRUNE_LEVEL) {
-                if (!isGuaranteed) {
-                    probabilityWin *= rateUpOdds;
-                }
                 const targetMap = nextStates[winIndex];
                 const existing = targetMap.get(currentKey);
                 if (existing) {
@@ -127,15 +132,8 @@ function handleSSR(odds, inputIndex, array, pity, rankUps, type, winIndex, RATE_
                         prob: probabilityWin
                     });
                 }
-                if (type === 'Character') {
-                    rankUps.characters += probabilityWin;
-                } else if (type === 'Weapon') {
-                    rankUps.weapons += probabilityWin;
-                }
             }
             if (!isGuaranteed) {
-                let probabilityLossRateUp = winProb * (1 - rateUpOdds);
-
                 if (probabilityLossRateUp > PRUNE_LEVEL) {
                     let nextKey = currentKey;
                     if (type === 'Character') {
@@ -154,15 +152,14 @@ function handleSSR(odds, inputIndex, array, pity, rankUps, type, winIndex, RATE_
                     }
                 }
             }
-            let probabilityLossSSR = lossProb;
-            if (probabilityLossSSR > PRUNE_LEVEL) {
+            if (lossProb > PRUNE_LEVEL) {
                 const targetMap = currentStates[i + 1];
                 const existing = targetMap.get(currentKey);
                 if (existing) {
-                    existing.prob += probabilityLossSSR;
+                    existing.prob += lossProb;
                 } else {
                     targetMap.set(currentKey, {
-                        prob: probabilityLossSSR
+                        prob: lossProb
                     });
                 }
             }
@@ -171,7 +168,7 @@ function handleSSR(odds, inputIndex, array, pity, rankUps, type, winIndex, RATE_
     }
 }
 
-function handleSR(odds, inputIndex, array, pity, pullsCoef) {
+function handleSR(odds, inputIndex, array, pity, pullsCoef, type) {
     const size = array[inputIndex].states.length;
     const currentStates = array[inputIndex].states;
     pullsCoef.rankUpFail = pullsCoef.pullsSum - pullsCoef.rankUps;
@@ -180,7 +177,7 @@ function handleSR(odds, inputIndex, array, pity, pullsCoef) {
         const currentState = currentStates[i];
         const isGuaranteed = i >= pity;
         const currentOdds = odds[i - pity * isGuaranteed];
-        const rateUpOdds = 0.75; // make more flexible
+        const rateUpOdds = type === 'Character' ? 0.5 : 0.75;
         for (const [currentKey, currentMap] of currentState) {
             const totalProb = currentMap.prob;
             const activeProb = totalProb * pullsCoef.pullsSum;

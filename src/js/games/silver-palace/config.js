@@ -1,36 +1,50 @@
-export const ODDS_CHARACTER_SSR = new Float64Array ([0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.058, 0.108, 0.158, 0.208, 0.258, 0.308, 0.358, 0.408, 0.458, 0.508, 0.558, 0.608, 0.658, 0.708, 1]);
-export const ODDS_WEAPON_SSR = [0.04];
+export const ODDS_CHARACTER_SSR = 0.008;
+export const ODDS_WEAPON_SSR = 0.008;
 export const ODDS_SR = [0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 1];
+export const ODDS_WEAPON_SR = [0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 1];
 
 export const gachaConfig = {
-    maxCharacterConstellation: 1,
+    maxCharacterConstellation: 6,
     poolStandardCharSSR: 5,         // Standard 5* character pool size
-    poolStandardLimitedCharSSR: 2,
+    rateUpCharacterSR: 3,
     poolCharSR: 9,                 // Limited 4* character pool size
     configSR: {
-        maxType: 1,
-        regularPoints: 0.4,
-        specialPoints: 0.4
+        maxType: 7,
+        regularPoints: 0.333333333333,
+        specialPoints: 0.833333333333
     },
     configSSR: {
-        maxType: 1,
-        regularPoints: 2
+        maxType: 7,
+        regularPoints: 1.66666666667,
+        specialPoints: 4.16666666667
+    },
+    configWep: {
+        pointsSR: 0.333333333333,
+        pointsSSR: 1.66666666667
     },
     paths: {
         char: ['None', 'p0', 'p1', 'p2', 'p3', 'p4', 'p5', 'p6'],
-        wep: ['None', 'r0', 'r1', 'r2', 'r3', 'r4', 'r5']
+        wep: ['None', 'r1', 'r2', 'r3', 'r4', 'r5']
     },
     pity: {
-        pitySSRChar: ODDS_CHARACTER_SSR.length,
+        pitySSRChar: 100,
         pitySSRWep: 80,
-        pitySRChar: ODDS_SR.length
+        pitySRChar: ODDS_SR.length,
+        pitySRWep: ODDS_SR.length
+        
     },
     pullCosts: {
-        pullCostInCashbackCurrency: 20,
+        pullCostInCashbackCurrency: 12,
         premiumCurrencyInRegular: 1,
         pullCostInCurrency: 160
     },
     default: 0
+};
+
+export const RATE_UP_ODDS = {
+    rateUpOddsChar: 0.5,
+    rateUpOddsWep: 0.5,
+    rateUpCharacterSR: 0.5
 };
 
 export const CONSTELLATION_OPTIONS = [

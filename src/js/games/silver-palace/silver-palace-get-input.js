@@ -1,11 +1,4 @@
-const getSafeValue = (element, isCheckbox = false) => {
-    if (!element) {
-        return null;
-    }
-    return isCheckbox ? element.checked : parseInt(element.value) || 0;
-};
-
-export function getPageConfiguration(CONSTELLATION_MAP = null, gachaConfig, SELECTORS, INITIAL_CONFIG = null) {
+export function getPageConfiguration(CONSTELLATION_MAP, gachaConfig, SELECTORS, INITIAL_CONFIG) {
     const pityPanel = document.getElementById('pity-panel');
     const constellationPanel = document.getElementById('constellation-panel');
     const paths = gachaConfig.paths;
@@ -24,89 +17,94 @@ export function getPageConfiguration(CONSTELLATION_MAP = null, gachaConfig, SELE
             return [];
         }
 
-        const input = table.querySelector(
+        const inputs = table.querySelectorAll(
             `tr[data-rarity="${rarity}"] .custom-input`
         );
 
-        const value = parseInt(input.value) || 0;
-        const values = [];
-        if (rarity === 5) {
-            values.push(gachaConfig.poolStandardCharSSR - value); // add row thingy
-        } else {
-            values.push(gachaConfig.poolCharSR - value);
-        }
-        values.push(value);
-
-        return values;
+        return Array.from(inputs).map(input => parseInt(input.value) || 0);
     };
-    const row = pityPanel.querySelector(`${SELECTORS.PITY_ROW}`);
+    const rowChar = pityPanel.querySelector(`${SELECTORS.PITY_ROW}[data-banner="character"]`);
+    const rowWep = pityPanel.querySelector(`${SELECTORS.PITY_ROW}[data-banner="weapon"]`);
     const planConfigs = generateArrays(paths);
 
     const pity5 = {};
     const pity4 = {};
-    const type = row.querySelector('.banner-name').textContent;
-    if (type === 'Character') {
-        pity5.char = getSafeValue(row.querySelector('[data-control="pity-5"]'));
-        pity4.char = getSafeValue(row.querySelector('[data-control="pity-4"]'));
-    } else {
-        pity5.wep = getSafeValue(row.querySelector('[data-control="pity-5"]'));
-        pity4.wep = getSafeValue(row.querySelector('[data-control="pity-4"]'));
+    const guarantee5 = {};
+    const guarantee4 = {};
+    const special = {};
+
+    if (INITIAL_CONFIG.isCharacter) {
+        pity5.char = getSafeValue(rowChar.querySelector('[data-control="pity-5"]'));
+        pity4.char = getSafeValue(rowChar.querySelector('[data-control="pity-4"]'));
+        guarantee5.char = getSafeValue(rowChar.querySelector('.guarantee-5'), true);
+        guarantee4.char = getSafeValue(rowChar.querySelector('.guarantee-4'), true);
+        if (INITIAL_CONFIG.isCapRad) {
+            special.capRad = getSafeValue(rowChar.querySelector('[data-control="capRad"]'));
+        }
     }
-    const pull = parseInt(document.querySelector('[data-control="pulls"]').value);
 
-    const bannerInputs = document.querySelectorAll('input[data-control="standard-limited-counter"]');
-
-    const bannerValues = [];
-    bannerInputs.forEach(input => {
-        bannerValues.push(input.value);
-    });
+    if (INITIAL_CONFIG.isWeapon) {
+        pity5.wep = getSafeValue(rowWep.querySelector('[data-control="pity-5"]'));
+        pity4.wep = getSafeValue(rowWep.querySelector('[data-control="pity-4"]'));
+        guarantee5.wep = getSafeValue(rowWep.querySelector('.guarantee-5'), true);
+        guarantee4.wep = getSafeValue(rowWep.querySelector('.guarantee-4'), true);
+        if (INITIAL_CONFIG.isEpitPath) {
+            special.epitPath = getSafeValue(rowWep.querySelector('[data-control="epPath"]'));
+        }
+    }
 
     return {
         SSR: {
             pity: pity5,
+            guarantee: guarantee5,
+            special: special,
             consCountStandard: getConstellationConfiguration(5, constellationPanel),
-            consCountLimitedStandard: planConfigs.limitedStandard,
             pullPlan: planConfigs.typeArray,
             cashbackRoadmap: planConfigs.cashbackArray
         },
         SR: {
             pity: pity4,
+            guarantee: guarantee4,
+            rateUps: getRateUps(CONSTELLATION_MAP),
             consCount: getConstellationConfiguration(4, constellationPanel)
-        },
-        pull: pull
+        }
     };
 };
 
-export function getPullPlan() {
-    const rows = document.querySelectorAll('.row');
-    const pullPlan = [];
-    const rowsToProcess = Array.from(rows).slice(1); // Skip first row (type picker)
+function getRateUps() {
+    const rateUpSelects = document.querySelectorAll('#rate-up-table select.custom-select');
+    let rateUps = [];
 
-    rowsToProcess.forEach(row => {
-        const counter = row.querySelector('[data-control="standard-limited-counter"]').value;
-        const group = row.dataset.group;
-        const type = row.querySelector('.type-selector')?.value || 'char';
-        const from = row.querySelector('.first-select')?.value || 'None';
-        const to = row.querySelector('.second-select')?.value || 'None';
-        pullPlan.push({ counter: counter, group: group, type: type, from: from, to: to });
+    if (rateUpSelects.length === 0) {
+        console.error("Could not find any rate-up select elements.");
+        return []; // Return an empty array to indicate failure
+    }
+
+    rateUpSelects.forEach(selectElement => {
+        const selectedValue = selectElement.value;
+        if (selectedValue === 'unknown') {
+            return; // 'return' inside a forEach acts like 'continue'
+        } else if (selectedValue !== undefined) {
+            rateUps.push(selectedValue);
+        } else {
+            console.warn(`Invalid or unhandled rate-up value found: "${selectedValue}"`);
+        }
     });
-    return { pullPlan };
-};
+
+    return rateUps;
+}
 
 function generateArrays(paths) {
     const rows = document.querySelectorAll('.row');
     const typeArray = [];
     const cashbackArray = [];
-    const limitedStandard = [];
     const rowsToProcess = Array.from(rows).slice(1); // Skip first row (rarity picker)
     let bannerCount = 0;
 
     rowsToProcess.forEach(row => {
-        const type = document.querySelector('.type-text').textContent === 'Character' ? 'char' : 'wep';
+        const type = row.querySelector('.type-selector')?.value || 'char';
         const from = row.querySelector('.first-select')?.value || 'None';
         const to = row.querySelector('.second-select')?.value || 'None';
-        const currentLimitedStandard = 10;
-        limitedStandard.push(currentLimitedStandard);
 
         const order = (type === 'char') ? paths.char : paths.wep;
 
@@ -121,15 +119,7 @@ function generateArrays(paths) {
         let cashbackValue = 0;
 
         for (let i = 0; i < rangeLength; i++) {
-            if (type === 'char') {
-                if (currentIndex === 0) {
-                    cashbackValue = 'none';
-                } else {
-                    cashbackValue = 'regular';
-                }
-            } else { // weapon
-                cashbackValue = 'regular';
-            }
+            cashbackValue = 'regular';
             typeArray.push({ type: type, bannerCount: bannerCount });
             cashbackArray.push(cashbackValue);
             currentIndex++;
@@ -138,8 +128,14 @@ function generateArrays(paths) {
     });
 
     return {
-        limitedStandard,
         typeArray,
         cashbackArray  // Contains [fromIndex, toIndex] pairs for each character row
     };
 }
+
+const getSafeValue = (element, isCheckbox = false) => {
+    if (!element) {
+        return null;
+    }
+    return isCheckbox ? element.checked : parseInt(element.value) || 0;
+};

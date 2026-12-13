@@ -18,12 +18,12 @@ export const INITIAL_CONFIG = {
         [BANNER_TYPES.WEAPON]: { pity4: 0, pity5: 0 }
     },
     isCharacter: true,
-    isWeapon: false,
+    isWeapon: true,
     isSpecial: false,
     constellationColumns: 8
 };
 
 export const DEFAULTS = {
     probability: 70,
-    pulls: 120
+    pulls: 100
 }

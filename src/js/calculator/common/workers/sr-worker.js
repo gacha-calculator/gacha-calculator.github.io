@@ -19,11 +19,13 @@ self.onmessage = function (e) {
             wepRankUps = e.data.lossData.wepRankUps;
 
             if (charRankUps.pullsSum > 0) {
-                pullLogicModule.rankUpSR(distributionChar, charRankUps, context.ODDS_SR, context.SR_PITY);
+                let bannerType = 'Character';
+                pullLogicModule.rankUpSR(distributionChar, charRankUps, context.ODDS_SR, context.SR_PITY, bannerType);
                 helpersModule.pruneAndNormalize(distributionChar);
             }
             if (wepRankUps.pullsSum > 0) {
-                pullLogicModule.rankUpSR(distributionWep, wepRankUps, context.ODDS_WEAPON_SR, context.SR_PITY);
+                let bannerType = 'Weapon';
+                pullLogicModule.rankUpSR(distributionWep, wepRankUps, context.ODDS_WEAPON_SR, context.SR_PITY, bannerType);
                 helpersModule.pruneAndNormalize(distributionWep);
             }
             self.postMessage({ type: 'IterationComplete' });

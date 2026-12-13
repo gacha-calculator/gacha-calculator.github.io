@@ -1,25 +1,24 @@
-import { SELECTORS, INITIAL_CONFIG } from "./page-config.js";
-
-export function initializeTables(persistence, gachaConfig, validator, pageType, CONSTELLATION_OPTIONS) {
-    initializePityTable(gachaConfig.pity, pageType);
-    initializeConstellationTable(gachaConfig);
+export function initializeTables(persistence, gachaConfig, validator, INITIAL_CONFIG, CONSTELLATION_OPTIONS, SELECTORS) {
+    initializePityTable(gachaConfig.pity, INITIAL_CONFIG, SELECTORS);
+    initializeConstellationTable(gachaConfig, INITIAL_CONFIG, SELECTORS);
     initializeRateUpTable(CONSTELLATION_OPTIONS);
     initializeModeTabsSwitch();
-    initializeTotalPullsSummation();
+    initializeTotalPullsSummation(gachaConfig);
 
-    const savedData = persistence.loadTables(pageType);
+    const savedData = persistence.loadTables();
 
     if (savedData) {
-        restorePityTable(savedData.pity);
-        restoreConstellationTable(savedData.constellation);
+        restorePityTable(savedData.pity, SELECTORS);
+        restoreConstellationTable(savedData.constellation, SELECTORS);
+        restoreRateUpTable(savedData.rateUps);
 
         validator.validateAll();
     }
 
-    persistence.init(pageType);
-}
+    persistence.init();
+};
 
-function initializeTotalPullsSummation() {
+function initializeTotalPullsSummation(gachaConfig) {
     const targetSection = document.querySelector('.target-section');
     const wishesInput = targetSection.querySelector('[data-control="wishes"]');
     const currencyInput = targetSection.querySelector('[data-control="currency"]');
@@ -66,59 +65,160 @@ function initializeModeTabsSwitch() {
     });
 }
 
-function initializePityTable(pityConfig, bannerType = 'Character') {
+function initializePityTable(pityConfig, INITIAL_CONFIG, SELECTORS) {
     const pityTemplate = document.getElementById('pity-row-template');
     const pityTbody = document.querySelector(`${SELECTORS.PITY_TABLE} tbody`);
-    let config;
-    if (bannerType === 'Character') {
-        config = INITIAL_CONFIG.pitySettings.character;
+
+    Object.entries(INITIAL_CONFIG.pitySettings).forEach(([bannerType, config]) => {
+        const row = pityTemplate.content.cloneNode(true).querySelector('tr');
+        const specialMechanicCell = row.querySelector('.special-mechanic');
+
+        row.dataset.validationType = 'individual'; // Tell the validator what to do
+
+        const pity4Input = row.querySelector('[data-control="pity-4"]');
+        const pity5Input = row.querySelector('[data-control="pity-5"]');
+
+        if (pity4Input) {
+            pity4Input.min = 0;
+            pity4Input.max = bannerType.includes('weapon') ? pityConfig.pitySRWep - 1 : pityConfig.pitySRChar - 1;
+        }
+        if (pity5Input) {
+            pity5Input.min = 0;
+            pity5Input.max = bannerType.includes('weapon') ? pityConfig.pitySSRWep - 1 : pityConfig.pitySSRChar - 1;
+        }
+
+        row.dataset.banner = bannerType;
+        if (bannerType === 'character') {
+            row.querySelector('.banner-name').textContent = 'Character';
+        } else if (bannerType === 'weapon') {
+            row.querySelector('.banner-name').textContent = 'Weapon';
+        } else {
+            row.querySelector('.banner-name').textContent = bannerType;
+        }
+        row.querySelector('[data-control="pity-4"]').value = config.pity4;
+        row.querySelector('[data-control="pity-5"]').value = config.pity5;
+
+        if (specialMechanicCell) {
+            let mechanicInputHtml = '';
+            ;
+            if (bannerType === 'character') {
+                mechanicInputHtml = `<div class="button-container">
+            <input type="number" data-control="capRad" class="custom-input" min="0" max="3" 
+                   value="${config.caprad ?? 0}">
+                            <button class="help-btn" data-help-key="caprad-help"
+                                aria-label="Capturing Radience input">
+                                ?
+                            </button>
+                        </div>`;
+            } else if (bannerType === 'weapon') {
+                mechanicInputHtml = `<div class="button-container">
+            <input type="number" data-control="epPath" class="custom-input" min="0" max="1" 
+                   value="${config.epPath ?? 0}">
+                            <button class="help-btn" data-help-key="eppath-help"
+                                aria-label="Epitomic Path input">
+                                ?
+                            </button>
+                        </div>`;
+            }
+
+            specialMechanicCell.innerHTML = mechanicInputHtml;
+        }
+
+        pityTbody.appendChild(row);
+
+        const pityTable = document.querySelector('#pity-table');
+        if (pityTable) pityTable.querySelectorAll('tbody tr input[type="number"]').forEach(input =>
+            input.addEventListener('input', function () {
+                let value = this.value;
+
+                if (value.length > 1 && value.startsWith('0')) {
+                    this.value = value.replace(/^0+/, '');
+                }
+                if (this.value === '') this.value = '0';
+
+                let numValue = parseInt(this.value) || 0;
+                if (numValue > input.max) {
+                    this.value = input.max;
+                    errorAnimation(this);
+                } else if (numValue < input.min) {
+                    this.value = input.min;
+                    errorAnimation(this);
+                }
+            })
+        );
+    });
+};
+
+function initializeConstellationTable(config, INITIAL_CONFIG, SELECTORS) {
+    const constTemplate = document.getElementById('const-column-template');
+    const tableRows = document.querySelectorAll(`${SELECTORS.CONSTELLATION_TABLE} tbody tr`);
+    const StandardSSRDefault = config.poolStandardCharSSR;
+    const LimitedSRDefault = config.poolCharSR;
+
+    tableRows.forEach(row => {
+        const fragment = document.createDocumentFragment();
+        const rarity = row.dataset.rarity;
+
+        row.dataset.validationType = 'row-sum';
+        row.dataset.targetSum = rarity === '5' ? StandardSSRDefault : LimitedSRDefault;
+
+        // Add the data columns
+        for (let i = 0; i < INITIAL_CONFIG.constellationColumns; i++) {
+            const clone = constTemplate.content.cloneNode(true);
+            const input = clone.querySelector('input');
+
+            if (i === 0) {
+                const defaultValue = rarity === '5' ? StandardSSRDefault : LimitedSRDefault;
+                input.value = defaultValue;
+            }
+
+            input.addEventListener('input', () => updateRowProgress(row));
+            input.addEventListener('input', function () {
+                if (input.value.length > 1 && input.value.startsWith('0')) {
+                    input.value = input.value.replace(/^0+/, '');
+                }
+
+                if (input.value === '') {
+                    input.value = '0';
+                }
+            })
+
+            fragment.appendChild(clone);
+        }
+
+        row.appendChild(fragment);
+        addProgressBarToRow(row);
+        updateRowProgress(row);
+    });
+}
+
+function addProgressBarToRow(row) {
+    const progressBar = document.createElement('div');
+    progressBar.className = 'row-progress-bar';
+
+    row.appendChild(progressBar);
+}
+
+export function updateRowProgress(row) {
+    const inputs = row.querySelectorAll('input');
+    const targetSum = parseInt(row.dataset.targetSum);
+    let currentSum = 0;
+
+    inputs.forEach(input => {
+        currentSum += parseInt(input.value) || 0;
+    });
+
+    const progressBar = row.querySelector('.row-progress-bar');
+    const percentage = Math.min((currentSum / targetSum) * 100, 100);
+    progressBar.style.width = percentage + '%';
+
+    if (percentage < 60 || currentSum > targetSum) {
+        progressBar.style.background = 'rgba(244, 67, 54, 0.3)';
+    } else if (percentage < 80) {
+        progressBar.style.background = 'rgba(241, 244, 54, 0.3)';
     } else {
-        config = INITIAL_CONFIG.pitySettings.weapon;
+        progressBar.style.background = 'rgba(54, 244, 79, 0.3)';
     }
-
-    const row = pityTemplate.content.cloneNode(true).querySelector('tr');
-
-    row.dataset.validationType = 'individual'; // Tell the validator what to do
-
-    const pity4Input = row.querySelector('[data-control="pity-4"]');
-    const pity5Input = row.querySelector('[data-control="pity-5"]');
-
-    if (pity4Input) {
-        pity4Input.min = 0;
-        pity4Input.max = pityConfig.pitySRChar - 1;
-    }
-    if (pity5Input) {
-        pity5Input.min = 0;
-        pity5Input.max = pityConfig.pitySSRChar - 1;
-    }
-
-    row.dataset.banner = bannerType;
-    row.querySelector('.banner-name').textContent = bannerType;
-    row.querySelector('[data-control="pity-4"]').value = config.pity4;
-    row.querySelector('[data-control="pity-5"]').value = config.pity5;
-
-    pityTbody.appendChild(row);
-
-    const pityTable = document.querySelector('#pity-table');
-    if (pityTable) pityTable.querySelectorAll('tbody tr input[type="number"]').forEach(input =>
-        input.addEventListener('input', function () {
-            let value = this.value;
-
-            if (value.length > 1 && value.startsWith('0')) {
-                this.value = value.replace(/^0+/, '');
-            }
-            if (this.value === '') this.value = '0';
-
-            let numValue = parseInt(this.value) || 0;
-            if (numValue > input.max) {
-                this.value = input.max;
-                errorAnimation(this);
-            } else if (numValue < input.min) {
-                this.value = input.min;
-                errorAnimation(this);
-            }
-        })
-    );
 }
 
 function initializeRateUpTable(CONSTELLATION_OPTIONS) {
@@ -149,86 +249,14 @@ function errorAnimation(inputElement) {
     }, 500);
 }
 
-function initializeConstellationTable(config) {
-    const constTemplate = document.getElementById('const-column-template');
-    const tableRows = document.querySelectorAll(`${SELECTORS.CONSTELLATION_TABLE} tbody tr`);
-    const StandardSSRDefault = config.poolStandardCharSSR;
-    const LimitedSRDefault = config.poolCharSR;
-
-    tableRows.forEach(row => {
-        const fragment = document.createDocumentFragment();
-        const rarity = row.dataset.rarity;
-
-        row.dataset.validationType = 'row-sum';
-        row.dataset.targetSum = rarity === '5' ? StandardSSRDefault : LimitedSRDefault;
-
-        // Add the data columns
-        for (let i = 0; i < INITIAL_CONFIG.constellationColumns; i++) {
-            const clone = constTemplate.content.cloneNode(true);
-            const input = clone.querySelector('input');
-
-            if (i === 0) { // p5 column
-                const defaultValue = rarity === '5' ? StandardSSRDefault : LimitedSRDefault;
-                input.value = defaultValue;
-            }
-
-            input.addEventListener('input', () => updateRowProgress(row));
-            input.addEventListener('input', function () {
-                if (input.value.length > 1 && input.value.startsWith('0')) {
-                    input.value = input.value.replace(/^0+/, '');
-                }
-
-                if (input.value === '') {
-                    input.value = '0';
-                }
-            })
-            
-            fragment.appendChild(clone);
-        }
-
-        row.appendChild(fragment);
-        addProgressBarToRow(row);
-        updateRowProgress(row);
-    });
-}
-
-function addProgressBarToRow(row) {
-    const progressBar = document.createElement('div');
-    progressBar.className = 'row-progress-bar';
-
-    row.appendChild(progressBar);
-}
-
-function updateRowProgress(row) {
-    const inputs = row.querySelectorAll('input');
-    const targetSum = parseInt(row.dataset.targetSum);
-    let currentSum = 0;
-
-    inputs.forEach(input => {
-        currentSum += parseInt(input.value) || 0;
-    });
-
-    const progressBar = row.querySelector('.row-progress-bar');
-    const percentage = Math.min((currentSum / targetSum) * 100, 100);
-    progressBar.style.width = percentage + '%';
-
-    if (percentage < 60 || currentSum > targetSum) {
-        progressBar.style.background = 'rgba(244, 67, 54, 0.3)';
-    } else if (percentage < 80) {
-        progressBar.style.background = 'rgba(241, 244, 54, 0.3)';
-    } else {
-        progressBar.style.background = 'rgba(54, 244, 79, 0.3)';
-    }
-}
-
 export function updateProbabilityTable(data, names, cashback) {
-    let distribution = data.SSR
+    let distribution = data.SSR;
     const probabilityData = [];
-    for (let i = 0; i < distribution.probDistr.length; i++) {
-        let currentProb = distribution.probDistr[i];
+    for (let i = 0; i < distribution.length; i++) {
+        let currentProb = data.cashbackPullsDistr[i];
         let probString = (currentProb * 100).toFixed(2);
         if (currentProb > 0) {
-            probabilityData.push({ name: names[i], probability: probString, p10: cashback.char[i].LOWER_BOUND, mean: cashback.char[i].MEAN, p90: cashback.char[i].UPPER_BOUND, p10Wep: cashback.wep[i].LOWER_BOUND, meanWep: cashback.wep[i].MEAN, p90Wep: cashback.wep[i].UPPER_BOUND, color: "#3498db" });
+            probabilityData.push({ name: names[i], probability: probString, p10: cashback[i].LOWER_BOUND, mean: cashback[i].MEAN, p90: cashback[i].UPPER_BOUND, color: "#3498db" });
         }
     }
     const tableBody = document.querySelector('#probability-table tbody');
@@ -248,9 +276,9 @@ export function updateProbabilityTable(data, names, cashback) {
           </div>
         </div>
       </td>
-      <td class="cashback-value">${item.p10} / ${item.p10Wep}</td>
-      <td class="cashback-value highlight">${item.mean} / ${item.meanWep}</td>
-      <td class="cashback-value">${item.p90} / ${item.p90Wep}</td>
+      <td class="cashback-value">${item.p10}</td>
+      <td class="cashback-value highlight">${item.mean}</td>
+      <td class="cashback-value">${item.p90}</td>
     `;
         } else {
             row.innerHTML = `
@@ -262,38 +290,28 @@ export function updateProbabilityTable(data, names, cashback) {
           </div>
         </div>
       </td>
-      <td class="cashback-value">${item.p10.toFixed(1)} / ${item.p10Wep.toFixed(1)}</td>
-      <td class="cashback-value highlight">${item.mean.toFixed(1)} / ${item.meanWep.toFixed(1)}</td>
-      <td class="cashback-value">${item.p90.toFixed(1)} / ${item.p90Wep.toFixed(1)}</td>
+      <td class="cashback-value">${item.p10.toFixed(1)}</td>
+      <td class="cashback-value highlight">${item.mean.toFixed(1)}</td>
+      <td class="cashback-value">${item.p90.toFixed(1)}</td>
     `;
         }
-
 
         tableBody.appendChild(row);
     });
 }
 
-export function restorePityTable(savedPity) {
+export function restorePityTable(savedPity, SELECTORS) {
     savedPity.forEach(savedRow => {
         const row = document.querySelector(`${SELECTORS.PITY_TABLE} tr[data-banner="${savedRow.banner}"]`);
-        const pityTable = document.querySelector(`[id = pity-table]`);
-        const allTableElements = pityTable.querySelectorAll('th')
-        const SSRPityText = allTableElements[5];
-        if (savedRow.banner === 'Character') {
-            row.querySelector('[data-control="pity-5"]').max = 79;
-            SSRPityText.textContent = 'Pity';
-        } else {
-            row.querySelector('[data-control="pity-5"]').max = 7;
-            SSRPityText.textContent = 'Pity(Issues, 1 issue = 10 pulls)';
-        }
         if (row) {
             row.querySelector('[data-control="pity-4"]').value = savedRow.pity4;
             row.querySelector('[data-control="pity-5"]').value = savedRow.pity5;
+            row.querySelector('.guarantee-4').checked = savedRow.guarantee4;
         }
     });
 }
 
-export function restoreConstellationTable(savedConstellation) {
+export function restoreConstellationTable(savedConstellation, SELECTORS) {
     const rows = document.querySelectorAll(`${SELECTORS.CONSTELLATION_TABLE} tbody tr`);
 
     rows.forEach((row, rowIndex) => {
@@ -305,6 +323,21 @@ export function restoreConstellationTable(savedConstellation) {
                     input.value = savedRow[colIndex];
                 }
             });
+        }
+    });
+}
+
+export function restoreRateUpTable(savedRateUps) {
+    if (!savedRateUps || !Array.isArray(savedRateUps)) {
+        return; // Do nothing if there's no saved data
+    }
+
+    const rateUpSelects = document.querySelectorAll('#rate-up-table select.custom-select');
+
+    rateUpSelects.forEach((select, index) => {
+        // Check if there's a saved value for this specific dropdown
+        if (savedRateUps[index] !== undefined) {
+            select.value = savedRateUps[index];
         }
     });
 }

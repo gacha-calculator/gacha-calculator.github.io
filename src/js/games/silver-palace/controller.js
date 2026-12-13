@@ -1,19 +1,19 @@
 import { CalculationHandler } from '../../core/calculation-constructor.js';
 import { exportDataAsJson } from "../../ui/data-action.js";
-import { PullPlanManager } from "../../ui/pull-plan.js";
-import { initializeTables, restorePityTable } from "./silver-palace-initialize-inputs.js";
+import { initializePullPlanManager } from "../../ui/pull-plan.js";
 import { initializeTarget, initializeButtons } from "../../ui/initialize-inputs.js";
+import { initializeTables } from "./silver-palace-initialize-inputs.js";
 import { setUpInputPersist } from "../../ui/input-persist.js";
 import { createPersistence } from "../../core/save-input.js";
-import { DataValidator } from './silver-palace-data-validator.js';
+import { DataValidator } from '../../ui/data-validator.js';
 import { createCashbackHook } from '../../core/hooks.js';
 import { initializeTabs } from "../../ui/tabs.js";
 import { manageHeader } from "../../ui/header.js";
 import { ChibiTutorial } from '../../ui/chibi-tutorial.js';
-import { chibiHtmlFragment, endfieldTourSteps, helpContentMap } from './tutorial-config.js';
-import { getLabels, getTarget } from "../../core/get-input.js";
-import { getPageConfiguration, getPullPlan } from "./silver-palace-get-input.js";
+import { chibiHtmlFragment, silverPalaceTourSteps, helpContentMap } from './tutorial-config.js';
+import { getLabels, getPullPlan, getTarget } from "../../core/get-input.js";
 import { updateChart, convertToChartData } from "../../ui/chart-configs.js";
+import { getPageConfiguration } from "./silver-palace-get-input.js";
 import { recalcInputs } from "../../ui/recalc-inputs.js";
 import { CONSTELLATION_OPTIONS } from "./config.js";
 import { SELECTORS, INITIAL_CONFIG, DEFAULTS } from './page-config.js';
@@ -38,7 +38,8 @@ export class SilverPalacePageController {
             recalcInputs,
             calculatorFunction: this.parts.runCalcFn,
             calculatorConfig: {
-                gachaConfig: this.parts.gachaConfig
+                gachaConfig: this.parts.gachaConfig,
+                CONSTELLATION_MAP: this.parts.CONSTELLATION_MAP
             },
             pageConfig: {
                 SELECTORS,
@@ -49,7 +50,7 @@ export class SilverPalacePageController {
             chibi: this.tutorial
         };
 
-        this.validator = new DataValidator();
+        this.validator = new DataValidator(this.parts.CONSTELLATION_MAP);
         this.calculationHandler = new CalculationHandler(config);
 
         this.calculateBtn = document.getElementById('calculate-btn');
@@ -62,34 +63,15 @@ export class SilverPalacePageController {
     }
 
     initialize() {
-        let type;
-        const savedData = this.persistence.loadButtons();
-        if (savedData !== null) {
-            type = this.persistence.loadPageType().type;
-        } else {
-            type = 'Character';
-        }
-        const header = document.querySelector('.dropdown__header');
-        const typeText = header.querySelector('.type-text');
-        const typeIcon = header.querySelector('.type-icon');
-        if (type) {
-            typeText.textContent = type;
-            if (type === 'Character') {
-                typeIcon.src = `/images/Icon_${type}.png`;
-            } else {
-                typeIcon.src = `/images/Icon_Claymore.jpg`;
-            }
-        }
-
-        initializeTables(this.persistence, this.parts.gachaConfig, this.validator, type, CONSTELLATION_OPTIONS);
+        initializeTables(this.persistence, this.parts.gachaConfig, this.validator, INITIAL_CONFIG, CONSTELLATION_OPTIONS, SELECTORS);
         initializeTabs();
         initializeButtons(this.persistence);
 
         this.validator.initialize();
+
         this.#setupEventListeners();
-        this.#loadStateAndRunInitialCalculation(type);
-        this.#setupPageTypeChanger();
-        this.tutorial.showTutorialIfNeeded(endfieldTourSteps);
+        this.#loadStateAndRunInitialCalculation();
+        this.tutorial.showTutorialIfNeeded();
         this.tutorial.highlightExpandButton();
     }
 
@@ -107,15 +89,12 @@ export class SilverPalacePageController {
 
                 abortController = new AbortController();
                 const signal = abortController.signal;
-
+                
                 this.isCalculating = true;
                 this.calculateBtn.disabled = true;
                 this.calculateBtnNoCashback.disabled = true;
-                const type = document.querySelector('.banner-name').textContent;
                 let isCashback = true;
-                if (type === 'Weapon') {
-                    isCashback = false;
-                }
+
                 try {
                     await this.calculationHandler.runCalculation(isCashback, signal);
                     this.persistence.saveIsCashback(isCashback);
@@ -144,6 +123,7 @@ export class SilverPalacePageController {
                 const isCashback = false;
 
                 try {
+                    await new Promise(resolve => setTimeout(resolve, 0));
                     await this.calculationHandler.runCalculation(isCashback, signal);
                     this.persistence.saveIsCashback(isCashback);
                 } finally {
@@ -162,7 +142,7 @@ export class SilverPalacePageController {
         }
         if (this.startTourBtn) {
             this.startTourBtn.addEventListener('click', () => {
-                this.tutorial.startTour(endfieldTourSteps);
+                this.tutorial.startTour(genshinTourSteps);
             });
         }
         if (this.expandBtn) {
@@ -233,87 +213,29 @@ export class SilverPalacePageController {
         return false;
     }
 
-    #setupPageTypeChanger() {
-        const row = document.querySelector('.row');
-        const dropdown = row.querySelector('.dropdown');
-        const typeSelector = row.querySelector('.type-selector');
-
-        // Single item click handler
-        row.querySelectorAll('.dropdown__item').forEach(item => {
-            item.addEventListener('click', (e) => {
-                e.preventDefault();
-                e.stopPropagation();
-
-                typeSelector.value = item.dataset.value;
-                typeSelector.dispatchEvent(new Event('change'));
-                dropdown.classList.remove('dropdown--open');
-            });
-        });
-
-        typeSelector.addEventListener('change', () => {
-            const selectedOption = typeSelector.options[typeSelector.selectedIndex];
-            const typeIcon = row.querySelector('.type-icon');
-            const typeText = row.querySelector('.type-text');
-
-            typeIcon.src = selectedOption.dataset.icon;
-            typeText.textContent = selectedOption.textContent;
-
-            this.#pageTypeSwitch(typeText.textContent);
-        });
-    }
-
-    #pageTypeSwitch(type) { // load char/wep table(change values including name)
-        document.querySelector('.banner-name').textContent = type;
-        document.querySelector('[data-banner]').dataset.banner = type;
-
-        const savedTables = this.persistence.loadTables(type);
-        let emptyData;
-        if (type === 'Character') {
-            emptyData = [{ banner: 'Character', pity5: '0', pity4: '0' }];
-            document.querySelector('[data-target="pulls"]').textContent = 'pulls';
-        } else {
-            emptyData = [{ banner: 'Weapon', pity5: '0', pity4: '0' }];
-            document.querySelector('[data-target="pulls"]').textContent = 'issues(1 issue = 10 pulls)';
-        }
-        if (savedTables) {
-            restorePityTable(savedTables.pity);
-        } else {
-            restorePityTable(emptyData);
-        }
-        this.persistence.init(type);
-        this.#loadStateAndRunInitialCalculation(type);
-    }
-
-    #loadStateAndRunInitialCalculation(type) {
-        let storageKey;
-        if (type) {
-            storageKey = type.trim().toLowerCase().replace(/\s+/g, '_');
-        }
-        const savedInput = this.persistence.loadCalculation(storageKey);
+    #loadStateAndRunInitialCalculation() {
+        const savedInput = this.persistence.loadCalculation();
         let isCashback;
-        if (type === 'Character') {
-            if (this.persistence.loadIsCashback()) {
-                const result = this.persistence.loadIsCashback();
-                isCashback = result.isCashback;
-            } else {
-                isCashback = true;
-            }
+        if (this.persistence.loadIsCashback()) {
+            const result = this.persistence.loadIsCashback();
+            isCashback = result.isCashback;
         } else {
-            isCashback = false;
+            isCashback = true;
         }
         const pullPlanData = savedInput ? savedInput.input : null;
         abortController = new AbortController();
         const signal = abortController.signal;
+
         if (savedInput) {
-            initializePullPlanManagerEndfield(this.parts.gachaConfig.paths, pullPlanData);
+            initializePullPlanManager(this.parts.gachaConfig.paths, pullPlanData);
             initializeTarget(DEFAULTS, savedInput);
             setUpInputPersist(savedInput.persistInput);
         } else {
-            initializePullPlanManagerEndfield(this.parts.gachaConfig.paths);
+            initializePullPlanManager(this.parts.gachaConfig.paths);
             initializeTarget(DEFAULTS);
             setUpInputPersist();
         }
-
+        
         this.isCalculating = true;
         this.calculateBtn.disabled = true;
         this.calculateBtnNoCashback.disabled = true;
@@ -326,110 +248,8 @@ export class SilverPalacePageController {
     }
 }
 
-export function initializePullPlanManagerEndfield(pathsConfig, savedData = null) {
-    const manager = new PullPlanManagerEndfield(pathsConfig, savedData);
-    return manager.initialize();
-}
-
 function stopCalculation() {
     if (abortController) {
         abortController.abort();
     }
-}
-
-class PullPlanManagerEndfield extends PullPlanManager {
-    constructor(pathsConfig, savedData = null) {
-        super(pathsConfig, savedData || null);
-    }
-
-    createRow(inheritFrom = null, savedData = null) {
-        const row = super.createRow(inheritFrom, savedData);
-        this.initializeCounterToRow(row, savedData);
-        return row;
-    }
-
-    initializeCounterToRow(row, savedData) {
-        const standardLimitedCharCounter = row.querySelector('[data-control="standard-limited-counter"]');
-        if (standardLimitedCharCounter === null) {
-            return;
-        }
-
-        if (savedData) {
-            if (standardLimitedCharCounter && savedData.standardLimitedCharCounter !== undefined) standardLimitedCharCounter.value = savedData.standardLimitedCharCounter;
-        }
-        standardLimitedCharCounter.addEventListener('input', function () {
-            let value = this.value;
-
-            if (value.length > 1 && value.startsWith('0')) {
-                this.value = value.replace(/^0+/, '');
-            }
-            if (this.value === '') this.value = '0';
-
-            let numValue = parseInt(this.value) || 0;
-            if (numValue > standardLimitedCharCounter.max) {
-                this.value = standardLimitedCharCounter.max;
-                errorAnimation(this);
-            } else if (numValue < standardLimitedCharCounter.min) {
-                this.value = standardLimitedCharCounter.min;
-                errorAnimation(this);
-            }
-        });
-
-        standardLimitedCharCounter.addEventListener('focus', () => {
-            standardLimitedCharCounter.select();
-        });
-
-        standardLimitedCharCounter.addEventListener('keydown', (event) => {
-            if (['Backspace', 'Delete', 'Tab', 'Escape', 'Enter', 'ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) {
-                return;
-            }
-            if ((event.ctrlKey || event.metaKey) && ['a', 'c', 'v', 'x'].includes(event.key.toLowerCase())) {
-                return;
-            }
-            if (!/^\d$/.test(event.key)) {
-                event.preventDefault();
-            }
-        });
-
-        standardLimitedCharCounter.addEventListener('paste', (event) => {
-            const pasteData = (event.clipboardData || window.clipboardData).getData('text');
-            if (!/^\d+$/.test(pasteData)) {
-                event.preventDefault();
-            }
-        });
-
-        standardLimitedCharCounter.addEventListener('drop', (event) => {
-            event.preventDefault();
-        });
-    }
-
-    initializeFromSavedData(row, savedData) {
-        //const standardLimitedCharCounter = row.querySelector('[data-control="standard-limited-counter"]');
-        const typeSelector = row.querySelector('.type-selector');
-        //standardLimitedCharCounter.value = savedData.counter || 0;
-        typeSelector.value = savedData.type || 'char';
-        this.updateVisualType(row, typeSelector.value);
-
-        this.setGroupAndColor(row, savedData.group);
-        this.updatePathSelector(row, typeSelector.value, savedData.from, savedData.to);
-    }
-
-    initializeNewRow(row) {
-        const initialType = document.querySelector('.type-text').textContent === 'Character' ? 'char' : 'wep';
-        row.dataset.group = `unique${initialType.charAt(0).toUpperCase() + initialType.slice(1)}`;
-        row.style.setProperty('--group-color', this.COLORS.UNIQUE_GROUP);
-        this.updatePathSelector(row, initialType);
-    }
-}
-
-function errorAnimation(inputElement) {
-    inputElement.style.borderColor = '#a71919';
-    inputElement.style.outline = '1px solid #a71919';
-
-    inputElement.classList.add('flicker');
-    setTimeout(() => {
-        inputElement.classList.remove('flicker');
-        inputElement.style.borderColor = '';
-        inputElement.style.outline = '';
-    }, 500);
 }
