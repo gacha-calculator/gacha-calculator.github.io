@@ -1,0 +1,1 @@
+function c(t){const n=[];for(let e=0;e<t.length;e++){const f=t[e].states;let o="None";e<=t.length&&t[e-1]&&(o=t[e-1].type||"None");let s={offRates:new Map,type:o};for(const a of f)a.size>0&&l(s.offRates,a);n.push(s)}return n;function l(e,f){for(const[o,s]of f)e.has(o)?e.get(o).prob+=s.prob:e.set(o,{...s})}}export{c as consolidateDistributionForCashback};
