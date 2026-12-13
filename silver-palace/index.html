@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Silver Palace Pull Calculator with Pity and Cashback</title>
     <meta name="description"
-        content="Calculate your Silver palace 5-star pull rates with your pity taken into account and cashback estimated with Gacha Calculator to better plan your Judgement Shots pulls.">
+        content="Calculate your Silver Palace 5-star pull rates with your pity taken into account and cashback estimated with Gacha Calculator to better plan your Judgement Shots pulls.">
 
     <!-- Favicon Links -->
     <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
@@ -16,12 +16,43 @@
     <link rel="shortcut icon" href="/favicon.ico">
     <meta name="msapplication-TileColor" content="#2b5797">
 
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
-        rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://gacha-calculator.github.io/silver-palace/">
+    <meta property="og:title" content="Silver Palace Pull Calculator with Pity and Cashback.">
+    <meta property="og:description"
+        content="Calculate your Silver Palace 5-Star pull odds with pity, 50/50 guarantees, and Mind Shards cashback taken into account.">
+    <meta property="og:image" content="https://gacha-calculator.github.io/images/silver-palace_bg.webp">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Silver Palace Pull Calculator with Pity and Cashback.">
+    <meta name="twitter:description"
+        content="Calculate your Silver Palace 5-Star pull odds with pity, 50/50 guarantees, and Mind Shards cashback taken into account.">
+    <meta name="twitter:image" content="https://gacha-calculator.github.io/images/silver-palace_bg_small.webp">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Silver Palace Pull Calculator",
+      "alternateName": "SP Pull Calculator",
+      "url": "https://gacha-calculator.github.io/silver-palace/",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "Free Silver Palace pull probability calculator factoring in soft/hard pity, 50/50 guarantees and Mind Shards cashback."
+    }
+    </script>
 
     <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
     <script data-goatcounter="https://bubartem.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -129,8 +160,8 @@
         </nav>
     </header>
 
-    <div class="background-container" aria-hidden="true" style="--bg-desktop: url('/images/silver-palace_bg.jpg'); 
-            --bg-mobile:  url('/images/silver-palace_bg_small.jpg');">
+    <div class="background-container" aria-hidden="true" style="--bg-desktop: url('/images/silver-palace_bg.webp'); 
+            --bg-mobile:  url('/images/silver-palace_bg_small.webp');">
         <div class="image-fade"></div>
     </div>
 
@@ -456,13 +487,13 @@
                 </p>
                 <ul>
                     <li><strong>4 Mind Shards (0.333 pulls):
-                    </strong> Getting an unmaxed 4-Star character (below P6) or any 4-Star Motive.</li>
+                        </strong> Getting an unmaxed 4-Star character (below P6) or any 4-Star Motive.</li>
                     <li><strong>10 Mind Shards (0.833 pull):
-                    </strong> Duplicate 5-Star Characters with maxed Potential (P6).</li>
+                        </strong> Duplicate 5-Star Characters with maxed Potential (P6).</li>
                     <li><strong>20 Mind Shards (1.666 pulls):
-                    </strong> Getting an unmaxed 5-Star character (below P6) or any 5-Star Motive</li>
+                        </strong> Getting an unmaxed 5-Star character (below P6) or any 5-Star Motive</li>
                     <li><strong>50 Mind Shards (4.166 pulls):
-                    </strong> Duplicate 5-Star Characters with maxed Potential (P6).</li>
+                        </strong> Duplicate 5-Star Characters with maxed Potential (P6).</li>
                 </ul>
 
                 <h3>3) How accurate is this Silver Palace pull calculator?</h3>
@@ -471,7 +502,8 @@
                     calculate probabilities and cashback mean. Cashback spread(p10 and p90) is approximate.
                 </p>
 
-                <h3>4) How does Silver Palace gacha system(name?) work? (highly speculative, based on official rate drops)</h3>
+                <h3>4) How does Silver Palace gacha system(name?) work? (highly speculative, based on official rate
+                    drops)</h3>
                 <ul>
                     <li>
                         <strong>Time-Limited Banner (5-Star Characters):</strong> Base rate: 0.8%, Soft pity doesn't
