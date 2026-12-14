@@ -1,7 +1,8 @@
 import { processKnownPicks, getCombinationsWithKnownValues, calculateProbabilityWithKnownValues, calculateOffRateCashback, calculateComboCashbackSSR, chebyshevInequiality, getCombosSSR, getCombosSR, combineCashbackFromItemCombos, aggregateCashbackFromRateUpCombos, combineIndependentCashback } from "../../calculator/common/cashback/cashback-helpers.js";
 import { IterativeSolver } from "./silver-palace-solvers.js";
 
-const CHAR_WEAPON_SPLIT_PROBABILITY = 0.5;
+const CHAR_BANNER_SPLIT_PROBABILITY = 1; // on char always char
+const WEAPON_BANNER_SPLIT_PROBABILITY = 0; // on wep always wep
 const PROBABILITY_THRESHOLD = 1e-8;
 
 export function cashback(inputConfig, gachaConfig, cashbackData, knownCharSRCombos, CONSTELLATION_MAP) {
@@ -103,7 +104,7 @@ function processCharacterBannerSR(charSRCombos, offRateCharCombos, maxOffRateCou
 
         const offRateSolver = new IterativeSolver(offRates, gachaConfig.poolCharSR - gachaConfig.rateUpCharacterSR, gachaConfig.configSR);
         const offRateCharCashback = offRateSolver.runSteps(maxOffRateCount);
-        const offRateCashback = calculateOffRateCashback(maxOffRateCount, offRateCharCashback, gachaConfig.configWep.pointsSR, CHAR_WEAPON_SPLIT_PROBABILITY);
+        const offRateCashback = calculateOffRateCashback(maxOffRateCount, offRateCharCashback, gachaConfig.configWep.pointsSR, CHAR_BANNER_SPLIT_PROBABILITY);
 
         const SRComboCashback = combineCashbackFromItemCombos(offRateCharCombos, rateUpCashback, offRateCashback);
         allCombos.push({ probability, cashback: SRComboCashback });
@@ -119,7 +120,7 @@ function processWeaponBannerSR(offRateWepCombos, maxOffRateCount, gachaConfig, i
 
     const offRateSolver = new IterativeSolver(inputConfig.SR.consCount, gachaConfig.poolCharSR, gachaConfig.configSR);
     const offRateCharCashback = offRateSolver.runSteps(maxOffRateCount);
-    const offRateCashback = calculateOffRateCashback(maxOffRateCount, offRateCharCashback, gachaConfig.configWep.pointsSR, CHAR_WEAPON_SPLIT_PROBABILITY);
+    const offRateCashback = calculateOffRateCashback(maxOffRateCount, offRateCharCashback, gachaConfig.configWep.pointsSR, WEAPON_BANNER_SPLIT_PROBABILITY);
 
     return combineCashbackFromItemCombos(offRateWepCombos, rateUpCashback, offRateCashback);
 

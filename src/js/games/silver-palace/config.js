@@ -10,17 +10,17 @@ export const gachaConfig = {
     poolCharSR: 9,                 // Limited 4* character pool size
     configSR: {
         maxType: 7,
-        regularPoints: 0.333333333333,
-        specialPoints: 0.833333333333
+        regularPoints: 0.25,
+        specialPoints: 0.666666666667
     },
     configSSR: {
         maxType: 7,
-        regularPoints: 1.66666666667,
-        specialPoints: 4.16666666667
+        regularPoints: 1.25,
+        specialPoints: 3.33333333333
     },
     configWep: {
-        pointsSR: 0.333333333333,
-        pointsSSR: 1.66666666667
+        pointsSR: 0.25,
+        pointsSSR: 0.666666666667
     },
     paths: {
         char: ['None', 'p0', 'p1', 'p2', 'p3', 'p4', 'p5', 'p6'],
