@@ -144,13 +144,58 @@ function loadNavOrder() {
 
     const mainNav = document.querySelector('.nav-list');
     const expandedNav = document.querySelector('.nav-container--expanded .nav-list');
+    if (!mainNav || !expandedNav) return;
+
     const homeLi = mainNav.lastElementChild;
 
     const allItems = new Map();
-    document.querySelectorAll('li').forEach(li => {
+    const defaultMain = [];
+    const defaultExpanded = [];
+
+    Array.from(mainNav.children).forEach(li => {
+        if (li === homeLi) return;
         const btn = li.querySelector('.nav-button');
         if (btn) {
-            allItems.set(btn.getAttribute('href'), li);
+            const href = btn.getAttribute('href');
+            allItems.set(href, li);
+            defaultMain.push(href);
+        }
+    });
+
+    Array.from(expandedNav.children).forEach(li => {
+        const btn = li.querySelector('.nav-button');
+        if (btn) {
+            const href = btn.getAttribute('href');
+            allItems.set(href, li);
+            defaultExpanded.push(href);
+        }
+    });
+
+    const mainOrder = (saved.main || []).filter(href => allItems.has(href));
+    const expandedOrder = (saved.expanded || []).filter(href => allItems.has(href));
+    const savedSet = new Set([...mainOrder, ...expandedOrder]);
+
+    const maxMainLength = Math.max(defaultMain.length, mainOrder.length);
+
+    // Insert new items from defaultMain at their default index, offsetting the rest
+    defaultMain.forEach((href, index) => {
+        if (!savedSet.has(href)) {
+            mainOrder.splice(index, 0, href);
+            savedSet.add(href);
+        }
+    });
+
+    // If mainNav stayed the same size in default (an item was pushed to expanded),
+    // move the overflowed end item(s) to the front of expandedOrder
+    while (mainOrder.length > maxMainLength) {
+        expandedOrder.unshift(mainOrder.pop());
+    }
+
+    // Insert new items from defaultExpanded at their default index, offsetting the rest
+    defaultExpanded.forEach((href, index) => {
+        if (!savedSet.has(href)) {
+            expandedOrder.splice(index, 0, href);
+            savedSet.add(href);
         }
     });
 
@@ -159,12 +204,12 @@ function loadNavOrder() {
     });
     expandedNav.innerHTML = '';
 
-    saved.main.forEach(href => {
+    mainOrder.forEach(href => {
         const li = allItems.get(href);
         if (li) mainNav.insertBefore(li, homeLi);
     });
 
-    saved.expanded.forEach(href => {
+    expandedOrder.forEach(href => {
         const li = allItems.get(href);
         if (li) expandedNav.appendChild(li);
     });
