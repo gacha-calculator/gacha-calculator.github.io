@@ -1,6 +1,6 @@
 import { consolidateProbabilities, checkIsEmpty, consolidateDistributionForCashback, simplifyDistribution, normalizeCheap, consolidateProbabilitiesCheap, checkIsTarget } from '../common/common-helpers.js';
 import { makeDistributionArraysSSR, makeDistributionArraysSR, sortPitySSR } from './silver-palace-make-distribution-arrays.js';
-import { ODDS_CHARACTER_SSR, ODDS_WEAPON_SSR, ODDS_SR, ODDS_WEAPON_SR, gachaConfig, RATE_UP_ODDS } from './config.js';
+import { ODDS_CHARACTER_SSR, ODDS_WEAPON_SSR, ODDS_SR, ODDS_WEAPON_SR, gachaConfig } from './config.js';
 import { WorkerManager } from '../../calculator/common/workers/worker-manager.js';
 import { rankUpSSRCheap } from './silver-palace-pull-logic.js';
 
@@ -30,12 +30,12 @@ export const SILVER_PALACE_ADAPTERS = {
     },
     pullLogic: {
         rankUpSSRCheap: (distributionSSR, pities) => {
-            return rankUpSSRCheap(distributionSSR, ODDS_CHARACTER_SSR, ODDS_WEAPON_SSR, SSR_CHAR_PITY, SSR_WEP_PITY, RATE_UP_ODDS, pities);
+            return rankUpSSRCheap(distributionSSR, ODDS_CHARACTER_SSR, ODDS_WEAPON_SSR, SSR_CHAR_PITY, SSR_WEP_PITY, pities);
         }
     },
     workerManager: new WorkerManager(),
     contexts: {
-        contextSSR: { ODDS_CHARACTER_SSR, ODDS_WEAPON_SSR, SSR_CHAR_PITY, SSR_WEP_PITY, RATE_UP_ODDS },
+        contextSSR: { ODDS_CHARACTER_SSR, ODDS_WEAPON_SSR, SSR_CHAR_PITY, SSR_WEP_PITY },
         contextSR: { ODDS_SR, SR_PITY, ODDS_WEAPON_SR },
         moduleType: moduleType
     },

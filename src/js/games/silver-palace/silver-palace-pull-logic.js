@@ -9,7 +9,7 @@
 const PRUNE_LEVEL = 1e-10;
 
 
-export function rankUpSSR(distributionSSR, ODDS_CHARACTER_SSR, ODDS_WEAPON_SSR, pityChar, pityWep, pities, RATE_UP_ODDS) {
+export function rankUpSSR(distributionSSR, ODDS_CHARACTER_SSR, ODDS_WEAPON_SSR, pityChar, pityWep, pities) {
     const { charPullsSum, wepPullsSum } = pullsPerBannerType(distributionSSR);
     const rankUps = { characters: 0, weapons: 0 };
     const pullsPerBanner = {};
@@ -20,9 +20,9 @@ export function rankUpSSR(distributionSSR, ODDS_CHARACTER_SSR, ODDS_WEAPON_SSR, 
         const winIndex = pities[wins + 1];
         if (!currentArray.isEmpty) {
             if (currentArray.type === 'Character') {
-                handleSSR(ODDS_CHARACTER_SSR, wins, distributionSSR, pityChar, rankUps, currentArray.type, winIndex, RATE_UP_ODDS);
+                handleSSR(ODDS_CHARACTER_SSR, wins, distributionSSR, pityChar, rankUps, currentArray.type, winIndex);
             } else if (currentArray.type === 'Weapon') {
-                handleSSR(ODDS_WEAPON_SSR, wins, distributionSSR, pityWep, rankUps, currentArray.type, winIndex, RATE_UP_ODDS);
+                handleSSR(ODDS_WEAPON_SSR, wins, distributionSSR, pityWep, rankUps, currentArray.type, winIndex);
             } else {
                 throw new Error(`Unknown SSR array type: ${currentArray.type}`);
             }
@@ -65,13 +65,18 @@ export function rankUpSSR(distributionSSR, ODDS_CHARACTER_SSR, ODDS_WEAPON_SSR, 
     }
 }
 
-function handleSSR(odds, inputIndex, array, pity, rankUps, type, winIndex, RATE_UP_ODDS) {
-    const rateUpOdds = type === 'Character' ? RATE_UP_ODDS.rateUpOddsChar : RATE_UP_ODDS.rateUpOddsWep;
+function handleSSR(odds, inputIndex, array, pity, rankUps, type, winIndex) {
     const currentStates = array[inputIndex].states;
     const nextStates = array[inputIndex + 1].states;
 
     const sparkState = currentStates[pity - 1];
     for (const [currentKey, currentMap] of sparkState) {
+        if (type === 'Character') {
+            rankUps.characters += currentMap.prob;
+        } else if (type === 'Weapon') {
+            rankUps.weapons += currentMap.prob;
+        }
+
         if (currentMap.prob > PRUNE_LEVEL) {
             moveProb(nextStates[winIndex], currentKey, currentMap.prob);
         }
@@ -82,11 +87,10 @@ function handleSSR(odds, inputIndex, array, pity, rankUps, type, winIndex, RATE_
         const currentState = currentStates[i];
 
         for (const [currentKey, currentMap] of currentState) {
-            const winProb = currentMap.prob * odds;
+            const probabilityWin = currentMap.prob * odds[i];
+            const probabilityLossRateUp = currentMap.prob * 0.004;
+            const winProb = probabilityWin + probabilityLossRateUp;
             const lossProb = currentMap.prob - winProb;
-
-            const probabilityWin = winProb * rateUpOdds;
-            const probabilityLossRateUp = winProb - probabilityWin;
 
             if (type === 'Character') {
                 rankUps.characters += winProb;
@@ -122,16 +126,16 @@ export function rankUpSR(distributionSR, pullsCoef, ODDS_SR, type) {
     }
 }
 
-export function rankUpSSRCheap(distributionSSR, ODDS_CHARACTER_SSR, ODDS_WEAPON_SSR, pityChar, pityWep, RATE_UP_ODDS, pities) {
+export function rankUpSSRCheap(distributionSSR, ODDS_CHARACTER_SSR, ODDS_WEAPON_SSR, pityChar, pityWep, pities) {
     const lastActive = distributionSSR.length - 2;
     for (let wins = lastActive; wins >= 0; wins--) {
         const currentArray = distributionSSR[wins];
         const winIndex = pities[wins + 1];
         if (!currentArray.isEmpty) {
             if (currentArray.type === 'Character') {
-                handleSSRCheap(ODDS_CHARACTER_SSR, wins, distributionSSR, pityChar, currentArray.type, winIndex, RATE_UP_ODDS);
+                handleSSRCheap(ODDS_CHARACTER_SSR, wins, distributionSSR, pityChar, currentArray.type, winIndex);
             } else if (currentArray.type === 'Weapon') {
-                handleSSRCheap(ODDS_WEAPON_SSR, wins, distributionSSR, pityWep, currentArray.type, winIndex, RATE_UP_ODDS);
+                handleSSRCheap(ODDS_WEAPON_SSR, wins, distributionSSR, pityWep, currentArray.type, winIndex);
             } else {
                 throw new Error(`Unknown SSR array type: ${currentArray.type}`);
             }
@@ -139,8 +143,7 @@ export function rankUpSSRCheap(distributionSSR, ODDS_CHARACTER_SSR, ODDS_WEAPON_
     }
 }
 
-function handleSSRCheap(odds, inputIndex, array, pity, type, winIndex, RATE_UP_ODDS) {
-    const rateUpOdds = type === 'Character' ? RATE_UP_ODDS.rateUpOddsChar : RATE_UP_ODDS.rateUpOddsWep;
+function handleSSRCheap(odds, inputIndex, array, pity, type, winIndex) {
     const currentStates = array[inputIndex].states;
     const nextStates = array[inputIndex + 1].states;
 
@@ -153,11 +156,9 @@ function handleSSRCheap(odds, inputIndex, array, pity, type, winIndex, RATE_UP_O
     for (let i = pity - 2; i >= 0; i--) {
         const currentState = currentStates[i];
 
-        const winProb = currentState * odds;
-        const lossProb = currentState - winProb;
-
-        const probabilityWin = winProb * rateUpOdds;
-        const probabilityLossRateUp = winProb - probabilityWin;
+        const probabilityWin = currentState * odds[i];
+        const probabilityLossRateUp = currentState * 0.004;
+        const lossProb = currentState - probabilityWin - probabilityLossRateUp;
 
         if (probabilityWin > PRUNE_LEVEL) {
             nextStates[winIndex] += probabilityWin;
