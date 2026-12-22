@@ -114,6 +114,8 @@ export const BANNER_HISTORY = [ // taking maint end time with -2 hours just to b
     { type: 'phase2', startDate: '2026-10-23'               , rateUpChars: new Set(['Lumi', 'Chixia', 'Danjin']),       rateUpWeps: new Set(['Relativistic Jet', 'Overture', 'Amity Accord'])              },
     { type: 'phase1', startDate: '2026-11-12T01:00:00+00:00', rateUpChars: new Set(['Youhu', 'Yangyang', 'Aatlo']),     rateUpWeps: new Set(['Celestial Spiral', 'Comet Flare', 'Variation'])              },
     { type: 'phase2', startDate: '2026-12-04'               , rateUpChars: new Set(['Baizhi', 'Yuanwu', 'Danjin']),     rateUpWeps: new Set(['Hollow Mirage', 'Variation', 'Commando of Conviction'])      },
+    { type: 'phase1', startDate: '2026-12-22T01:00:00+00:00', rateUpChars: new Set(['Lumi', 'Mortefi', 'Chixia']),     rateUpWeps: new Set(['Discord', 'Commando of Conviction', 'Jinzhou Keeper'])              },
+    { type: 'phase2', startDate: '2027-14-01'               , rateUpChars: new Set(['Buling', 'Yangyang', 'Aatlo']),     rateUpWeps: new Set(['Relativistic Jet', 'Fusion Accretion', 'Marcato'])      },
 ];
 
 export const CHARS_5_STAR_STANDARD = new Set([
