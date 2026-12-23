@@ -25,5 +25,5 @@ export const INITIAL_CONFIG = {
 
 export const DEFAULTS = {
     probability: 70,
-    pulls: 100
+    pulls: 84
 }
