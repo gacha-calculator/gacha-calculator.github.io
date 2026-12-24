@@ -157,7 +157,6 @@
             --bg-mobile:  url('/images/silver-palace_bg_small.webp');">
         <div class="image-fade"></div>
     </div>
-
     <main class="main-content">
         <section class="content-box" aria-label="Calculator interface">
             <div class="header-row">
@@ -167,366 +166,75 @@
                 <a href="https://discord.gg/gK9ahpJWCN" class="btn btn--discord" target="_blank"
                     rel="noopener noreferrer">Discord</a>
             </div>
-
-            <div class="calculator-container">
-                <div class="tab-panel-card">
-                    <div class="tab-nav">
-                        <div class="button-container">
-                            <button class="tab-link active" data-tab-target="#pity-panel" role="tab"
-                                aria-controls="pity-panel" aria-selected="true">Pity</button>
-                            <button class="help-btn" data-help-key="pity-help" aria-label="Help for Entering Pity Data">
-                                ?
-                            </button>
-                        </div>
-                        <div class="button-container">
-                            <button class="tab-link" data-tab-target="#constellation-panel" role="tab"
-                                aria-controls="constellation-panel">Owned
-                                Characters</button>
-                            <button class="help-btn" data-help-key="constellation-help"
-                                aria-label="Help for Entering Constellation Data">
-                                ?
-                            </button>
-                        </div>
-                        <div class="button-container">
-                            <button class="tab-link" data-tab-target="#rateup-panel" role="tab"
-                                aria-controls="rateup-panel">Rate-Ups</button>
-                            <button class="help-btn" data-help-key="rate-up-help"
-                                aria-label="Help for Entering Rate Up Data">
-                                ?
-                            </button>
-                        </div>
-                    </div>
-
-                    <div class="tab-content">
-                        <div id="pity-panel" class="tab-pane active" role="tabpanel">
-                            <div class="table-container">
-                                <table id="pity-table">
-                                    <thead>
-                                        <tr>
-                                            <th></th>
-                                            <th colspan="2">⭐⭐⭐⭐</th>
-                                            <th colspan="3">⭐⭐⭐⭐⭐</th>
-                                        </tr>
-                                        <tr>
-                                            <th></th>
-                                            <th>Pity</th>
-                                            <th>Guarantee</th>
-                                            <th>Pity</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-
-                        <div id="constellation-panel" class="tab-pane" role="tabpanel">
-                            <div class="table-container">
-                                <table id="constellation-table">
-                                    <thead>
-                                        <tr>
-                                            <th>Rarity</th>
-                                            <th>None</th>
-                                            <th>p0</th>
-                                            <th>p1</th>
-                                            <th>p2</th>
-                                            <th>p3</th>
-                                            <th>p4</th>
-                                            <th>p5</th>
-                                            <th>p6</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <tr data-rarity="5">
-                                            <td>5★</td>
-                                        </tr>
-                                        <tr data-rarity="4">
-                                            <td>4★</td>
-                                        </tr>
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-                    </div>
-                    <div id="rateup-panel" class="tab-pane" role="tabpanel">
-                        <div class="table-container">
-                            <table id="rate-up-table">
-                                <thead>
-                                    <tr>
-                                        <th>Rate-Up Slot</th>
-                                        <th>Current Constellation</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr>
-                                        <td>Character Slot 1</td>
-                                        <td>
-                                            <select class="custom-select" data-control="rate-up-slot-1"
-                                                aria-label="First Rate up 4-star slot"></select>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td>Character Slot 2</td>
-                                        <td>
-                                            <select class="custom-select" data-control="rate-up-slot-2"
-                                                aria-label="Second Rate up 4-star slot"></select>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td>Character Slot 3</td>
-                                        <td>
-                                            <select class="custom-select" data-control="rate-up-slot-3"
-                                                aria-label="Second Rate up 4-star slot"></select>
-                                        </td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                    <div class="data-buttons">
-                        <div class="button-container">
-                            <input type="file" id="import-file-input" style="display: none;"
-                                accept=".json,application/json">
-                            <label for="import-file-input" class="btn btn--import" id="import-btn">Import Data</label>
-                            <button class="help-btn" data-help-key="import-help"
-                                aria-label="Help for Importing Pity Data">
-                                ?
-                            </button>
-                        </div>
-                        <div class="button-container">
-                            <button class="btn btn--export" id="export-btn">Export Data</button>
-                            <button class="help-btn" data-help-key="export-help"
-                                aria-label="Help for Exporting Pity Data">
-                                ?
-                            </button>
-                        </div>
+            <div class="banners-box">
+                <div class="banner-window" data-banner="limited-repertoire">
+                    <h2>Limited-Time Repertoire</h2>
+                    <ul class="banner-items"></ul>
+                    <div class="banner-stats">
+                        <span class="stat">Total Pulls: <strong data-stat="total-pulls">0</strong></span>
+                        <span class="stat">Average Pity: <strong data-stat="average-pity">0</strong></span>
+                        <span class="stat">5* Pity: <strong data-stat="pity-5">0/100</strong></span>
+                        <span class="stat">4* Pity: <strong data-stat="pity-4">0/10</strong></span>
                     </div>
                 </div>
-                <div class="pull-plan-section">
-                    <div id="pull-plan">
-                        <div class="button-container">
-                            <h2>Revalation Pull Plan</h2>
-                            <button class="help-btn" data-help-key="pull-plan-help" aria-label="Help for pull plan">
-                                ?
-                            </button>
-                        </div>
-                        <div class="row">
-                        </div>
+                <div class="banner-window" data-banner="limited-monologue">
+                    <h2>Limited-Time Monologue</h2>
+                    <ul class="banner-items"></ul>
+                    <div class="banner-stats">
+                        <span class="stat">Total Pulls: <strong data-stat="total-pulls">0</strong></span>
+                        <span class="stat">Average Pity: <strong data-stat="average-pity">0</strong></span>
+                        <span class="stat">5* Pity: <strong data-stat="pity-5">0/80</strong></span>
+                        <span class="stat">4* Pity: <strong data-stat="pity-4">0/10</strong></span>
                     </div>
-                    <div class="rows-container"></div>
-                    <button id="add-btn" class="btn btn--add" type="button">+</button>
-                    <div class="calculate-section">
-                        <button class="btn btn--calculate_no_cashback" id="calculate-btn_no_cashback"
-                            type="button">Calculate without
-                            cashback</button>
-                        <div class="button-row">
-                            <button class="btn btn--calculate" id="calculate-btn" type="button">Calculate</button>
-                            <button class="btn btn--calculate_stop" id="calculate-stop-btn" type="button">Stop</button>
-                        </div>
+                </div>
+                <div class="banner-window" data-banner="standard-repertoire">
+                    <h2>Standard Repertoire</h2>
+                    <ul class="banner-items"></ul>
+                    <div class="banner-stats">
+                        <span class="stat">Total Pulls: <strong data-stat="total-pulls">0</strong></span>
+                        <span class="stat">Average Pity: <strong data-stat="average-pity">0</strong></span>
+                        <span class="stat">5* Pity: <strong data-stat="pity-5">0/80</strong></span>
+                        <span class="stat">4* Pity: <strong data-stat="pity-4">0/10</strong></span>
+                    </div>
+                </div>
+                <div class="banner-window" data-banner="standard-monologue">
+                    <h2>Standard Monologue</h2>
+                    <ul class="banner-items"></ul>
+                    <div class="banner-stats">
+                        <span class="stat">Total Pulls: <strong data-stat="total-pulls">0</strong></span>
+                        <span class="stat">Average Pity: <strong data-stat="average-pity">0</strong></span>
+                        <span class="stat">5* Pity: <strong data-stat="pity-5">0/80</strong></span>
+                        <span class="stat">4* Pity: <strong data-stat="pity-4">0/10</strong></span>
+                    </div>
+                </div>
+                <div class="banner-window" data-banner="debut-performance">
+                    <h2>Debut Performance</h2>
+                    <ul class="banner-items"></ul>
+                    <div class="banner-stats">
+                        <span class="stat">Total Pulls: <strong data-stat="total-pulls">0</strong></span>
+                        <span class="stat">Average Pity: <strong data-stat="average-pity">0</strong></span>
+                        <span class="stat">5* Pity: <strong data-stat="pity-5">0/50</strong></span>
+                        <span class="stat">4* Pity: <strong data-stat="pity-4">0/10</strong></span>
                     </div>
                 </div>
             </div>
 
-            <div class="chart-wrapper">
-                <div class="chart-container">
-                    <canvas id="myChart"></canvas>
-                    <div id="chartLoadingOverlay" class="loading-overlay" style="display: none;">
-                        <div class="spinner"></div>
-                    </div>
-                </div>
-            </div>
-            <section class="target-section">
-                <div class="target-header">
-                    <div class="mode-toggle" role="tablist" aria-label="Calculator Mode">
-                        <button type="button" role="tab" aria-selected="true" class="mode-tab is-active"
-                            data-target="pulls">
-                            Calculate Chance from Budget
-                        </button>
-                        <button type="button" role="tab" aria-selected="false" class="mode-tab"
-                            data-target="probability">
-                            Calculate Pulls Needed
-                        </button>
-                    </div>
-
-                </div>
-
-                <div class="mode-panel" data-panel="pulls">
-                    <div class="calculator-grid">
-                        <div class="input-group">
-                            <div class="currency-grid">
-                                <label class="field">
-                                    <span class="field-label">Shots
-                                        <img src="/images/Item_Shot.webp" alt="" class="currency-icon" width="24"
-                                            height="24">
-                                    </span>
-                                    <input type="number" data-control="wishes" class="custom-input" min="0" max="9999"
-                                        placeholder="0">
-                                </label>
-                                <span class="operator" aria-hidden="true">+</span>
-                                <label class="field">
-                                    <span class="field-label">
-                                        Crystals
-                                        <img src="/images/Item_Reactor_Crystal.webp" alt="" class="currency-icon"
-                                            width="24" height="24">
-                                    </span>
-                                    <input type="number" data-control="currency" class="custom-input" min="0"
-                                        max="999999" placeholder="0">
-                                </label>
-                                <span class="operator" aria-hidden="true">+</span>
-                                <label class="field">
-                                    <span class="field-label">
-                                        Philosopher Stones
-                                        <img src="/images/Item_Philosopher_Stone.webp" alt="" class="currency-icon"
-                                            width="24" height="24">
-                                    </span>
-                                    <input type="number" data-control="premium_currency" class="custom-input" min="0"
-                                        max="999999" placeholder="0">
-                                </label>
-                                <span class="operator" aria-hidden="true">+</span>
-                                <label class="field">
-                                    <span class="field-label">Shards
-                                        <img src="/images/Item_Mind_Shard.webp" alt="" class="currency-icon" width="24"
-                                            height="24">
-                                    </span>
-                                    <input type="number" data-control="cashback_currency" class="custom-input" min="0"
-                                        max="999999" placeholder="0">
-                                </label>
-                                <span class="operator" aria-hidden="true">=</span>
-                                <div class="field field-total">
-                                    <span class="field-label">Total Pulls Budget
-                                        <img src="/images/Item_Shot.webp" alt="" class="currency-icon" width="24"
-                                            height="24">
-                                    </span>
-                                    <output class="total-output" data-control="pulls">0</output>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="result-card">
-                            <span class="result-label">Chance to acquire everything</span>
-                            <output class="result-value" data-control="pulls-result">0%</output>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="mode-panel" data-panel="probability" hidden>
-                    <div class="calculator-grid">
-                        <div class="input-group">
-                            <label class="field">
-                                <span class="group-label">Desired Chance to Acquire Everything</span>
-                                <div class="input-with-unit">
-                                    <input type="number" data-control="probability" class="custom-input" min="0"
-                                        max="100" placeholder="90">
-                                    <span class="unit">%</span>
-                                </div>
-                            </label>
-                        </div>
-
-                        <div class="result-card">
-                            <span class="result-label">Pulls required</span>
-                            <output class="result-value" data-control="probability-result">0 Pulls</output>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <div class="table-header-line">
-                <h2>Probability Distribution and Cashback</h2>
-            </div>
-
-            <div class="table-container">
+            <div class="data-buttons">
                 <div class="button-container">
-                    <table id="probability-table" class="probability-table">
-                        <thead>
-                            <tr>
-                                <th class="const-col">Target Item</th>
-                                <th class="prob-col">Probability</th>
-                                <th class="cashback-col"><span class="cashback-header">P10<br><span
-                                            class="cashback-sub">Cashback</span></span></th>
-                                <th class="cashback-col highlight"><span class="cashback-header">Mean<br><span
-                                            class="cashback-sub">Cashback</span></span></th>
-                                <th class="cashback-col"><span class="cashback-header">P90<br><span
-                                            class="cashback-sub">Cashback</span></span></th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <!-- Filled by JS -->
-                        </tbody>
-                    </table>
-                    <button class="help-btn" data-help-key="cashback-help" aria-label="Help for cashback data">
-                        ?
-                    </button>
+                    <button class="btn btn--import-pulls" id="import-pulls-btn">Import Pulls</button>
+                </div>
+                <div class="button-container">
+                    <input type="file" id="import-file-input" style="display: none;" accept=".json,application/json">
+                    <label for="import-file-input" class="btn btn--import" id="import-btn">Import Data</label>
+                </div>  
+                <div class="button-container">
+                    <button class="btn btn--export" id="export-btn">Export Data</button>
                 </div>
             </div>
-            <button id="toggle-buttons-btn" class="btn toggle--hide-buttons">Toggle Help Buttons</button>
+
             <section class="faq-section" aria-labelledby="faq-heading">
                 <h2 id="faq-heading">Frequently Asked Questions:</h2>
-                <h3>1) What do Cashback, P10, Mean, and P90 mean?</h3>
-                <p>
-                    Cashback estimates how many extra pulls you can buy using the
-                    <strong>Mind Shards</strong> earned while pulling.
-                    <strong>Mean</strong> is the average cashback you can expect,
-                    <strong>P10</strong> is a low-luck outcome (10th percentile), and
-                    <strong>P90</strong> is a high-luck outcome (90th percentile). Do note however that in Reverse for
-                    f2p/low spender there are typically better ways to spend Mind Shards so plan accordingly!
-                </p>
-
-                <h3>2) How does Mind Shards cashback work (and why fill in Owned Characters)?</h3>
-                <p>
-                    Entering your current Character Potential gives more accurate cashback results
-                    because maxed-out (P6) Characters refund significantly more Shards per duplicate:
-                </p>
-                <ul>
-                    <li><strong>3 Mind Shards (0.25 pulls):
-                        </strong> Getting an unmaxed 4-Star character (below P6) or any 4-Star Motive.</li>
-                    <li><strong>8 Mind Shards (0.666 pull):
-                        </strong> Duplicate 5-Star Characters with maxed Potential (P6).</li>
-                    <li><strong>15 Mind Shards (1.25 pulls):
-                        </strong> Getting an unmaxed 5-Star character (below P6) or any 5-Star Motive</li>
-                    <li><strong>40 Mind Shards (3.333 pulls):
-                        </strong> Duplicate 5-Star Characters with maxed Potential (P6).</li>
-                </ul>
-
-                <h3>3) How accurate is this Silver Palace pull calculator?</h3>
-                <p>
-                    Unlike simulation-based tools, this calculator is using direct but fast and precise way to
-                    calculate probabilities and cashback mean. Cashback spread(p10 and p90) is approximate.
-                </p>
-
-                <h3>4) How does Silver Palace gacha system(Revalation) works? (Speculative, based on official
-                    rate drops)</h3>
-                <ul>
-                    <li>
-                        <strong>Time-Limited Banner (5-Star Characters):</strong> Base rate: 0.4% for limited and for
-                        standard, there is no traditional 50/50 you can get many standards in a row. Soft pity works
-                        exclusively for Limited Character's rate, leaving standard rate at 0.4%. It starts at 66 and
-                        gets to
-                        30% at 99th pull, on 100th pull you are guaranteed the limited character. Acquiring a Limited
-                        Character
-                        resets the guarantee counter and pity. Since for Character there is no clean linear progression
-                        I speculate that for Pulls 66–79 rate increases by 0.4% each pull till 6%, then at Pulls 80–99
-                        it increases by 1.2% each pull till it hits the announced 30% at 99 (Waiting for a large enough
-                        database to confirm or deny it).
-                    </li>
-                    <li>
-                        <strong>Time-Limited Banner (5-Star Motives):</strong> Base rate: 0.4% for limited and for
-                        standard, there is no traditional 50/50 you can get many standards in a row. Soft pity works
-                        exclusively for Limited Motive's rate, leaving standard rate at 0.4%. It starts at 66 and gets
-                        to
-                        14.4% at 79th pull, on 80th pull you are guaranteed the Limited Motive. Acquiring a Limited
-                        Motive
-                        resets the guarantee counter and pity. Soft pity almost certainly simply ramps up by 1% each
-                        pull.
-                    </li>
-                </ul>
-
-                <h3>5) How are Reactor Crystal, Philosopher Stones and Mind Shards converted to pulls?</h3>
-                <p>
-                    Pull conversion follows in-game rules, Reactor Crystal and Philosopher Stones are summed first and
-                    divided by
-                    160 to get pulls then summed with Mind Shards divided by 12. Leftover Mind Shards
-                    currently do not carry over into cashback calculations.
-                </p>
+                Bwah
             </section>
 
             <h2>Feedback:</h2>
@@ -553,7 +261,7 @@
         </div>
     </footer>
 
-    <script type="module" src="/src/js/games/silver-palace/main.js"></script>
+    <script type="module" src="/src/js/games/silver-palace/tracker.js"></script>
 
     <template id="pity-row-template">
         <tr>

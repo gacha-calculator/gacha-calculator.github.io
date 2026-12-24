@@ -1,0 +1,1842 @@
+{
+    "game":  "silver-palace",
+    "server_id":  "978",
+    "role_id":  "4000009040",
+    "time_offset":  3600,
+    "lang":  "c_en",
+    "exported_at":  "2026-12-24T05:58:58.3005357+00:00",
+    "total_pulls":  301,
+    "pools":  {
+                  "2001":  {
+                               "name":  "Limited-Time Repertoire",
+                               "pulls":  [
+                                             {
+                                                 "item_name":  "The Bellowing Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-14 03:59:26",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Cannon Fire Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-14 03:59:26",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Rich Fragrance Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-14 03:59:26",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Cannon Fire Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-14 03:59:26",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Treasure Casket Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-14 03:59:26",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Soft Songs Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-14 03:59:26",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Rich Fragrance Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-14 03:59:26",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Richness Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-14 03:59:26",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Treasure Casket Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-14 03:59:26",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "Grimm",
+                                                 "item_type_name":  "Character",
+                                                 "date":  "2026-12-14 03:59:26",
+                                                 "level":  1
+                                             },
+                                             {
+                                                 "item_name":  "The Unsung Merit Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-14 04:36:02",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Sealed Fortune Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-14 04:36:13",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Aberrant Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-14 04:36:20",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "Alf",
+                                                 "item_type_name":  "Character",
+                                                 "date":  "2026-12-14 04:36:26",
+                                                 "level":  1
+                                             },
+                                             {
+                                                 "item_name":  "The Rich Fragrance Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-14 04:45:39",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Pincers Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-14 04:45:44",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Coin Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-14 04:45:53",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Tailbreak Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-14 04:45:57",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Bellowing Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-14 04:46:02",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "Firtho",
+                                                 "item_type_name":  "Character",
+                                                 "date":  "2026-12-14 06:29:27",
+                                                 "level":  2
+                                             },
+                                             {
+                                                 "item_name":  "The Richness Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-14 06:29:47",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Cannon Fire Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-14 06:30:50",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Bellowing Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-14 06:57:11",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Bellowing Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-14 06:57:18",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Aberrant Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-14 06:57:23",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "Firtho",
+                                                 "item_type_name":  "Character",
+                                                 "date":  "2026-12-14 12:11:59",
+                                                 "level":  2
+                                             },
+                                             {
+                                                 "item_name":  "The Bellowing Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-14 12:12:06",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Cannon Fire Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-14 12:14:36",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Cannon Fire Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-14 12:14:41",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Blade Wind Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-14 12:14:45",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Cannon Fire Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-14 14:40:53",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Fatuity Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-14 14:40:59",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Richness Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-14 14:41:07",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Rich Fragrance Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-14 14:54:17",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Bullet Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-14 16:22:15",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "Firtho",
+                                                 "item_type_name":  "Character",
+                                                 "date":  "2026-12-14 16:22:32",
+                                                 "level":  2
+                                             },
+                                             {
+                                                 "item_name":  "The Rich Fragrance Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-14 16:24:04",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Bullet Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-14 22:37:32",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Treasure Casket Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-14 22:37:37",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Unsung Merit Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-14 22:37:43",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Unsung Merit Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-14 23:58:28",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Soft Songs Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-15 10:47:38",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Richness Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-15 10:47:38",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Shadowed Cult Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-15 10:47:38",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Pincers Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-15 10:47:38",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "Firtho",
+                                                 "item_type_name":  "Character",
+                                                 "date":  "2026-12-15 10:47:38",
+                                                 "level":  2
+                                             },
+                                             {
+                                                 "item_name":  "The Blade Wind Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-15 10:47:38",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Rich Fragrance Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-15 10:47:38",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Tailbreak Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-15 10:47:38",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Aberrant Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-15 10:47:38",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Furious Speed Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-15 10:47:38",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Treasure Casket Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-15 10:48:13",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Unsung Merit Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-15 10:48:27",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Rich Fragrance Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-15 11:06:36",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Bellowing Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-15 13:15:39",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "Argos",
+                                                 "item_type_name":  "Character",
+                                                 "date":  "2026-12-15 13:15:44",
+                                                 "level":  2
+                                             },
+                                             {
+                                                 "item_name":  "The Bullet Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-15 22:39:19",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Bullet Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-15 22:39:25",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Sealed Fortune Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-15 22:39:30",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Protection Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-15 23:08:38",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Shadowed Cult Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-15 23:29:10",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "Alf",
+                                                 "item_type_name":  "Character",
+                                                 "date":  "2026-12-16 00:01:05",
+                                                 "level":  1
+                                             },
+                                             {
+                                                 "item_name":  "The Aberrant Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-16 00:23:22",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Pincers Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-16 00:23:40",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Bullet Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-16 00:23:46",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Shadowed Cult Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-16 02:11:49",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Fatuity Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-16 02:11:54",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Treasure Casket Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-16 02:14:38",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Coin Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-16 09:47:18",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Aberrant Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-16 10:02:01",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Shadowed Cult Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-16 23:40:35",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "Bentham",
+                                                 "item_type_name":  "Character",
+                                                 "date":  "2026-12-17 00:41:18",
+                                                 "level":  2
+                                             },
+                                             {
+                                                 "item_name":  "The Protection Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-17 00:41:36",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Coin Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-17 00:55:18",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "Cinderella",
+                                                 "item_type_name":  "Character",
+                                                 "date":  "2026-12-17 01:20:04",
+                                                 "level":  4
+                                             }
+                                         ]
+                           },
+                  "3001":  {
+                               "name":  "Limited-Time Monologue",
+                               "pulls":  [
+                                             {
+                                                 "item_name":  "The Coin Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-14 04:59:04",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Blade Wind Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-14 04:59:09",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Furious Speed Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-14 04:59:13",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Cannon Fire Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-14 04:59:28",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Aberrant Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-14 06:30:57",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Blade Wind Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-14 06:57:29",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Unrecognised Gear Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-14 12:10:23",
+                                                 "level":  3
+                                             },
+                                             {
+                                                 "item_name":  "The Tailbreak Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-14 15:11:44",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Furious Speed Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-14 22:37:52",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Bellowing Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-15 22:39:36",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Office Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-16 10:01:42",
+                                                 "level":  2
+                                             },
+                                             {
+                                                 "item_name":  "The Coin Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-16 10:01:42",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Unsung Merit Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-16 10:01:42",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Furious Speed Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-16 10:01:42",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Richness Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-16 10:01:42",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Bullet Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-16 10:01:42",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Shadowed Cult Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-16 10:01:42",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Blade Wind Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-16 10:01:42",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Bellowing Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-16 10:01:42",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Shadowed Cult Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-16 10:01:42",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Hatching Fledgling Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-16 23:40:55",
+                                                 "level":  1
+                                             },
+                                             {
+                                                 "item_name":  "The Aberrant Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-18 12:04:20",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Tailbreak Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-19 12:26:38",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Duplicity Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-19 12:26:38",
+                                                 "level":  2
+                                             },
+                                             {
+                                                 "item_name":  "The Shadowed Cult Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-19 12:26:38",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Richness Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-19 12:26:38",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Soft Songs Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-19 12:26:38",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Protection Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-19 12:26:38",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Fatuity Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-19 12:26:38",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Cannon Fire Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-19 12:26:38",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Furious Speed Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-19 12:26:38",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Pincers Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-19 12:26:38",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Sealed Fortune Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-19 19:43:43",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Duplicity Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-21 00:30:30",
+                                                 "level":  2
+                                             },
+                                             {
+                                                 "item_name":  "The Treasure Casket Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-21 00:49:32",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Bellowing Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-21 00:49:32",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Tailbreak Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-21 00:49:32",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Soft Songs Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-21 00:49:32",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Furious Speed Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-21 00:49:32",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Shadowed Cult Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-21 00:49:32",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Rich Fragrance Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-21 00:49:32",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Shadowed Cult Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-21 00:49:32",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Pincers Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-21 00:49:32",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Office Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-21 00:49:32",
+                                                 "level":  2
+                                             },
+                                             {
+                                                 "item_name":  "The Protection Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-21 00:49:59",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Blade Wind Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-21 00:49:59",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Blade Wind Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-21 00:49:59",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Aberrant Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-21 00:49:59",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Rich Fragrance Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-21 00:49:59",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Blade Wind Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-21 00:49:59",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Rich Fragrance Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-21 00:49:59",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Bellowing Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-21 00:49:59",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Aberrant Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-21 00:49:59",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Clever Tricks Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-21 00:49:59",
+                                                 "level":  1
+                                             },
+                                             {
+                                                 "item_name":  "The Bellowing Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-21 00:50:26",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Bullet Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-21 00:50:26",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Pincers Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-21 00:50:26",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Treasure Casket Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-21 00:50:26",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Coin Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-21 00:50:26",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Protection Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-21 00:50:26",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Blade Wind Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-21 00:50:26",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Tailbreak Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-21 00:50:26",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Fatuity Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-21 00:50:26",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Heart Rate Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-21 00:50:26",
+                                                 "level":  2
+                                             },
+                                             {
+                                                 "item_name":  "The Unsung Merit Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-21 00:51:12",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Fatuity Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-21 00:51:18",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Cannon Fire Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-21 00:52:24",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Bullet Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-21 00:52:31",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Fatuity Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-21 00:52:36",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Duplicity Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-21 00:52:42",
+                                                 "level":  2
+                                             },
+                                             {
+                                                 "item_name":  "The Sealed Fortune Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-21 00:52:48",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Soft Songs Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-21 00:54:07",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Treasure Casket Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-21 00:54:13",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Treasure Casket Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-21 00:54:18",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Treasure Casket Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-21 00:54:24",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Treasure Casket Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-21 00:54:29",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Aberrant Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-21 00:54:35",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Blade Wind Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-21 00:54:41",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Soft Songs Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-21 00:54:55",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Burning Stone Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-21 00:55:44",
+                                                 "level":  4
+                                             }
+                                         ]
+                           },
+                  "1001":  {
+                               "name":  "Standard Repertoire",
+                               "pulls":  [
+                                             {
+                                                 "item_name":  "Alf",
+                                                 "item_type_name":  "Character",
+                                                 "date":  "2026-12-14 03:54:52",
+                                                 "level":  1
+                                             },
+                                             {
+                                                 "item_name":  "The Bellowing Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-18 00:49:52",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Fatuity Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-18 12:04:09",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Tailbreak Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-18 12:04:13",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Furious Speed Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-18 12:56:46",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Treasure Casket Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-18 19:01:06",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Pincers Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-18 19:58:34",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Furious Speed Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-18 21:47:52",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Pincers Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-19 01:09:11",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Bellowing Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-19 12:26:02",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "Argos",
+                                                 "item_type_name":  "Character",
+                                                 "date":  "2026-12-19 12:26:02",
+                                                 "level":  1
+                                             },
+                                             {
+                                                 "item_name":  "The Richness Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-19 12:26:02",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Unsung Merit Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-19 12:26:02",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Protection Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-19 12:26:02",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Bellowing Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-19 12:26:02",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Soft Songs Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-19 12:26:02",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Tailbreak Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-19 12:26:02",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Rich Fragrance Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-19 12:26:02",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Fatuity Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-19 12:26:02",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Bellowing Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-19 14:16:57",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "Gucia",
+                                                 "item_type_name":  "Character",
+                                                 "date":  "2026-12-19 18:17:19",
+                                                 "level":  1
+                                             },
+                                             {
+                                                 "item_name":  "The Furious Speed Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-19 19:37:56",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Furious Speed Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-20 11:00:20",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Bellowing Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-20 11:00:25",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Tailbreak Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-20 11:00:30",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Cannon Fire Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-20 14:11:22",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Pincers Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-20 14:11:22",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Rich Fragrance Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-20 14:11:22",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Unsung Merit Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-20 14:11:22",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Rich Fragrance Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-20 14:11:22",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "Captain Kaboom",
+                                                 "item_type_name":  "Character",
+                                                 "date":  "2026-12-20 14:11:22",
+                                                 "level":  1
+                                             },
+                                             {
+                                                 "item_name":  "The Cannon Fire Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-20 14:11:22",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Pincers Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-20 14:11:22",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Coin Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-20 14:11:22",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Richness Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-20 14:11:22",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Bullet Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-20 14:12:10",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Bullet Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-20 14:12:24",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Bullet Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-20 16:41:37",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Protection Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-20 16:41:41",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Shadowed Cult Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-20 16:42:15",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "Cordelia",
+                                                 "item_type_name":  "Character",
+                                                 "date":  "2026-12-20 18:32:40",
+                                                 "level":  1
+                                             },
+                                             {
+                                                 "item_name":  "The Soft Songs Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-20 20:47:53",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Pincers Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-20 22:10:26",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Fatuity Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-20 23:36:35",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Soft Songs Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-21 10:14:02",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Protection Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-21 10:14:06",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "Rex",
+                                                 "item_type_name":  "Character",
+                                                 "date":  "2026-12-21 10:14:10",
+                                                 "level":  3
+                                             },
+                                             {
+                                                 "item_name":  "The Coin Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-21 10:14:57",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Blade Wind Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-21 10:15:01",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Bullet Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-22 01:39:09",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Pincers Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-22 01:39:13",
+                                                 "level":  0
+                                             }
+                                         ]
+                           },
+                  "1002":  {
+                               "name":  "Standard Monologue",
+                               "pulls":  [
+                                             {
+                                                 "item_name":  "The Blade Wind Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-14 12:45:19",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Unsung Merit Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-14 12:45:19",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Cannon Fire Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-14 12:45:19",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Coin Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-14 12:45:19",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Conjuring Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-14 12:45:19",
+                                                 "level":  1
+                                             },
+                                             {
+                                                 "item_name":  "The Treasure Casket Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-14 12:45:19",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Rich Fragrance Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-14 12:45:19",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Furious Speed Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-14 12:45:19",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Treasure Casket Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-14 12:45:19",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Aberrant Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-14 12:45:19",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Coin Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-14 12:45:31",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Unsung Merit Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-14 12:45:35",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Soft Songs Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-16 00:01:15",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Soft Songs Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-16 00:23:58",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Buried Coffin Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-16 00:23:58",
+                                                 "level":  1
+                                             },
+                                             {
+                                                 "item_name":  "The Pincers Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-16 00:23:58",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Richness Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-16 00:23:58",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Pincers Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-16 00:23:58",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Shadowed Cult Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-16 00:23:58",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Rich Fragrance Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-16 00:23:58",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Aberrant Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-16 00:23:58",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Treasure Casket Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-16 00:23:58",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Soft Songs Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-16 00:23:58",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Treasure Casket Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-16 00:26:33",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Flashbulb Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-16 00:26:39",
+                                                 "level":  1
+                                             },
+                                             {
+                                                 "item_name":  "The Soft Songs Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-16 02:11:37",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Unsung Merit Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-16 02:11:41",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Rich Fragrance Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-16 09:47:28",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Bullet Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-16 09:47:32",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Protection Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-16 09:47:36",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Richness Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-17 22:50:21",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Cannon Fire Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-17 22:50:25",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Pincers Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-17 22:50:29",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Cannon Fire Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-17 22:50:33",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Flashbulb Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-17 22:50:37",
+                                                 "level":  1
+                                             },
+                                             {
+                                                 "item_name":  "The Tailbreak Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-17 22:50:43",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Bullet Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-18 00:47:10",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Coin Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-18 00:47:15",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Wild Ones Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-18 00:47:19",
+                                                 "level":  1
+                                             },
+                                             {
+                                                 "item_name":  "The Soft Songs Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-18 00:47:28",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Sealed Fortune Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-18 00:47:32",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Furious Speed Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-18 00:47:36",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Fatuity Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-18 00:47:41",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Tailbreak Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-18 00:47:45",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Love and Death Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-18 00:47:48",
+                                                 "level":  3
+                                             }
+                                         ]
+                           },
+                  "4001":  {
+                               "name":  "Debut Performance",
+                               "pulls":  [
+                                             {
+                                                 "item_name":  "The Treasure Casket Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-14 03:55:55",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Coin Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-14 03:55:55",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Shadowed Cult Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-14 03:55:55",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "Lorin",
+                                                 "item_type_name":  "Character",
+                                                 "date":  "2026-12-14 03:55:55",
+                                                 "level":  1
+                                             },
+                                             {
+                                                 "item_name":  "The Treasure Casket Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-14 03:55:55",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Rich Fragrance Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-14 03:55:55",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Treasure Casket Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-14 03:55:55",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Aberrant Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-14 03:55:55",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Furious Speed Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-14 03:55:55",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Blade Wind Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-14 03:55:55",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Fatuity Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-14 03:57:04",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Coin Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-14 03:57:04",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Fatuity Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-14 03:57:04",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "Susan",
+                                                 "item_type_name":  "Character",
+                                                 "date":  "2026-12-14 03:57:04",
+                                                 "level":  1
+                                             },
+                                             {
+                                                 "item_name":  "The Shadowed Cult Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-14 03:57:04",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Tailbreak Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-14 03:57:04",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Rich Fragrance Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-14 03:57:04",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Cannon Fire Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-14 03:57:04",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Shadowed Cult Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-14 03:57:04",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Fatuity Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-14 03:57:04",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Blade Wind Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-14 04:44:56",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Coin Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-14 04:44:56",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Bullet Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-14 04:44:56",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "Alf",
+                                                 "item_type_name":  "Character",
+                                                 "date":  "2026-12-14 04:44:56",
+                                                 "level":  1
+                                             },
+                                             {
+                                                 "item_name":  "The Unsung Merit Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-14 04:44:56",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "Firtho",
+                                                 "item_type_name":  "Character",
+                                                 "date":  "2026-12-14 04:44:56",
+                                                 "level":  1
+                                             },
+                                             {
+                                                 "item_name":  "The Bellowing Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-14 04:44:56",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Soft Songs Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-14 04:44:56",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Fatuity Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-14 04:44:56",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Richness Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-14 04:44:56",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "Grimm",
+                                                 "item_type_name":  "Character",
+                                                 "date":  "2026-12-14 06:38:32",
+                                                 "level":  1
+                                             },
+                                             {
+                                                 "item_name":  "The Protection Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-14 06:38:32",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Blade Wind Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-14 06:38:32",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Unsung Merit Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-14 06:38:32",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Bullet Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-14 06:38:32",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Pincers Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-14 06:38:32",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Richness Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-14 06:38:32",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Bullet Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-14 06:38:32",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "Argos",
+                                                 "item_type_name":  "Character",
+                                                 "date":  "2026-12-14 06:38:32",
+                                                 "level":  1
+                                             },
+                                             {
+                                                 "item_name":  "The Unsung Merit Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-14 06:38:32",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "Lorin",
+                                                 "item_type_name":  "Character",
+                                                 "date":  "2026-12-14 12:12:16",
+                                                 "level":  1
+                                             },
+                                             {
+                                                 "item_name":  "The Fatuity Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-14 12:12:16",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Pincers Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-14 12:12:16",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Blade Wind Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-14 12:12:16",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Soft Songs Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-14 12:12:16",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Sealed Fortune Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-14 12:12:16",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Rich Fragrance Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-14 12:12:16",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Tailbreak Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-14 12:12:16",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "The Protection Mystery",
+                                                 "item_type_name":  "Motive",
+                                                 "date":  "2026-12-14 12:12:16",
+                                                 "level":  0
+                                             },
+                                             {
+                                                 "item_name":  "Cynthia II",
+                                                 "item_type_name":  "Character",
+                                                 "date":  "2026-12-14 12:12:16",
+                                                 "level":  3
+                                             }
+                                         ]
+                           }
+              }
+}
