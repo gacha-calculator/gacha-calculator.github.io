@@ -7,6 +7,7 @@ export default defineConfig({
                 main: resolve(__dirname, 'index.html'),
 
                 silver_palace: resolve(__dirname, 'silver-palace/index.html'),
+                silver_palace_pull_tracker: resolve(__dirname, 'silver-palace/pull-tracker/index.html'),
                 endfield: resolve(__dirname, 'endfield/index.html'),
                 genshin: resolve(__dirname, 'genshin/index.html'),
                 gfl2: resolve(__dirname, 'GFL2/index.html'),
