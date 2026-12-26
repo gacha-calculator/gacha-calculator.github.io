@@ -55,110 +55,18 @@
     }
     </script>
 
-    <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
     <script data-goatcounter="https://bubartem.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 
 <body data-page="silver-palace">
-    <header class="header">
-        <nav class="nav-container" aria-label="Game selection">
-            <ul class="nav-list">
-                <li>
-                    <a href="/genshin/" class="nav-button" aria-label="Go to Genshin Impact Calculator">
-                        <div class="icon-container">
-                            <img src="/images/genshin_icon.jpeg" class="nav-icon" alt="">
-                        </div>
-                        <span>Genshin Impact</span>
-                    </a>
-                </li>
-                <li>
-                    <a href="/HSR/" class="nav-button" aria-label="Go to Honkai Star Rail Calculator">
-                        <div class="icon-container">
-                            <img src="/images/honkai_icon.webp" class="nav-icon" alt="">
-                        </div>
-                        <span>Honkai Star Rail</span>
-                    </a>
-                </li>
-                <li>
-                    <a href="/ZZZ/" class="nav-button" aria-label="Go to Zenless Zone Zero Calculator">
-                        <div class="icon-container">
-                            <img src="/images/zenless_icon.jpeg" class="nav-icon" alt="">
-                        </div>
-                        <span>Zenless Zone Zero</span>
-                    </a>
-                </li>
-                <li>
-                    <a href="/silver-palace/" class="nav-button" aria-label="Go to Silver Palace" draggable="true">
-                        <div class="icon-container">
-                            <img src="/images/silver_palace_icon.jpg" class="nav-icon" alt="">
-                        </div>
-                        <span>Silver Palace</span>
-                    </a>
-                </li>
-                <li>
-                    <a href="/wuwa/" class="nav-button" aria-label="Go to Wuthering Waves Calculator">
-                        <div class="icon-container">
-                            <img src="/images/wuwa_icon.jpg" class="nav-icon" alt="">
-                        </div>
-                        <span>Wuthering Waves</span>
-                    </a>
-                </li>
-                <li>
-                    <div class="home-button-group">
-                        <a href="/" class="nav-button--home" aria-label="Go to Home Page">
-                            <div class="icon-container">
-                                <img src="/images/home_icon.jpg" class="nav-icon" alt="">
-                            </div>
-                            <span>Home</span>
-                        </a>
-                        <div class="expand-button" id="expand-button" role="button" tabindex="0"
-                            aria-label="Expand Game Selection">
-                            <svg id="Flat" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
-                                <path class="pulse-shape" style="fill:#232338; stroke:#948acf; stroke-width: 3px"
-                                    d="M236.77344,211.97656a23.75471,23.75471,0,0,1-20.79688,12.01563H40.02344a23.9925,23.9925,0,0,1-20.76563-36.02344L107.23437,35.97656h-.00781a24.00413,24.00413,0,0,1,41.54688,0l87.96875,151.99219A23.744,23.744,0,0,1,236.77344,211.97656Z" />
-                            </svg>
-                        </div>
-                    </div>
-                </li>
-            </ul>
-            <div id="expandedMenu" class="nav-container--expanded" hidden>
-                <ul class="nav-list">
-                    <li>
-                        <a href="/GFL2/" class="nav-button"
-                            aria-label="Go to Girlzu Furontuline Tsu: Exilium Calculator" draggable="true">
-                            <div class="icon-container">
-                                <img src="/images/gfl2_icon.jpg" class="nav-icon" alt="">
-                            </div>
-                            <span>Girls Frontline 2: Exilium</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="/R1999/" class="nav-button" aria-label="Go to Reverse 1999 Calculator">
-                            <div class="icon-container">
-                                <img src="/images/reverse_icon.webp" class="nav-icon" alt="">
-                            </div>
-                            <span>Reverse 1999</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="/morimens/" class="nav-button" aria-label="Go to Morimens Calculator" draggable="true">
-                            <div class="icon-container">
-                                <img src="/images/morimens_icon.jpg" class="nav-icon" alt="">
-                            </div>
-                            <span>Morimens</span>
-                        </a>
-                    </li>
-                </ul>
-            </div>
-        </nav>
-    </header>
+    <header class="header header--spacer" aria-hidden="true"></header>
 
     <div class="background-container" aria-hidden="true" style="--bg-desktop: url('/images/silver-palace_bg.webp'); 
             --bg-mobile:  url('/images/silver-palace_bg_small.webp');">
         <div class="image-fade"></div>
     </div>
     <main class="main-content">
-        <section class="content-box" aria-label="Calculator interface">
+        <section class="content-box" aria-label="Pull Tracker interface">
             <div class="header-row">
                 <h1 class="main-title">Silver Palace Pull Tracker</h1>
                 <a href="https://forms.gle/WWf6rESYDqNEDmjU8" class="btn btn--feedback" target="_blank"
@@ -172,7 +80,7 @@
                     <ul class="banner-items"></ul>
                     <div class="banner-stats">
                         <span class="stat">Total Pulls: <strong data-stat="total-pulls">0</strong></span>
-                        <span class="stat">Average Pity: <strong data-stat="average-pity">0</strong></span>
+                        <span class="stat">Average Limited Pity: <strong data-stat="average-pity">0</strong></span>
                         <span class="stat">5* Pity: <strong data-stat="pity-5">0/100</strong></span>
                         <span class="stat">4* Pity: <strong data-stat="pity-4">0/10</strong></span>
                     </div>
@@ -182,7 +90,7 @@
                     <ul class="banner-items"></ul>
                     <div class="banner-stats">
                         <span class="stat">Total Pulls: <strong data-stat="total-pulls">0</strong></span>
-                        <span class="stat">Average Pity: <strong data-stat="average-pity">0</strong></span>
+                        <span class="stat">Average Limited Pity: <strong data-stat="average-pity">0</strong></span>
                         <span class="stat">5* Pity: <strong data-stat="pity-5">0/80</strong></span>
                         <span class="stat">4* Pity: <strong data-stat="pity-4">0/10</strong></span>
                     </div>
@@ -226,15 +134,37 @@
                 <div class="button-container">
                     <input type="file" id="import-file-input" style="display: none;" accept=".json,application/json">
                     <label for="import-file-input" class="btn btn--import" id="import-btn">Import Data</label>
-                </div>  
+                </div>
                 <div class="button-container">
                     <button class="btn btn--export" id="export-btn">Export Data</button>
                 </div>
+                <div class="button-container">
+                    <button class="btn btn--clear" id="clear-data-btn">Clear Data</button>
+                </div>
             </div>
+
+            <a href="/silver-palace/" class="calc-callout">
+                <img src="/images/silver_palace_icon.jpg" class="calc-callout__icon" width="48" height="48" alt="">
+                <div class="calc-callout__body">
+                    <strong>Silver Palace Pull Calculator</strong>
+                    <span>You can calculate future pulls odds with cashback in my Silver Palace Calculator (Or other
+                        gacha Games).</span>
+                </div>
+                <span class="calc-callout__cta" aria-hidden="true">Open</span>
+            </a>
 
             <section class="faq-section" aria-labelledby="faq-heading">
                 <h2 id="faq-heading">Frequently Asked Questions:</h2>
-                Bwah
+                <h3>1) What devices can I use it on?</h3>
+                <p> Currently only supports windows, sowwy :( </p>
+                <h3>2) How does the import script work?</h3>
+                <p> The script reads your locally saved game session, it
+                    uses it to fetch your pull history the same way the game does and copies it in a structured
+                    manner to your clipboard. Everything works locally and only official game servers are accessed. </p>
+                <h3>3) Why are some pulls grouped?</h3>
+                <p> On limited banners, standard 5-stars do not reset pity in Silver
+                    Palace. Each circle still shows how many pulls it took since the previous 5-star, but then show the
+                    actual pity for the limited in the group sum. </p>
             </section>
 
             <h2>Feedback:</h2>
@@ -263,53 +193,99 @@
 
     <script type="module" src="/src/js/games/silver-palace/tracker.js"></script>
 
-    <template id="pity-row-template">
-        <tr>
-            <td class="banner-name"></td>
-            <td><input type="number" data-control="pity-4" class="custom-input" min="0" max="9"
-                    aria-label="4-star pity count"></td>
-            <td><input type="checkbox" class="guarantee-4" aria-label="4-star guarantee checkbox"></td>
-            <td><input type="number" data-control="pity-5" class="custom-input" min="0" max="79"
-                    aria-label="5-star pity count"></td>
-        </tr>
-    </template>
-    <template id="row-template">
-        <div class="row">
-            <select class="type-selector" style="display: none;">
-                <option value="char" data-icon="/images/Icon_Character.png">Character</option>
-                <option value="wep" data-icon="/images/Icon_Claymore.jpg">Weapon</option>
-            </select>
-
-            <div class="dropdown">
-                <div class="dropdown__header">
-                    <img src="/images/Icon_Character.png" class="type-icon" alt="Char">
-                    <span class="type-text">Character</span>
-                </div>
-                <div class="dropdown__options">
-                    <div class="dropdown__item" data-value="char">
-                        <img src="/images/Icon_Character.png" class="type-icon" alt="Char">
-                        <span>Character</span>
-                    </div>
-                    <div class="dropdown__item" data-value="wep">
-                        <img src="/images/Icon_Claymore.jpg" class="type-icon" alt="Wep">
-                        <span>Weapon</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="paths">
-                <select class="first-select" aria-label="Starting constellation/refinement"></select>
-                <span class="arrow">→</span>
-                <select class="second-select" aria-label="Target constellation/refinement"></select>
-            </div>
-
-            <button class="btn btn--chainAdd">⛓</button>
-            <button class="btn btn--delete">×</button>
+    <dialog id="import-pulls-dialog" class="import-dialog">
+        <div class="dialog-header">
+            <h2 id="import-dialog-title">Import Pull History</h2>
+            <button type="button" class="btn btn--close" id="close-import-dialog-btn">×</button>
         </div>
-    </template>
-    <template id="const-column-template">
-        <td><input type="number" class="custom-input" value="0" aria-label="4-star const level number"></td>
-    </template>
+
+        <p>
+            The script reads your locally saved game session, it uses it to fetch your pull history the same way the
+            game does and copies it in a structured manner to your clipboard. Everything works locally and only official
+            game servers are accessed.
+        </p>
+
+        <div class="import-step">
+            <h3>1) Login at least once recently</h3>
+            <p>
+                Make sure you've signed into the <strong>correct</strong> Silver Palace <strong>account</strong>
+                recently, other than that the game doesn't even have to run.
+            </p>
+        </div>
+
+        <div class="import-step">
+            <h3>2) Open Windows PowerShell</h3>
+            <p>
+                Press the <strong>Win</strong> key or click Start, search for <strong>PowerShell</strong>, and open
+                <strong>Windows PowerShell</strong>.
+            </p>
+        </div>
+
+        <div class="import-step">
+            <h3>3) Run this command in PowerShell</h3>
+            <p>
+                Click <strong>Copy</strong>, then click <strong>PowerShell</strong> and paste into it (Ctrl + V or
+                right-click), then press <strong>Enter</strong>.
+            </p>
+            <div class="command-box">
+                <code id="ps-command"></code>
+                <button type="button" class="btn btn--copy" id="copy-cmd-btn">Copy</button>
+            </div>
+            <div class="import-links">
+                <a href="https://github.com/gacha-calculator/gacha-calculator.github.io/blob/main/public/pull-tracker-scripts/export-pulls-from-silver-palace.ps1"
+                    target="_blank" rel="noopener noreferrer">
+                    View source on GitHub
+                </a>
+                <span>•</span>
+                <a id="download-script-link" href="#" download="export-pulls-from-silver-palace.ps1">
+                    Download .ps1
+                </a>
+            </div>
+        </div>
+
+        <div class="import-step">
+            <h3>4) Import the copied JSON</h3>
+            <p>
+                Wait for <em>"Copied X pulls to clipboard"</em>, then click on "Paste from Clipboard" below.
+            </p>
+
+            <button type="button" class="btn btn--import-pulls" id="paste-clipboard-btn">
+                Paste from Clipboard
+            </button>
+
+            <textarea id="import-json-textarea" class="import-textarea" rows="3"
+                placeholder="Or click here and press Ctrl+V (auto-imports on paste)..."></textarea>
+
+            <div class="import-install-dir">
+                <label for="install-dir-input">
+                    If the game couldn't be found, paste your install folder here:
+                </label>
+                <input type="text" id="install-dir-input" class="import-input"
+                    placeholder="e.g. C:\Program Files\SilverPalaceGamesGlobal\Silver Palace">
+                <p id="install-dir-hint" style="display: none;">
+                    Step 3 command updated with <code>-InstallDir</code>, copy and run it again.
+                </p>
+            </div>
+
+            <div id="import-error" class="import-error" style="display: none;"></div>
+        </div>
+    </dialog>
+
+    <dialog id="confirm-dialog" class="import-dialog">
+        <div class="dialog-header">
+            <h2 id="confirm-dialog-title"></h2>
+            <button type="button" class="btn btn--close" id="close-confirm-dialog-btn">×</button>
+        </div>
+
+        <p id="confirm-dialog-message"></p>
+
+        <div class="data-buttons dialog-actions">
+            <button type="button" class="btn btn--copy" id="confirm-cancel-btn">Cancel</button>
+            <button type="button" class="btn" id="confirm-ok-btn">Continue</button>
+        </div>
+    </dialog>
+
+    <div id="toast" class="toast" hidden></div>
 </body>
 
 </html>

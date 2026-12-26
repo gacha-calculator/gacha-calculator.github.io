@@ -1,17 +1,26 @@
 const STORAGE_KEY = 'silver_palace_pulls_v1';
 const GAME_ID = 'silver-palace';
 
-function pullKey(p) {
-    return `${p.date}|${p.pool_type_name}|${p.item_name}|${p.item_type_name}|${p.level}`;
+function emptyStore() {
+    return { 
+        game: GAME_ID,
+        server_id: null,
+        exported_at: null,
+        total_pulls: 0,
+        pools: {},
+    };
 }
 
-function containsList(outer, inner) {
-    if (inner.length > outer.length) return false;
+function pullKey(p) {
+    return `${p.date}|${p.item_name}|${p.item_type_name}|${p.level}`;
+}
 
-    for (let i = 0; i <= outer.length - inner.length; i++) {
+function containsSlice(haystack, needle) {
+    if (needle.length > haystack.length) return false;
+    for (let i = 0; i <= haystack.length - needle.length; i++) {
         let match = true;
-        for (let j = 0; j < inner.length; j++) {
-            if (outer[i + j] !== inner[j]) {
+        for (let j = 0; j < needle.length; j++) {
+            if (haystack[i + j] !== needle[j]) {
                 match = false;
                 break;
             }
@@ -21,12 +30,12 @@ function containsList(outer, inner) {
     return false;
 }
 
-function getOverlap(first, second) {
-    const max = Math.min(first.length, second.length);
-    for (let k = max; k >= 1; k--) {
+function suffixPrefixOverlap(left, right) {
+    for (let k = Math.min(left.length, right.length); k > 0; k--) {
+        const start = left.length - k;
         let match = true;
         for (let i = 0; i < k; i++) {
-            if (first[first.length - k + i] !== second[i]) {
+            if (left[start + i] !== right[i]) {
                 match = false;
                 break;
             }
@@ -36,44 +45,88 @@ function getOverlap(first, second) {
     return 0;
 }
 
-function mergeBannerPulls(existing, imported) {
+function tryMergeOverlap(a, b) {
+    const keysA = a.map(pullKey);
+    const keysB = b.map(pullKey);
+
+    if (containsSlice(keysA, keysB)) return [...a];
+    if (containsSlice(keysB, keysA)) return [...b];
+
+    const tail = suffixPrefixOverlap(keysA, keysB);
+    if (tail > 0) return [...a, ...b.slice(tail)];
+
+    const head = suffixPrefixOverlap(keysB, keysA);
+    if (head > 0) return [...b.slice(0, -head), ...a];
+
+    return null;
+}
+
+function mergeByDate(existing, imported) {
+    const out = [];
+    let i = 0;
+    let j = 0;
+
+    while (i < existing.length && j < imported.length) {
+        const d1 = existing[i].date;
+        const d2 = imported[j].date;
+
+        if (d1 < d2) {
+            out.push(existing[i++]);
+        } else if (d2 < d1) {
+            out.push(imported[j++]);
+        } else {
+            let iEnd = i + 1;
+            while (iEnd < existing.length && existing[iEnd].date === d1) iEnd++;
+
+            let jEnd = j + 1;
+            while (jEnd < imported.length && imported[jEnd].date === d2) jEnd++;
+
+            const chunkA = existing.slice(i, iEnd);
+            const chunkB = imported.slice(j, jEnd);
+            out.push(...(tryMergeOverlap(chunkA, chunkB) || [...chunkA, ...chunkB]));
+
+            i = iEnd;
+            j = jEnd;
+        }
+    }
+
+    while (i < existing.length) out.push(existing[i++]);
+    while (j < imported.length) out.push(imported[j++]);
+
+    return out;
+}
+
+function mergePoolPulls(existing, imported) {
     if (!existing.length) return [...imported];
     if (!imported.length) return [...existing];
 
-    const oldKeys = existing.map(pullKey);
-    const newKeys = imported.map(pullKey);
+    const overlapped = tryMergeOverlap(existing, imported);
+    if (overlapped) return overlapped;
 
-    if (containsList(oldKeys, newKeys)) return [...existing];
-    if (containsList(newKeys, oldKeys)) return [...imported];
-
-    const tailOverlap = getOverlap(oldKeys, newKeys);
-    if (tailOverlap > 0) {
-        return [...existing, ...imported.slice(tailOverlap)];
-    }
-
-    const headOverlap = getOverlap(newKeys, oldKeys);
-    if (headOverlap > 0) {
-        return [...imported.slice(0, -headOverlap), ...existing];
-    }
-
-    if (imported[0].date >= existing[existing.length - 1].date) {
+    
+    if (imported[0].date > existing[existing.length - 1].date) { // Strict > / < so boundary collisions are sent to mergeByDate
         return [...existing, ...imported];
     }
-    return [...imported, ...existing];
+    if (imported[imported.length - 1].date < existing[0].date) {
+        return [...imported, ...existing];
+    }
+
+    return mergeByDate(existing, imported);
 }
 
 export function loadSavedData() {
     try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-            const parsed = JSON.parse(raw);
-            if (Array.isArray(parsed?.pulls)) return parsed;
+        if (!raw) return emptyStore();
+
+        const data = JSON.parse(raw);
+        if (data && typeof data.pools === 'object' && !Array.isArray(data.pools)) {
+            return data;
         }
     } catch (err) {
-        console.error('Failed to read saved pull data:', err);
+        console.error('Could not load saved pulls:', err);
     }
-
-    return { game: GAME_ID, exported_at: null, total_pulls: 0, pulls: [] };
+    return emptyStore();
 }
 
 export function saveData(data) {
@@ -81,56 +134,84 @@ export function saveData(data) {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
         return true;
     } catch (err) {
-        console.error('Failed to save pull data:', err);
-        alert('Failed to save pulls, browser storage might be full. Export a JSON backup.');
+        console.error('Could not save pulls:', err);
         return false;
     }
 }
 
-function groupByBanner(pulls) {
-    const groups = {};
-    for (const pull of pulls) {
-        const banner = pull.pool_type_name;
-        if (!groups[banner]) groups[banner] = [];
-        groups[banner].push(pull);
+export function clearSavedData() {
+    try {
+        localStorage.removeItem(STORAGE_KEY);
+    } catch (err) {
+        console.error('Could not clear saved pulls:', err);
     }
-    return groups;
+    return emptyStore();
+}
+
+export function validateImport(json) {
+    if (!json || typeof json !== 'object') {
+        throw new Error('Invalid JSON data.');
+    }
+    if (json.game != null && json.game !== GAME_ID) {
+        throw new Error(`Expected "${GAME_ID}" JSON, got "${json.game}".`);
+    }
+    if (!json.pools || typeof json.pools !== 'object' || Array.isArray(json.pools)) {
+        throw new Error('JSON does not contain Silver Palace pull data.');
+    }
+
+    for (const [poolId, pool] of Object.entries(json.pools)) {
+        if (!pool || typeof pool !== 'object' || !Array.isArray(pool.pulls)) {
+            throw new Error(`Invalid pull list for pool "${poolId}".`);
+        }
+
+        for (const p of pool.pulls) {
+            const validDate = typeof p?.date === 'string' || typeof p?.date === 'number';
+            if (!p || !validDate || typeof p.item_name !== 'string' || !Number.isFinite(p.level)) {
+                throw new Error(`Invalid pull entry in pool "${poolId}".`);
+            }
+        }
+    }
 }
 
 export function mergeAndSaveImport(importedJson) {
-    if (importedJson?.game && importedJson.game !== GAME_ID) {
-        throw new Error(`Expected "${GAME_ID}" JSON, got "${importedJson.game}".`);
-    }
-
-    const incoming = Array.isArray(importedJson) ? importedJson : importedJson?.pulls;
-    if (!Array.isArray(incoming)) {
-        throw new Error('Invalid JSON format: missing "pulls" array.');
-    }
+    validateImport(importedJson);
 
     const saved = loadSavedData();
-    const existingByBanner = groupByBanner(saved.pulls);
-    const incomingByBanner = groupByBanner(incoming);
-    const allBanners = new Set([
-        ...Object.keys(existingByBanner),
-        ...Object.keys(incomingByBanner),
+    const allPoolIds = new Set([
+        ...Object.keys(saved.pools),
+        ...Object.keys(importedJson.pools),
     ]);
 
-    const pulls = [];
-    for (const banner of allBanners) {
-        const merged = mergeBannerPulls(
-            existingByBanner[banner] || [],
-            incomingByBanner[banner] || []
-        );
-        pulls.push(...merged);
+    const pools = {};
+    let totalPulls = 0;
+
+    for (const poolId of allPoolIds) {
+        const prev = saved.pools[poolId];
+        const next = importedJson.pools[poolId];
+        const pulls = mergePoolPulls(prev?.pulls || [], next?.pulls || []);
+
+        pools[poolId] = {
+            name: next?.name ?? prev?.name ?? '',
+            pulls,
+        };
+        totalPulls += pulls.length;
     }
+
+    const serverId = importedJson.server_id != null
+        ? String(importedJson.server_id)
+        : saved.server_id ?? null;
 
     const updated = {
         game: GAME_ID,
+        server_id: serverId,
         exported_at: new Date().toISOString(),
-        total_pulls: pulls.length,
-        pulls,
+        total_pulls: totalPulls,
+        pools,
     };
 
-    saveData(updated);
+    if (!saveData(updated)) {
+        throw new Error('Failed to save pulls, browser storage might be full. Export a JSON backup.');
+    }
+
     return updated;
 }

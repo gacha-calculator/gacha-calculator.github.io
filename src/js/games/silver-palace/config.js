@@ -29,7 +29,7 @@ export const gachaConfig = {
     maxCharacterConstellation: 6,
     poolStandardCharSSR: 5,         // Standard 5* character pool size
     rateUpCharacterSR: 3,
-    poolCharSR: 9,                 // Limited 4* character pool size
+    poolCharSR: 12,                 // Limited 4* character pool size
     configSR: {
         maxType: 7,
         regularPoints: 0.25,

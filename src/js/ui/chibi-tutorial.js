@@ -483,13 +483,13 @@ export class ChibiTutorial {
         this.observers = null;
     }
 
-    showError(errorMessage, targetSelector = '.tab-panel-card') {
+    showError(errorMessage, targetSelector = '.tab-panel-card', size = 'small') {
         const errorConfig = {
             text: `<p style="color: #ff6b6b;">${errorMessage}</p>`,
             element: targetSelector,
             position: 'right',
             chibiSide: 'right',
-            size: 'small'
+            size
         };
 
         this.showHelp(errorConfig);

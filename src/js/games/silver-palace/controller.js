@@ -1,5 +1,6 @@
 import { CalculationHandler } from '../../core/calculation-constructor.js';
 import { exportDataAsJson } from "../../ui/data-action.js";
+import { synchronizeDataWithTracker } from "./silver-palace-data-action.js";
 import { initializePullPlanManager } from "../../ui/pull-plan.js";
 import { initializeTarget, initializeButtons } from "../../ui/initialize-inputs.js";
 import { initializeTables } from "./silver-palace-initialize-inputs.js";
@@ -56,6 +57,7 @@ export class SilverPalacePageController {
         this.calculateBtn = document.getElementById('calculate-btn');
         this.calculateBtnNoCashback = document.getElementById('calculate-btn_no_cashback');
         this.stopBtn = document.getElementById('calculate-stop-btn');
+        this.synchronizeBtn = document.getElementById('synchronize-btn');
         this.exportBtn = document.getElementById('export-btn');
         this.startTourBtn = document.getElementById('start-tour-btn');
         this.toggleButtonsBtn = document.getElementById('toggle-buttons-btn');
@@ -89,7 +91,7 @@ export class SilverPalacePageController {
 
                 abortController = new AbortController();
                 const signal = abortController.signal;
-                
+
                 this.isCalculating = true;
                 this.calculateBtn.disabled = true;
                 this.calculateBtnNoCashback.disabled = true;
@@ -137,12 +139,15 @@ export class SilverPalacePageController {
         if (this.stopBtn) {
             this.stopBtn.addEventListener('click', () => stopCalculation());
         }
+        if (this.synchronizeBtn) {
+            this.synchronizeBtn.addEventListener('click', () => synchronizeDataWithTracker(this.persistence, this.validator, SELECTORS, this.tutorial));
+        }
         if (this.exportBtn) {
             this.exportBtn.addEventListener('click', () => exportDataAsJson(this.persistence));
         }
         if (this.startTourBtn) {
             this.startTourBtn.addEventListener('click', () => {
-                this.tutorial.startTour(genshinTourSteps);
+                this.tutorial.startTour(silverPalaceTourSteps);
             });
         }
         if (this.expandBtn) {
@@ -235,7 +240,7 @@ export class SilverPalacePageController {
             initializeTarget(DEFAULTS);
             setUpInputPersist();
         }
-        
+
         this.isCalculating = true;
         this.calculateBtn.disabled = true;
         this.calculateBtnNoCashback.disabled = true;

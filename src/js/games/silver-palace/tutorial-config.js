@@ -140,5 +140,12 @@ export const helpContentMap = {
         size: 'big',
         chibiSide: 'left',
         position: 'top'
+    },
+    'synchronize-help': {
+        element: '.calc-callout',
+        text: '<p>If you used my tracker to keep track of your pulls, you can synchronize with it directly with one press of a button! Tracker can only fetch last 6 months, so owned characters won\'t be accurate if data is incomplete.</p>',
+        size: 'big',
+        chibiSide: 'left',
+        position: 'top'
     }
 };
