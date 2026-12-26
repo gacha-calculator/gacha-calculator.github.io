@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Silver Palace Pulls Tracker</title>
+    <meta name="description"
+        content="Track your Silver Palace Pulls/Shots with a tracker intergrated with a Gacha Calculator.">
+
+    <!-- Favicon Links -->
+    <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
+    <link rel="mask-icon" href="/images/safari-pinned-tab.svg" color="#5bbad5">
+    <link rel="shortcut icon" href="/favicon.ico">
+    <meta name="msapplication-TileColor" content="#2b5797">
+
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://gacha-calculator.github.io/silver-palace/pull-tracker/">
+    <meta property="og:title" content="Silver Palace Pulls Tracker.">
+    <meta property="og:description"
+        content="Track your Silver Palace Pulls/Shots with a tracker intergrated with a Gacha Calculator.">
+    <meta property="og:image" content="https://gacha-calculator.github.io/images/silver-palace_bg.webp">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Silver Palace Pulls Tracker.">
+    <meta name="twitter:description"
+        content="Track your Silver Palace Pulls/Shots with a tracker intergrated with a Gacha Calculator.">
+    <meta name="twitter:image" content="https://gacha-calculator.github.io/images/silver-palace_bg_small.webp">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Silver Palace Pulls Tracker",
+      "alternateName": "SP Shots Tracker",
+      "url": "https://gacha-calculator.github.io/silver-palace/pull-tracker/",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "Free Silver Palace pulls/shots tracker."
+    }
+    </script>
+
+    <script data-goatcounter="https://bubartem.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  <script type="module" crossorigin src="/assets/silver_palace_pull_tracker-cEHDFM4y.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-B5Qt9EMX.js">
+  <link rel="modulepreload" crossorigin href="/assets/tracker-stats-y-QcPqez.js">
+  <link rel="stylesheet" crossorigin href="/assets/styles-CN1tlK0h.css">
+</head>
+
+<body data-page="silver-palace">
+    <header class="header header--spacer" aria-hidden="true"></header>
+
+    <div class="background-container" aria-hidden="true" style="--bg-desktop: url('/images/silver-palace_bg.webp'); 
+            --bg-mobile:  url('/images/silver-palace_bg_small.webp');">
+        <div class="image-fade"></div>
+    </div>
+    <main class="main-content">
+        <section class="content-box" aria-label="Pull Tracker interface">
+            <div class="header-row">
+                <h1 class="main-title">Silver Palace Pull Tracker</h1>
+                <a href="https://forms.gle/WWf6rESYDqNEDmjU8" class="btn btn--feedback" target="_blank"
+                    rel="noopener noreferrer">Feedback</a>
+                <a href="https://discord.gg/gK9ahpJWCN" class="btn btn--discord" target="_blank"
+                    rel="noopener noreferrer">Discord</a>
+            </div>
+            <div class="banners-box">
+                <div class="banner-window" data-banner="limited-repertoire">
+                    <h2>Limited-Time Repertoire</h2>
+                    <ul class="banner-items"></ul>
+                    <div class="banner-stats">
+                        <span class="stat">Total Pulls: <strong data-stat="total-pulls">0</strong></span>
+                        <span class="stat">Average Limited Pity: <strong data-stat="average-pity">0</strong></span>
+                        <span class="stat">5* Pity: <strong data-stat="pity-5">0/100</strong></span>
+                        <span class="stat">4* Pity: <strong data-stat="pity-4">0/10</strong></span>
+                    </div>
+                </div>
+                <div class="banner-window" data-banner="limited-monologue">
+                    <h2>Limited-Time Monologue</h2>
+                    <ul class="banner-items"></ul>
+                    <div class="banner-stats">
+                        <span class="stat">Total Pulls: <strong data-stat="total-pulls">0</strong></span>
+                        <span class="stat">Average Limited Pity: <strong data-stat="average-pity">0</strong></span>
+                        <span class="stat">5* Pity: <strong data-stat="pity-5">0/80</strong></span>
+                        <span class="stat">4* Pity: <strong data-stat="pity-4">0/10</strong></span>
+                    </div>
+                </div>
+                <div class="banner-window" data-banner="standard-repertoire">
+                    <h2>Standard Repertoire</h2>
+                    <ul class="banner-items"></ul>
+                    <div class="banner-stats">
+                        <span class="stat">Total Pulls: <strong data-stat="total-pulls">0</strong></span>
+                        <span class="stat">Average Pity: <strong data-stat="average-pity">0</strong></span>
+                        <span class="stat">5* Pity: <strong data-stat="pity-5">0/80</strong></span>
+                        <span class="stat">4* Pity: <strong data-stat="pity-4">0/10</strong></span>
+                    </div>
+                </div>
+                <div class="banner-window" data-banner="standard-monologue">
+                    <h2>Standard Monologue</h2>
+                    <ul class="banner-items"></ul>
+                    <div class="banner-stats">
+                        <span class="stat">Total Pulls: <strong data-stat="total-pulls">0</strong></span>
+                        <span class="stat">Average Pity: <strong data-stat="average-pity">0</strong></span>
+                        <span class="stat">5* Pity: <strong data-stat="pity-5">0/80</strong></span>
+                        <span class="stat">4* Pity: <strong data-stat="pity-4">0/10</strong></span>
+                    </div>
+                </div>
+                <div class="banner-window" data-banner="debut-performance">
+                    <h2>Debut Performance</h2>
+                    <ul class="banner-items"></ul>
+                    <div class="banner-stats">
+                        <span class="stat">Total Pulls: <strong data-stat="total-pulls">0</strong></span>
+                        <span class="stat">Average Pity: <strong data-stat="average-pity">0</strong></span>
+                        <span class="stat">5* Pity: <strong data-stat="pity-5">0/50</strong></span>
+                        <span class="stat">4* Pity: <strong data-stat="pity-4">0/10</strong></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="data-buttons">
+                <div class="button-container">
+                    <button class="btn btn--import-pulls" id="import-pulls-btn">Import Pulls</button>
+                </div>
+                <div class="button-container">
+                    <input type="file" id="import-file-input" style="display: none;" accept=".json,application/json">
+                    <label for="import-file-input" class="btn btn--import" id="import-btn">Import Data</label>
+                </div>
+                <div class="button-container">
+                    <button class="btn btn--export" id="export-btn">Export Data</button>
+                </div>
+                <div class="button-container">
+                    <button class="btn btn--clear" id="clear-data-btn">Clear Data</button>
+                </div>
+            </div>
+
+            <a href="/silver-palace/" class="calc-callout">
+                <img src="/images/silver_palace_icon.jpg" class="calc-callout__icon" width="48" height="48" alt="">
+                <div class="calc-callout__body">
+                    <strong>Silver Palace Pull Calculator</strong>
+                    <span>You can calculate future pulls odds with cashback in my Silver Palace Calculator (Or other
+                        gacha Games).</span>
+                </div>
+                <span class="calc-callout__cta" aria-hidden="true">Open</span>
+            </a>
+
+            <section class="faq-section" aria-labelledby="faq-heading">
+                <h2 id="faq-heading">Frequently Asked Questions:</h2>
+                <h3>1) What devices can I use it on?</h3>
+                <p> Currently only supports windows, sowwy :( </p>
+                <h3>2) How does the import script work?</h3>
+                <p> The script reads your locally saved game session, it
+                    uses it to fetch your pull history the same way the game does and copies it in a structured
+                    manner to your clipboard. Everything works locally and only official game servers are accessed. </p>
+                <h3>3) Why are some pulls grouped?</h3>
+                <p> On limited banners, standard 5-stars do not reset pity in Silver
+                    Palace. Each circle still shows how many pulls it took since the previous 5-star, but then show the
+                    actual pity for the limited in the group sum. </p>
+            </section>
+
+            <h2>Feedback:</h2>
+            <p>Please leave suggestions(games/features) or report a bug here:
+                <a href="https://forms.gle/WWf6rESYDqNEDmjU8" class="btn btn--feedback" target="_blank"
+                    rel="noopener noreferrer">Feedback</a>
+            </p>
+            <p>Or use the discord server for the same, or to ask a question directly:
+                <a href="https://discord.gg/gK9ahpJWCN" class="btn btn--discord" target="_blank"
+                    rel="noopener noreferrer">Discord</a>
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer">
+            <div class="content-box" aria-label="Footer">
+                <small>
+                    gacha-calculator.github.io is an unofficial, fan project.<br>
+                    All game assets, names, and trademarks are the property of their respective owners.<br>
+                    This site is not affiliated with or endorsed by any game publisher.
+                </small>
+            </div>
+        </div>
+    </footer>
+
+
+    <dialog id="import-pulls-dialog" class="import-dialog">
+        <div class="dialog-header">
+            <h2 id="import-dialog-title">Import Pull History</h2>
+            <button type="button" class="btn btn--close" id="close-import-dialog-btn">×</button>
+        </div>
+
+        <p>
+            The script reads your locally saved game session, it uses it to fetch your pull history the same way the
+            game does and copies it in a structured manner to your clipboard. Everything works locally and only official
+            game servers are accessed.
+        </p>
+
+        <div class="import-step">
+            <h3>1) Login at least once recently</h3>
+            <p>
+                Make sure you've signed into the <strong>correct</strong> Silver Palace <strong>account</strong>
+                recently, other than that the game doesn't even have to run.
+            </p>
+        </div>
+
+        <div class="import-step">
+            <h3>2) Open Windows PowerShell</h3>
+            <p>
+                Press the <strong>Win</strong> key or click Start, search for <strong>PowerShell</strong>, and open
+                <strong>Windows PowerShell</strong>.
+            </p>
+        </div>
+
+        <div class="import-step">
+            <h3>3) Run this command in PowerShell</h3>
+            <p>
+                Click <strong>Copy</strong>, then click <strong>PowerShell</strong> and paste into it (Ctrl + V or
+                right-click), then press <strong>Enter</strong>.
+            </p>
+            <div class="command-box">
+                <code id="ps-command"></code>
+                <button type="button" class="btn btn--copy" id="copy-cmd-btn">Copy</button>
+            </div>
+            <div class="import-links">
+                <a href="https://github.com/gacha-calculator/gacha-calculator.github.io/blob/main/public/pull-tracker-scripts/export-pulls-from-silver-palace.ps1"
+                    target="_blank" rel="noopener noreferrer">
+                    View source on GitHub
+                </a>
+                <span>•</span>
+                <a id="download-script-link" href="#" download="export-pulls-from-silver-palace.ps1">
+                    Download .ps1
+                </a>
+            </div>
+        </div>
+
+        <div class="import-step">
+            <h3>4) Import the copied JSON</h3>
+            <p>
+                Wait for <em>"Copied X pulls to clipboard"</em>, then click on "Paste from Clipboard" below.
+            </p>
+
+            <button type="button" class="btn btn--import-pulls" id="paste-clipboard-btn">
+                Paste from Clipboard
+            </button>
+
+            <textarea id="import-json-textarea" class="import-textarea" rows="3"
+                placeholder="Or click here and press Ctrl+V (auto-imports on paste)..."></textarea>
+
+            <div class="import-install-dir">
+                <label for="install-dir-input">
+                    If the game couldn't be found, paste your install folder here:
+                </label>
+                <input type="text" id="install-dir-input" class="import-input"
+                    placeholder="e.g. C:\Program Files\SilverPalaceGamesGlobal\Silver Palace">
+                <p id="install-dir-hint" style="display: none;">
+                    Step 3 command updated with <code>-InstallDir</code>, copy and run it again.
+                </p>
+            </div>
+
+            <div id="import-error" class="import-error" style="display: none;"></div>
+        </div>
+    </dialog>
+
+    <dialog id="confirm-dialog" class="import-dialog">
+        <div class="dialog-header">
+            <h2 id="confirm-dialog-title"></h2>
+            <button type="button" class="btn btn--close" id="close-confirm-dialog-btn">×</button>
+        </div>
+
+        <p id="confirm-dialog-message"></p>
+
+        <div class="data-buttons dialog-actions">
+            <button type="button" class="btn btn--copy" id="confirm-cancel-btn">Cancel</button>
+            <button type="button" class="btn" id="confirm-ok-btn">Continue</button>
+        </div>
+    </dialog>
+
+    <div id="toast" class="toast" hidden></div>
+</body>
+
+</html>

@@ -7,8 +7,8 @@
     <title>Silver Palace Pull Calculator with Pity and Cashback</title>
     <meta name="description"
         content="Calculate your Silver Palace 5-star pull rates with your pity taken into account and cashback estimated with Gacha Calculator to better plan your Judgement Shots pulls.">
-
-    <!-- Favicon Links -->
+    
+    <link rel="canonical" href="https://gacha-calculator.github.io/silver-palace/">
     <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
@@ -56,14 +56,16 @@
 
     <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
     <script data-goatcounter="https://bubartem.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-  <script type="module" crossorigin src="/assets/silver_palace-Cf1f4GZJ.js"></script>
-  <link rel="modulepreload" crossorigin href="/assets/recalc-inputs-IXyVipDC.js">
+  <script type="module" crossorigin src="/assets/silver_palace-s4ypZzC2.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-B5Qt9EMX.js">
   <link rel="modulepreload" crossorigin href="/assets/statistics-DFlYjkcz.js">
-  <link rel="modulepreload" crossorigin href="/assets/data-validator-D1ErTzfa.js">
+  <link rel="modulepreload" crossorigin href="/assets/recalc-inputs-CfP-8hfd.js">
+  <link rel="modulepreload" crossorigin href="/assets/tracker-stats-y-QcPqez.js">
+  <link rel="modulepreload" crossorigin href="/assets/data-validator-is2rEbFG.js">
   <link rel="modulepreload" crossorigin href="/assets/cashback-helpers-DRv6RDzG.js">
   <link rel="modulepreload" crossorigin href="/assets/worker-manager-CIS2Qltl.js">
   <link rel="modulepreload" crossorigin href="/assets/common-helpers-9TVvGZt4.js">
-  <link rel="stylesheet" crossorigin href="/assets/styles-DxjQQo_3.css">
+  <link rel="stylesheet" crossorigin href="/assets/styles-CN1tlK0h.css">
 </head>
 
 <body data-page="silver-palace">
@@ -294,6 +296,13 @@
                     </div>
                     <div class="data-buttons">
                         <div class="button-container">
+                            <button class="btn btn--synchronize" id="synchronize-btn">Synchronize With Tracker</button>
+                            <button class="help-btn" data-help-key="synchronize-help"
+                                aria-label="Help for Synchronizing With Tracker">
+                                ?
+                            </button>
+                        </div>
+                        <div class="button-container">
                             <input type="file" id="import-file-input" style="display: none;"
                                 accept=".json,application/json">
                             <label for="import-file-input" class="btn btn--import" id="import-btn">Import Data</label>
@@ -467,6 +476,16 @@
                     </button>
                 </div>
             </div>
+
+            <a href="/silver-palace/pull-tracker/" class="calc-callout">
+                <img src="/images/silver_palace_icon.jpg" class="calc-callout__icon" width="48" height="48" alt="">
+                <div class="calc-callout__body">
+                    <strong>Silver Palace Pull Tracker</strong>
+                    <span>You can import and save your pulls on my Silver Palace pull tracker.</span>
+                </div>
+                <span class="calc-callout__cta" aria-hidden="true">Open</span>
+            </a>
+
             <button id="toggle-buttons-btn" class="btn toggle--hide-buttons">Toggle Help Buttons</button>
             <section class="faq-section" aria-labelledby="faq-heading">
                 <h2 id="faq-heading">Frequently Asked Questions:</h2>

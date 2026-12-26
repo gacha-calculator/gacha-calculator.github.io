@@ -1,15 +1,10 @@
 [CmdletBinding()]
 param(
-    [string]$InstallDir = '',
-    [string]$Lang = 'c_en',
-    [string]$ServerId = '',
-    [string]$RoleId = '',
-    [string]$Udid = '',
-    [string[]]$PoolIds = @('2001', '3001', '1001', '1002', '4001'),
-    [switch]$UseLocalRole
+    [string]$InstallDir = ''
 )
 
 $ErrorActionPreference = 'Stop'
+$Lang = 'c_en'
 
 [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
 Add-Type -AssemblyName System.Security, System.Net.Http
@@ -416,9 +411,7 @@ function Get-Md5Hex($Text) {
     ($bytes | ForEach-Object { $_.ToString('x2') }) -join ''
 }
 
-function Get-DeviceUdid($Override) {
-    if ($Override) { return $Override.Trim() }
-
+function Get-DeviceUdid {
     $paths = @(
         'HKCU:\Software\Happyelements\SilverPalaceLauncherGlobal',
         'HKLM:\Software\Happyelements\SilverPalaceLauncherGlobal',
@@ -537,9 +530,9 @@ function Find-SdkDirs($ExplicitDir) {
     }) | Select-Object -Unique
 }
 
-function Read-GameSession($ExplicitDir, $ExplicitUdid) {
-    $deviceUdid = Get-DeviceUdid $ExplicitUdid
-    if (-not $deviceUdid) { throw 'DeviceUDID was not found in the registry. Supply -Udid or launch the game launcher.' }
+function Read-GameSession($ExplicitDir) {
+    $deviceUdid = Get-DeviceUdid
+    if (-not $deviceUdid) { throw 'DeviceUDID was not found in the registry. Launch the game launcher.' }
 
     $dirs = Find-SdkDirs $ExplicitDir |
         ForEach-Object { Get-Item (Join-Path $_ 'HeSDK') } |
@@ -662,96 +655,15 @@ function Invoke-Passport($Client, $Route, $Payload, $Session) {
     }
 }
 
-function Format-Ts([int64]$Ts) {
-    if ($Ts -le 0) { return '-' }
-    $dto = if ($Ts -gt 100000000000) { [DateTimeOffset]::FromUnixTimeMilliseconds($Ts) } else { [DateTimeOffset]::FromUnixTimeSeconds($Ts) }
-    $dto.ToLocalTime().ToString('yyyy-MM-dd HH:mm')
-}
-
-function Resolve-Character($Client, $Session, $PreferredServerId, $PreferredRoleId, [switch]$LocalOnly) {
+function Resolve-Character($Session) {
     $roleUid = $Session.RoleId
-    $srvId = $Session.ServerId
-    $userId = if ($Session.UserId) { $Session.UserId } else { [string]$Session.Account.SdkUid }
-
-    if ($LocalOnly) {
-        if (-not $srvId) { $srvId = [string]$Session.Account.ServerId }
-        if (-not $Servers.ContainsKey($srvId)) { throw "Unsupported server ID '$srvId'." }
-        if (-not $roleUid -or -not $userId) { throw 'Missing roleId or userId in local session.' }
-        return [PSCustomObject]@{ RoleId = $roleUid; UserId = $userId; Server = $Servers[$srvId] }
-    }
-
-    $query = Invoke-Passport $Client 'api/v3/passport/role/query' @{
-        channelToken   = [string]$Session.Account.ChannelToken
-        heiToken       = [string]$Session.Account.HeiToken
-        roleQueryScope = 'AUTO_ASSOCIATED'
-    } $Session
-
-    $roles = @()
-    if ($query.Code -eq 0 -and $query.Data.list) {
-        $roles = @(
-            $query.Data.list |
-                Where-Object { $_.appId -eq 'silver' -and $_.roleUid } |
-                Group-Object { "$($_.serverId):$($_.roleUid)" } |
-                ForEach-Object { $_.Group | Sort-Object { [int64]$_.updatedAt } -Descending | Select-Object -First 1 } |
-                Sort-Object @(
-                    @{ Expression = { [string]$_.serverId -eq $Session.ServerId -and [string]$_.roleUid -eq $Session.RoleId }; Descending = $true },
-                    @{ Expression = { [string]$_.serverId -eq $Session.ServerId }; Descending = $true },
-                    @{ Expression = { [int64]$_.updatedAt }; Descending = $true }
-                )
-        )
-    }
-
-    if ($roles.Count -gt 0) {
-        $matched = $roles
-        if ($PreferredServerId) { $matched = @($matched | Where-Object { [string]$_.serverId -eq $PreferredServerId }) }
-        if ($PreferredRoleId)   { $matched = @($matched | Where-Object { [string]$_.roleUid -eq $PreferredRoleId }) }
-        if ($matched.Count -eq 0) { throw "No character matched ServerId='$PreferredServerId' RoleId='$PreferredRoleId'." }
-
-        $pick = 0
-        if ($matched.Count -gt 1) {
-            $table = for ($i = 0; $i -lt $matched.Count; $i++) {
-                $r = $matched[$i]
-                $sid = [string]$r.serverId
-                [PSCustomObject]@{
-                    Index      = $i + 1
-                    Server     = if ($r.serverName) { $r.serverName } elseif ($Servers.ContainsKey($sid)) { $Servers[$sid].Label } else { $sid }
-                    ServerId   = $sid
-                    RoleUid    = $r.roleUid
-                    RoleName   = $r.roleName
-                    LastActive = Format-Ts ([int64]$r.updatedAt)
-                }
-            }
-            Write-Host (($table | Format-Table -AutoSize | Out-String).TrimEnd()) -ForegroundColor Cyan
-
-            $canPrompt = [Environment]::UserInteractive -and
-                ($Host.Name -in @('ConsoleHost', 'Visual Studio Code Host', 'Windows PowerShell ISE Host')) -and
-                $(try { -not [Console]::IsInputRedirected } catch { $true })
-
-            if ($canPrompt) {
-                $pick = -1
-                while ($pick -lt 0) {
-                    $ans = Read-Host "Choose Index 1..$($matched.Count) [1]"
-                    if (-not $ans) { $pick = 0 }
-                    elseif ($ans -match '^\s*(\d+)\s*$' -and [int]$Matches[1] -ge 1 -and [int]$Matches[1] -le $matched.Count) {
-                        $pick = [int]$Matches[1] - 1
-                    }
-                }
-            } else {
-                Write-Warning "Multiple characters found; auto-selected $($matched[0].serverId):$($matched[0].roleUid) ($($matched[0].roleName))."
-            }
-        }
-
-        $selected = $matched[$pick]
-        $roleUid = [string]$selected.roleUid
-        $srvId = [string]$selected.serverId
-        if ($selected.sdkUid) { $userId = [string]$selected.sdkUid }
-    } elseif (-not $srvId) {
-        $srvId = [string]$Session.Account.ServerId
-    }
+    $srvId   = if ($Session.ServerId) { $Session.ServerId } else { [string]$Session.Account.ServerId }
+    $userId  = if ($Session.UserId) { $Session.UserId } else { [string]$Session.Account.SdkUid }
 
     if (-not $Servers.ContainsKey($srvId)) { throw "Unsupported server ID '$srvId'." }
-    if (-not $roleUid -or -not $userId) { throw 'Missing roleId or userId in local session.' }
-
+    if (-not $roleUid -or -not $userId) {
+        throw 'Missing roleId or userId in local session. Launch and start the game on your character first to receive it.'
+    }
     [PSCustomObject]@{ RoleId = $roleUid; UserId = $userId; Server = $Servers[$srvId] }
 }
 
@@ -961,8 +873,7 @@ function Export-Banner($Client, $Session, $Character, $PoolId, $FallbackTitle, $
     }
 }
 
-$requestedPools = @($PoolIds | ForEach-Object { $_ -split ',' } | ForEach-Object { $_.Trim() } | Where-Object { $_ } | Select-Object -Unique)
-if (-not $requestedPools) { throw 'At least one pool ID must be provided.' }
+$requestedPools = @('2001', '3001', '1001', '1002', '4001')
 
 $handler = New-Object Net.Http.HttpClientHandler
 $handler.AutomaticDecompression = 'GZip, Deflate'
@@ -970,9 +881,9 @@ $client = New-Object Net.Http.HttpClient($handler)
 $client.Timeout = [TimeSpan]::FromSeconds(20)
 
 try {
-    $session = Read-GameSession $InstallDir $Udid
-    $character = Resolve-Character $client $session $ServerId $RoleId -LocalOnly:$UseLocalRole
-    Write-Host "Server: $($character.Server.Label) ($($character.Server.Id))  Role: $($character.RoleId)" -ForegroundColor Cyan
+    $session = Read-GameSession $InstallDir
+    $character = Resolve-Character $session
+    Write-Host "Server: $($character.Server.Label)  Role: $($character.RoleId)" -ForegroundColor Cyan
 
     $poolsOut = [ordered]@{}
     $totalPulls = 0
@@ -999,7 +910,7 @@ try {
             $incompletePools += $fallbackTitle
         }
 
-        Write-Host "  [$resolvedTitle] $($pulls.Count) pull(s)"
+        Write-Host "  [$resolvedTitle] $($pulls.Count) pulls"
         $totalPulls += $pulls.Count
         $poolsOut[$poolId] = [PSCustomObject]@{ name = $resolvedTitle; pulls = @($pulls) }
     }
@@ -1024,7 +935,7 @@ try {
     }
 
     Set-Clipboard -Value $json
-    Write-Host "`nCopied $totalPulls pull(s) to clipboard." -ForegroundColor Green
+    Write-Host "`nCopied $totalPulls pulls to clipboard." -ForegroundColor Green
 
     if ($incompletePools) { Write-Warning "Incomplete: $($incompletePools -join ', ')" }
 } finally {
