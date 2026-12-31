@@ -190,7 +190,6 @@
 
             const maxMainLength = Math.max(defaultMain.length, mainOrder.length);
 
-            // Insert new items from defaultMain at their default index, offsetting the rest
             defaultMain.forEach((href, index) => {
                 if (!savedSet.has(href)) {
                     mainOrder.splice(index, 0, href);
@@ -198,13 +197,10 @@
                 }
             });
 
-            // If mainNav stayed the same size in default (an item was pushed to expanded),
-            // move the overflowed end item(s) to the front of expandedOrder
             while (mainOrder.length > maxMainLength) {
                 expandedOrder.unshift(mainOrder.pop());
             }
 
-            // Insert new items from defaultExpanded at their default index, offsetting the rest
             defaultExpanded.forEach((href, index) => {
                 if (!savedSet.has(href)) {
                     expandedOrder.splice(index, 0, href);
@@ -234,7 +230,6 @@
 </script>
 
 <body>
-    <!-- Header -->
     <header class="header">
         <nav class="nav-container" aria-label="Game selection">
             <ul class="nav-list">
@@ -466,7 +461,6 @@
             </div>
         </div>
     </footer>
-
 </body>
 
 </html>

@@ -56,6 +56,7 @@
     </script>
 
     <script data-goatcounter="https://bubartem.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+    <script src="https://accounts.google.com/gsi/client" defer></script>
 </head>
 
 <body data-page="silver-palace">
@@ -132,16 +133,24 @@
                     <button class="btn btn--import-pulls" id="import-pulls-btn">Import Pulls</button>
                 </div>
                 <div class="button-container">
-                    <input type="file" id="import-file-input" style="display: none;" accept=".json,application/json">
-                    <label for="import-file-input" class="btn btn--import" id="import-btn">Import Data</label>
+                    <button class="btn btn--manage" id="data-actions-btn">Import/Export Data</button>
                 </div>
                 <div class="button-container">
-                    <button class="btn btn--export" id="export-btn">Export Data</button>
-                </div>
-                <div class="button-container">
-                    <button class="btn btn--clear" id="clear-data-btn">Clear Data</button>
+                    <button class="btn btn--import" id="sync-btn">Sign In &amp; Sync</button>
                 </div>
             </div>
+
+            <section class="characters-section" id="characters-section" aria-label="Characters">
+                <div class="characters-header">
+                    <button type="button" class="characters-toggle" id="characters-toggle-btn" aria-expanded="true"
+                        aria-controls="characters-grid">
+                        <span class="characters-arrow" aria-hidden="true">▾</span>
+                        <h2>Characters</h2>
+                    </button>
+                    <button type="button" class="btn btn--copy" id="characters-edit-btn">Edit</button>
+                </div>
+                <ul class="characters-grid" id="characters-grid"></ul>
+            </section>
 
             <a href="/silver-palace/" class="calc-callout">
                 <img src="/images/silver_palace_icon.jpg" class="calc-callout__icon" width="48" height="48" alt="">
@@ -153,10 +162,18 @@
                 <span class="calc-callout__cta" aria-hidden="true">Open</span>
             </a>
 
+            <section class="profile-bar" aria-label="Profile management">
+                <p>Profiles to track different accounts:</p>
+                <select id="profile-select" class="profile-select"></select>
+                <button type="button" class="btn btn--rename" id="rename-profile-btn">Rename</button>
+                <button type="button" class="btn btn--manage" id="clear-data-btn">Clear Data</button>
+                <button type="button" class="btn btn--import" id="add-profile-btn">Add New Profile</button>
+            </section>
+
             <section class="faq-section" aria-labelledby="faq-heading">
                 <h2 id="faq-heading">Frequently Asked Questions:</h2>
                 <h3>1) What devices can I use it on?</h3>
-                <p> Currently only supports windows, sowwy :( </p>
+                <p> Currently import pulls only supports windows, sowwy :( </p>
                 <h3>2) How does the import script work?</h3>
                 <p> The script reads your locally saved game session, it
                     uses it to fetch your pull history the same way the game does and copies it in a structured
@@ -165,6 +182,10 @@
                 <p> On limited banners, standard 5-stars do not reset pity in Silver
                     Palace. Each circle still shows how many pulls it took since the previous 5-star, but then show the
                     actual pity for the limited in the group sum. </p>
+                <h3>4) How does the sync work?</h3>
+                <p> After you link your mail through one of the three methods it will automatically save your pull and
+                    character data on the cloud storage and update it whenever you change it. You can then easily sync
+                    again on any device.</p>
             </section>
 
             <h2>Feedback:</h2>
@@ -282,6 +303,93 @@
         <div class="data-buttons dialog-actions">
             <button type="button" class="btn btn--copy" id="confirm-cancel-btn">Cancel</button>
             <button type="button" class="btn" id="confirm-ok-btn">Continue</button>
+        </div>
+    </dialog>
+
+    <dialog id="data-actions-dialog" class="import-dialog">
+        <div class="dialog-header">
+            <h2>Manage Pull Data</h2>
+            <button type="button" class="btn btn--close" id="close-data-dialog-btn">×</button>
+        </div>
+
+        <p>Import or export a JSON backup of your pulls.</p>
+
+        <div class="data-buttons dialog-actions">
+            <div class="button-container">
+                <input type="file" id="import-file-input" style="display: none;" accept=".json,application/json">
+                <label for="import-file-input" class="btn btn--import" id="import-btn">Import Data</label>
+            </div>
+            <div class="button-container">
+                <button type="button" class="btn btn--export" id="export-btn">Export Data</button>
+            </div>
+        </div>
+    </dialog>
+
+    <dialog id="rename-profile-dialog" class="import-dialog">
+        <div class="dialog-header">
+            <h2>Rename Profile</h2>
+            <button type="button" class="btn btn--close" id="close-rename-dialog-btn">×</button>
+        </div>
+
+        <form id="rename-profile-form">
+            <label for="rename-profile-input">Profile name:</label>
+            <input type="text" id="rename-profile-input" class="import-input" maxlength="40" required>
+
+            <div class="data-buttons dialog-actions">
+                <button type="button" class="btn btn--copy" id="cancel-rename-btn">Cancel</button>
+                <button type="submit" class="btn btn--import-pulls">Save</button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog id="sync-dialog" class="import-dialog">
+        <div class="dialog-header">
+            <h2>Cloud Sync</h2>
+            <button type="button" class="btn btn--close" id="close-sync-dialog-btn">×</button>
+        </div>
+
+        <div id="sync-logged-out">
+            <p>Sign in to back up and synchronize your pull history across devices.</p>
+
+            <div class="sync-providers">
+                <button type="button" class="btn btn--export btn--gmail" id="oauth-google-btn">Continue with
+                    Google</button>
+                <button type="button" class="btn btn--oauth-discord" id="oauth-discord-btn">Continue with
+                    Discord</button>
+                <button type="button" class="btn btn--import-pulls btn--mail" id="email-toggle-btn">Continue with
+                    Email</button>
+            </div>
+
+            <form id="email-auth-form" class="sync-email-form" hidden>
+                <input type="email" id="auth-email-input" class="import-input" placeholder="you@example.com" required>
+                <button type="submit" class="btn btn--import-pulls" id="email-auth-btn">Send Sign-In Link</button>
+            </form>
+        </div>
+
+        <div id="sync-logged-in" hidden>
+            <p>Signed in as <strong id="sync-user-label"></strong></p>
+
+            <div class="data-buttons">
+                <button type="button" class="btn btn--import-pulls" id="sync-now-btn">Sync Now</button>
+                <button type="button" class="btn btn--manage" id="sign-out-btn">Sign Out</button>
+            </div>
+        </div>
+
+        <div id="sync-status" class="import-error" hidden></div>
+    </dialog>
+
+    <dialog id="sync-conflict-dialog" class="import-dialog">
+        <div class="dialog-header">
+            <h2>Existing Pulls Found</h2>
+            <button type="button" class="btn btn--close" id="close-sync-conflict-btn">×</button>
+        </div>
+
+        <p id="sync-conflict-message"></p>
+
+        <div class="data-buttons dialog-actions">
+            <button type="button" class="btn btn--copy" id="sync-conflict-cancel-btn">Cancel</button>
+            <button type="button" class="btn btn--manage" id="sync-conflict-discard-btn">Discard Local Data</button>
+            <button type="button" class="btn btn--import-pulls" id="sync-conflict-merge-btn">Merge &amp; Sync</button>
         </div>
     </dialog>
 
