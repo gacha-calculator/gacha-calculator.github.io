@@ -101,7 +101,7 @@ const CHARACTER_ROSTER = [
     { name: 'Rex', rarity: 5 },
     { name: 'Tinsley', rarity: 5 },
 
-    { name: 'Alf', rarity: 4, defaultCopies: 1 },
+    { name: 'Alf', rarity: 4 },
     { name: 'Argos', rarity: 4 },
     { name: 'Bentham', rarity: 4 },
     { name: 'Captain Kaboom', rarity: 4 },
